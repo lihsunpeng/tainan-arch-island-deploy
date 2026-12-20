@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560"><rect x="0" y="0" width="800" height="560" fill="white"/><g id="color-fill" stroke="none"><path d="M44,508 L44,112 Q44,34 122,34 Q196,34 204,84 L606,142 L676,110 L746,142 L746,508 Z" fill="#495561"/><circle cx="122" cy="112" r="68" fill="#EFEDBC"/><circle cx="98" cy="92" r="15" fill="#DCD9A8"/><circle cx="142" cy="132" r="19" fill="#DCD9A8"/><circle cx="152" cy="82" r="10" fill="#DCD9A8"/><circle cx="262" cy="104" r="17" fill="#FFF0C0"/><circle cx="348" cy="118" r="17" fill="#FFF0C0"/><circle cx="436" cy="120" r="17" fill="#FFF0C0"/><circle cx="524" cy="112" r="17" fill="#FFF0C0"/><path d="M66,252 L120,222 L240,222 L290,252 Z" fill="#B5524A"/><rect x="66" y="252" width="224" height="82" fill="#F7EBC8"/><rect x="84" y="376" width="190" height="96" fill="#DCE8EA"/><circle cx="338" cy="306" r="30" fill="#D93A3A"/><rect x="372" y="300" width="104" height="58" fill="#F2D06B"/><rect x="486" y="316" width="92" height="50" fill="#D9A08A"/><rect x="376" y="414" width="96" height="56" fill="#8A6A52"/><rect x="490" y="420" width="84" height="50" fill="#7A5A44"/><path d="M608,156 L676,126 L676,500 L608,500 Z" fill="#EC416A"/><path d="M676,126 L742,156 L742,500 L676,500 Z" fill="#D9365E"/><path d="M608,432 L676,432 L676,466 L608,466 Z" fill="#C42B52"/><path d="M676,432 L742,432 L742,466 L676,466 Z" fill="#B0254A"/><path d="M608,466 L676,466 L676,500 L608,500 Z" fill="#A81F42"/><path d="M676,466 L742,466 L742,500 L676,500 Z" fill="#961B3A"/><circle cx="116" cy="404" r="9" fill="#D93A3A"/><circle cx="116" cy="422" r="9" fill="#D93A3A"/><circle cx="116" cy="440" r="9" fill="#D93A3A"/><circle cx="158" cy="404" r="9" fill="#D93A3A"/><circle cx="158" cy="422" r="9" fill="#D93A3A"/><circle cx="158" cy="440" r="9" fill="#D93A3A"/><circle cx="200" cy="404" r="9" fill="#D93A3A"/><circle cx="200" cy="422" r="9" fill="#D93A3A"/><circle cx="200" cy="440" r="9" fill="#D93A3A"/><circle cx="242" cy="404" r="9" fill="#D93A3A"/><circle cx="242" cy="422" r="9" fill="#D93A3A"/><circle cx="242" cy="440" r="9" fill="#D93A3A"/><circle cx="676" cy="170" r="4" fill="#FFD7E8"/><circle cx="676" cy="206" r="4" fill="#FFD7E8"/><circle cx="676" cy="242" r="4" fill="#FFD7E8"/><circle cx="676" cy="278" r="4" fill="#FFD7E8"/><circle cx="676" cy="314" r="4" fill="#FFD7E8"/><circle cx="676" cy="350" r="4" fill="#FFD7E8"/><circle cx="676" cy="386" r="4" fill="#FFD7E8"/><circle cx="676" cy="422" r="4" fill="#FFD7E8"/></g><g fill="none" stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round"><path class="border" d="M44,508 L44,112 Q44,34 122,34 Q196,34 204,84 L606,142 L676,110 L746,142 L746,508 Z" stroke-width="10" fill="none"/>
+<circle cx="122" cy="112" r="68" stroke-width="6" fill="none"/>
+<circle cx="98" cy="92" r="15" stroke-width="3" fill="none"/>
+<circle cx="142" cy="132" r="19" stroke-width="3" fill="none"/>
+<circle cx="152" cy="82" r="10" stroke-width="3" fill="none"/>
+<path d="M196,66 Q410,128 624,84" stroke-width="4" fill="none"/>
+<line x1="262" y1="74" x2="262" y2="88" stroke-width="3"/>
+<circle cx="262" cy="104" r="17" stroke-width="4" fill="none"/>
+<path d="M255,112 q7,-12 14,0" stroke-width="2" fill="none"/>
+<line x1="348" y1="88" x2="348" y2="102" stroke-width="3"/>
+<circle cx="348" cy="118" r="17" stroke-width="4" fill="none"/>
+<path d="M341,126 q7,-12 14,0" stroke-width="2" fill="none"/>
+<line x1="436" y1="90" x2="436" y2="104" stroke-width="3"/>
+<circle cx="436" cy="120" r="17" stroke-width="4" fill="none"/>
+<path d="M429,128 q7,-12 14,0" stroke-width="2" fill="none"/>
+<line x1="524" y1="82" x2="524" y2="96" stroke-width="3"/>
+<circle cx="524" cy="112" r="17" stroke-width="4" fill="none"/>
+<path d="M517,120 q7,-12 14,0" stroke-width="2" fill="none"/>
+<rect x="66" y="252" width="224" height="82" rx="0" stroke-width="6" fill="none"/>
+<text x="178" y="308" font-size="44" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#C0392B" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">糖葫蘆</text>
+<line x1="84" y1="334" x2="84" y2="500" stroke-width="5"/>
+<line x1="274" y1="334" x2="274" y2="500" stroke-width="5"/>
+<rect x="84" y="376" width="190" height="96" rx="0" stroke-width="4" fill="none"/>
+<line x1="116" y1="452" x2="116" y2="392" stroke-width="3"/>
+<circle cx="116" cy="404" r="9" stroke-width="3" fill="none"/>
+<circle cx="116" cy="422" r="9" stroke-width="3" fill="none"/>
+<circle cx="116" cy="440" r="9" stroke-width="3" fill="none"/>
+<line x1="158" y1="452" x2="158" y2="392" stroke-width="3"/>
+<circle cx="158" cy="404" r="9" stroke-width="3" fill="none"/>
+<circle cx="158" cy="422" r="9" stroke-width="3" fill="none"/>
+<circle cx="158" cy="440" r="9" stroke-width="3" fill="none"/>
+<line x1="200" y1="452" x2="200" y2="392" stroke-width="3"/>
+<circle cx="200" cy="404" r="9" stroke-width="3" fill="none"/>
+<circle cx="200" cy="422" r="9" stroke-width="3" fill="none"/>
+<circle cx="200" cy="440" r="9" stroke-width="3" fill="none"/>
+<line x1="242" y1="452" x2="242" y2="392" stroke-width="3"/>
+<circle cx="242" cy="404" r="9" stroke-width="3" fill="none"/>
+<circle cx="242" cy="422" r="9" stroke-width="3" fill="none"/>
+<circle cx="242" cy="440" r="9" stroke-width="3" fill="none"/>
+<path d="M66,252 L120,222 L240,222 L290,252" stroke-width="3" fill="none"/>
+<circle cx="338" cy="306" r="30" stroke-width="5" fill="none"/>
+<path d="M338,336 q-8,26 4,44" stroke-width="3" fill="none"/>
+<rect x="372" y="300" width="104" height="58" rx="0" stroke-width="4" fill="none"/>
+<text x="424" y="338" font-size="21" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">拔絲地瓜</text>
+<rect x="486" y="316" width="92" height="50" rx="0" stroke-width="3" fill="none"/>
+<text x="532" y="349" font-size="20" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">紅茶奶</text>
+<path d="M384,358 L384,470 M464,358 L464,470 M496,366 L496,470 M568,366 L568,470" stroke-width="3" fill="none"/>
+<rect x="376" y="414" width="96" height="56" rx="0" stroke-width="3" fill="none"/>
+<rect x="490" y="420" width="84" height="50" rx="0" stroke-width="3" fill="none"/>
+<path d="M608,156 L676,126 L676,500 L608,500 Z" stroke-width="7" fill="none"/>
+<path d="M676,126 L742,156 L742,500 L676,500 Z" stroke-width="7" fill="none"/>
+<text x="642" y="196" font-size="34" text-anchor="middle" font-weight="700" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif"><tspan x="642" dy="0">武</tspan><tspan x="642" dy="52">聖</tspan><tspan x="642" dy="52">夜</tspan><tspan x="642" dy="52">市</tspan></text>
+<text x="709" y="196" font-size="34" text-anchor="middle" font-weight="700" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif"><tspan x="709" dy="0">武</tspan><tspan x="709" dy="52">聖</tspan><tspan x="709" dy="52">夜</tspan><tspan x="709" dy="52">市</tspan></text>
+<path d="M608,432 L742,432 M608,466 L742,466" stroke-width="4" fill="none"/>
+<text x="642" y="458" font-size="13" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">營業時間</text>
+<text x="709" y="458" font-size="13" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">營業時間</text>
+<text x="642" y="492" font-size="13" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">三・五・六</text>
+<text x="709" y="492" font-size="13" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">三・五・六</text>
+<circle cx="676" cy="170" r="4" stroke-width="2" fill="none"/>
+<circle cx="676" cy="206" r="4" stroke-width="2" fill="none"/>
+<circle cx="676" cy="242" r="4" stroke-width="2" fill="none"/>
+<circle cx="676" cy="278" r="4" stroke-width="2" fill="none"/>
+<circle cx="676" cy="314" r="4" stroke-width="2" fill="none"/>
+<circle cx="676" cy="350" r="4" stroke-width="2" fill="none"/>
+<circle cx="676" cy="386" r="4" stroke-width="2" fill="none"/>
+<circle cx="676" cy="422" r="4" stroke-width="2" fill="none"/></g></svg>

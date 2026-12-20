@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+<!-- Tainan island border spec: every building carries a clear thick outer border stroke (stroke-width 9, #222222), shared by all four style versions, distinguishing Tainan island from other islands. -->
+<rect x="0" y="0" width="800" height="560" fill="white"/><g id="color-fill"><path d="M95,505 L95,120 L300,55 L705,55 L705,505 Z" fill="#a4b3b1"/><path d="M95,120 L300,55 L330,82 L125,150 Z" fill="#161918"/><path d="M300,55 L705,55 L705,70 L470,88 L300,112 Z" fill="#e58e27"/><path d="M125,165 L300,112 L300,430 L125,470 Z" fill="#aab1aa"/><path d="M125,340 L205,322 L205,452 L125,470 Z" fill="#161918" opacity="0.55"/><rect x="140" y="300" width="52" height="90" fill="#eee586"/><path d="M300,112 L470,88 L470,405 L300,430 Z" fill="#a9b3aa"/><rect x="322" y="285" width="72" height="92" fill="#eee586"/><path d="M470,88 L705,70 L705,440 L470,405 Z" fill="#eee586"/><path d="M505,105 L675,92 L675,415 L505,392 Z" fill="#c3931e" opacity="0.45"/><path d="M125,488 L705,442 L705,505 L125,505 Z" fill="#a4b3b1"/><path d="M140,448 L705,408 L705,442 L140,488 Z" fill="#c17f31"/><path d="M520,428 L600,420 L612,442 L532,450 Z" fill="#eee586"/><path d="M620,418 L685,412 L694,432 L630,438 Z" fill="#eee586"/><ellipse cx="638" cy="358" rx="16" ry="22" fill="#27250d"/><ellipse cx="668" cy="348" rx="15" ry="24" fill="#27250d"/><ellipse cx="655" cy="366" rx="14" ry="18" fill="#27250d"/><path d="M620,410 L698,402 L688,362 L630,368 Z" fill="#a4b3b1"/><circle cx="210" cy="118" r="7" fill="#eee586"/><circle cx="300" cy="92" r="7" fill="#eee586"/><circle cx="390" cy="80" r="7" fill="#eee586"/></g>
+<g fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M95,505 L95,120 L300,55 L705,55 L705,505 Z" stroke-width="9"/>
+<path d="M95,120 L300,55 L330,82 L125,150 Z" stroke-width="5"/>
+<path d="M118,132 q12,12 26,4" stroke-width="3"/>
+<path d="M148,122 q12,12 26,4" stroke-width="3"/>
+<path d="M178,112 q12,12 26,4" stroke-width="3"/>
+<path d="M208,102 q12,12 26,4" stroke-width="3"/>
+<path d="M238,92 q12,12 26,4" stroke-width="3"/>
+<path d="M268,82 q12,12 26,4" stroke-width="3"/>
+<path d="M298,72 q12,12 26,4" stroke-width="3"/>
+<circle cx="210" cy="118" r="7"/>
+<circle cx="300" cy="92" r="7"/>
+<circle cx="390" cy="80" r="7"/>
+<path d="M125,165 L300,112 L300,430 L125,470 Z" stroke-width="6"/>
+<path d="M125,215 L300,168 M205,140 L205,452" stroke-width="4"/>
+<rect x="140" y="300" width="52" height="90" stroke-width="3"/>
+<path d="M300,112 L470,88 L470,405 L300,430 Z" stroke-width="6"/>
+<path d="M300,205 L470,185 M385,100 L385,418" stroke-width="4"/>
+<rect x="322" y="285" width="72" height="92" stroke-width="3"/>
+<text x="358" y="312" font-size="17" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#222222" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">冬</text><text x="358" y="336" font-size="17" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#222222" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">菜</text><text x="358" y="360" font-size="17" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#222222" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">鴨</text>
+<path d="M470,88 L705,70 L705,440 L470,405 Z" stroke-width="6"/>
+<path d="M505,105 L675,92 L675,415 L505,392 Z" stroke-width="3"/>
+<text x="592" y="158" font-size="52" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#222222" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">竹</text><text x="592" y="218" font-size="52" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#222222" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">記</text><text x="592" y="278" font-size="52" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#222222" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">冬</text><text x="592" y="338" font-size="52" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#222222" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">菜</text><text x="592" y="398" font-size="52" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#222222" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">鴨</text>
+<text x="532" y="300" font-size="15" letter-spacing="2" fill="#222222" stroke="none" transform="rotate(90 532 300)" text-anchor="middle" font-family="sans-serif">Since 1942</text>
+<path d="M140,448 L705,408 L705,442 L140,488 Z" stroke-width="6"/>
+<path d="M150,458 L695,420" stroke-width="2"/>
+<path d="M150,466 L695,428" stroke-width="2"/>
+<path d="M150,474 L695,436" stroke-width="2"/>
+<path d="M150,482 L695,444" stroke-width="2"/>
+<path d="M520,428 L600,420 L612,442 L532,450 Z M620,418 L685,412 L694,432 L630,438 Z" stroke-width="3"/>
+<circle cx="562" cy="435" r="10" stroke-width="2.5"/>
+<path d="M620,410 L698,402 L688,362 L630,368 Z M659,366 q-6,-38 -28,-52 M659,366 q2,-44 22,-58 M659,366 q18,-30 38,-36" stroke-width="4"/>
+<path d="M125,488 L705,442 L705,505 L125,505 Z" stroke-width="4"/>
+<line x1="55" y1="505" x2="750" y2="505" stroke-width="5"/>
+</g></svg>

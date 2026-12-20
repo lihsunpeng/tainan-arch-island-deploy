@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#f7f1e3"/>
+<!-- sky seen through arch -->
+<path d="M40 300 L40 150 Q60 55 200 42 Q340 55 362 150 L362 300Z" fill="#81BCE6"/>
+<!-- ===== gate tower, diagonal, set back above wall ===== -->
+<g stroke="#2b2b2b" stroke-width="5.5" stroke-linejoin="round">
+ <path d="M118 168 L118 132 L252 112 L252 150Z" fill="#E9DFCE"/>
+ <path d="M252 112 L282 124 L282 156 L252 150Z" fill="#D8C8AE"/>
+ <path d="M132 138 L132 164 M168 132 L168 160 M206 126 L206 156 M240 120 L240 150" stroke="#7e3b22" stroke-width="5.5"/>
+ <rect x="182" y="130" width="20" height="22" fill="#3A2A20"/>
+ <!-- lower sweeping roof -->
+ <path d="M92 138 Q180 108 262 100 L300 118 Q210 126 122 146 Q98 150 92 138Z" fill="#8F4630"/>
+ <path d="M92 138 q-12-4-14-16 q12 4 20 10 M300 118 q12-8 10-20 q-10 6-16 14" fill="#5E2E20"/>
+ <!-- upper storey, lattice windows -->
+ <path d="M132 112 L132 88 L244 72 L244 100Z" fill="#EFE6D6"/>
+ <path d="M244 72 L270 82 L270 106 L244 100Z" fill="#DCCBAE"/>
+ <g fill="#8A4A34" stroke-width="3.5">
+  <rect x="146" y="86" width="18" height="18"/><rect x="178" y="82" width="18" height="18"/>
+  <rect x="210" y="78" width="20" height="18"/>
+ </g>
+ <path d="M146 95 h18 M178 91 h18 M210 87 h20" stroke="#5e2a1a" stroke-width="1.6"/>
+ <!-- upper roof -->
+ <path d="M112 92 Q190 58 256 56 L292 74 Q205 78 132 100 Q116 102 112 92Z" fill="#7E3E2A"/>
+ <path d="M150 72 Q205 58 256 56" fill="none" stroke="#5e2013" stroke-width="4"/>
+ <path d="M256 56 q8-14 18-16 q-2 12-8 20 M112 92 q-12-6-12-18 q10 6 18 12" fill="#4F372E"/>
+</g>
+<!-- ===== wengcheng wall: stone blocks below, blue-grey weathered parapet above, diagonal ===== -->
+<g stroke="#2b2b2b" stroke-width="5.5" stroke-linejoin="round">
+ <path d="M56 262 L64 196 L292 162 L300 262Z" fill="#A98A64"/>
+ <g stroke="#8a6f4c" stroke-width="1.6">
+  <path d="M60 222 L296 190 M58 242 L298 214 M96 192 L94 260 M140 186 L140 260 M196 178 L198 260 M248 170 L252 260"/>
+ </g>
+ <path d="M64 196 L70 168 L288 138 L292 162Z" fill="#5F7688"/>
+ <path d="M90 176 Q140 164 190 172 Q150 186 100 188Z M210 156 Q255 148 284 156 Q250 168 216 166Z" fill="#93A9B8" opacity=".8" stroke="none"/>
+ <!-- small arched gate in wall, left of centre -->
+ <path d="M118 262 L118 228 Q118 206 140 204 Q162 206 162 228 L162 262Z" fill="#2e241c"/>
+ <path d="M112 262 L112 226 Q114 200 140 198 Q166 200 168 226 L168 262" fill="none" stroke="#8a6f4c" stroke-width="4"/>
+ <rect x="128" y="192" width="26" height="10" fill="#d8c8a8"/>
+ <!-- white balustrade right of parapet -->
+ <path d="M292 162 L330 152 L330 184 L300 190Z" fill="#e8e2d2"/>
+ <path d="M302 160 v24 M314 156 v26 M324 154 v26" stroke="#8a8272" stroke-width="5.5"/>
+ <path d="M300 190 L330 184 L336 262 L300 262Z" fill="#453E36"/>
+</g>
+<!-- gravel court, cannons, geese -->
+<path d="M36 300 L56 262 H340 L366 300Z" fill="#8B8B8E"/>
+<g fill="#6e6a62"><circle cx="110" cy="282" r="2.5"/><circle cx="180" cy="290" r="2.5"/><circle cx="250" cy="280" r="2.5"/><circle cx="300" cy="292" r="2.5"/></g>
+<g fill="#2e2a26" stroke="#2b2b2b" stroke-width="4.8">
+ <path d="M72 262 l26-10 4 8-24 8z"/><circle cx="80" cy="264" r="7"/><circle cx="98" cy="262" r="6"/>
+ <path d="M186 262 l4-20 16 0 4 20z"/><circle cx="198" cy="238" r="6"/>
+</g>
+<g fill="#ffffff" stroke="#2b2b2b" stroke-width="3.5">
+ <ellipse cx="322" cy="272" rx="10" ry="7"/><path d="M330 268 q8-12 4-20" fill="none" stroke-width="3.5"/>
+ <ellipse cx="344" cy="274" rx="9" ry="6"/><path d="M351 270 q8-11 4-18" fill="none" stroke-width="3.5"/>
+</g>
+<!-- ===== foreground stone arch framing whole scene ===== -->
+<path d="M0 0 H400 V300 H362 V158 Q350 58 200 40 Q52 58 40 158 V300 H0Z" fill="#695043" stroke="#2b2b2b" stroke-width="5.5"/>
+<g stroke="#4e3f2e" stroke-width="3.5">
+ <path d="M0 60 Q90 18 200 14 M0 110 Q70 48 170 36 M400 60 Q310 18 200 14 M400 110 Q330 48 230 36"/>
+ <path d="M14 300 V170 M386 300 V170 M8 230 H38 M362 230 H392 M10 268 H38 M362 268 H390"/>
+</g>
+<path d="M330 44 Q385 70 398 130 L398 200 Q372 120 330 44Z" fill="#B08A5C" opacity=".75"/>
+<path d="M0 120 Q26 90 44 70 L40 160 L0 200Z" fill="#4F372E" opacity=".7"/>
+</svg>

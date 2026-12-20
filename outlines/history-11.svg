@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect width="400" height="300" fill="#f6efdd" />
+
+<g stroke="#2b2b2b" stroke-width="3.4"><path d="M2 142 L44 126 L44 150 L2 158Z" fill="#9C6B58" /><path d="M398 142 L356 126 L356 150 L398 158Z" fill="#9C6B58" /></g>
+
+<g stroke="#2b2b2b" stroke-width="5.5" stroke-linejoin="round">
+<path d="M28 132 Q48 74 96 58 Q200 50 304 58 Q352 74 372 132 Q200 116 28 132Z" fill="#9C6B58" />
+<path d="M44 122 Q200 106 356 122 M62 102 Q200 88 338 102 M84 80 Q200 68 316 80" fill="none" stroke="#743f2e" stroke-width="1.7" />
+<path d="M96 60 L84 120 M140 54 L132 114 M186 50 L184 112 M216 50 L218 112 M262 54 L270 114 M304 60 L318 120" stroke="#7c4634" stroke-width="1.4" />
+
+<path d="M96 54 Q76 50 68 30 Q88 38 100 46Z" fill="#5d4a42" />
+<path d="M304 54 Q324 50 332 30 Q312 38 300 46Z" fill="#5d4a42" />
+<path d="M96 52 Q200 42 304 52" fill="none" stroke="#4c3a34" stroke-width="4" />
+
+<path d="M34 126 q-14-8-10-24 q12 4 14 16Z" fill="#5d4a42" />
+<path d="M366 126 q14-8 10-24 q-12 4-14 16Z" fill="#5d4a42" />
+<rect x="28" y="130" width="344" height="10" fill="#6e2a24" />
+</g>
+
+<rect x="44" y="140" width="312" height="102" fill="#CFCBC2" stroke="#2b2b2b" stroke-width="5.5" />
+<g stroke="#a3a099" stroke-width="1.4"><path d="M44 164 h312 M44 190 h96 M260 190 h96 M44 216 h96 M260 216 h96 M92 140 v24 M308 140 v24 M70 164 v26 M330 164 v26" /></g>
+
+<g stroke="#2b2b2b" stroke-width="5.5">
+<circle cx="92" cy="190" r="24" fill="#2e2a26" />
+<circle cx="308" cy="190" r="24" fill="#2e2a26" />
+<path d="M92 166 v48 M68 190 h48 M76 174 h32 M76 206 h32 M308 166 v48 M284 190 h48 M292 174 h32 M292 206 h32" stroke="#c9c6bd" stroke-width="2.2" />
+<circle cx="92" cy="190" r="27" fill="none" stroke="#8d8a82" />
+<circle cx="308" cy="190" r="27" fill="none" stroke="#8d8a82" />
+</g>
+
+<g stroke="#2b2b2b" stroke-width="3.7">
+<rect x="140" y="146" width="120" height="96" fill="#241a16" />
+<rect x="140" y="146" width="120" height="14" fill="#7a4a3a" />
+<rect x="140" y="226" width="120" height="16" fill="#b3312a" />
+<rect x="166" y="160" width="10" height="82" fill="#a32c26" />
+<rect x="224" y="160" width="10" height="82" fill="#a32c26" />
+<circle cx="200" cy="184" r="13" fill="none" stroke="#6e5a4a" stroke-width="2.4" />
+<circle cx="200" cy="188" r="5" fill="#c9973f" />
+<path d="M176 226 v-26 M186 226 v-30 M196 226 v-32 M206 226 v-32 M216 226 v-30 M226 226 v-26 M172 212 h56" stroke="#4fa8a0" stroke-width="3.4" fill="none" />
+</g>
+
+<g stroke="#2b2b2b" stroke-width="3.4">
+<rect x="126" y="150" width="12" height="92" fill="#b5b2a9" />
+<rect x="262" y="150" width="12" height="92" fill="#b5b2a9" />
+<path d="M132 162 v10 M132 182 v10 M132 202 v10 M268 162 v10 M268 182 v10 M268 202 v10" stroke="#5d564b" stroke-width="2.4" />
+<rect x="40" y="140" width="14" height="102" fill="#b5b2a9" />
+<rect x="346" y="140" width="14" height="102" fill="#b5b2a9" />
+</g>
+
+<g stroke="#2b2b2b" stroke-width="3.4">
+<path d="M2 176 h42 v66 H2Z M356 176 h42 v66 h-42Z" fill="#bdbab1" />
+<rect x="8" y="192" width="30" height="26" fill="#e9e6dd" />
+<rect x="362" y="192" width="30" height="26" fill="#e9e6dd" />
+</g>
+
+<g stroke="#2b2b2b" stroke-width="3.4">
+<rect x="36" y="242" width="328" height="14" fill="#a8a49a" />
+<path d="M162 256 h76 l6 10 H156Z M156 266 h88 l6 10 H150Z" fill="#bdbab1" />
+</g>
+<g stroke="#2b2b2b" stroke-width="3.4">
+<path d="M84 276 h44 l-5-22 H89Z" fill="#7a5a44" />
+<path d="M272 276 h44 l-5-22 h-34Z" fill="#7a5a44" />
+</g>
+<g fill="#4f7d4a"><circle cx="92" cy="238" r="16" /><circle cx="112" cy="232" r="18" /><circle cx="128" cy="242" r="13" /><circle cx="282" cy="238" r="15" /><circle cx="302" cy="232" r="18" /><circle cx="318" cy="242" r="13" /></g>
+<g fill="#6a9a5e"><circle cx="104" cy="226" r="11" /><circle cx="296" cy="226" r="11" /></g>
+
+<g stroke="#2b2b2b" stroke-width="3.4">
+<path d="M6 278 h388 v22 H6Z" fill="#B18B87" />
+<path d="M40 289 h60 M140 289 h70 M250 289 h60 M330 289 h50" stroke="#7c4a3c" stroke-width="1.6" />
+</g>
+</svg>

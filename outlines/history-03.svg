@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#f7f1e3"/>
+<path d="M120 0 H285 L285 70 L120 70Z" fill="#D3DBDD"/>
+<!-- trees both sides -->
+<g stroke="#2b2b2b" stroke-width="4.8">
+ <circle cx="52" cy="58" r="48" fill="#505B4C"/><circle cx="104" cy="34" r="34" fill="#6B7A5E"/>
+ <circle cx="348" cy="48" r="52" fill="#44543F"/><circle cx="306" cy="86" r="32" fill="#5E7350"/>
+ <path d="M58 92 L66 168 M348 92 L340 175" stroke="#4a3524" stroke-width="7" fill="none"/>
+ <path d="M0 150 Q60 128 104 150 L104 225 L0 225Z" fill="#44543F"/>
+ <path d="M300 150 Q360 128 400 152 L400 228 L300 228Z" fill="#5E7350"/>
+</g>
+<!-- frontal red-brick block -->
+<g stroke="#2b2b2b" stroke-width="5.5" stroke-linejoin="round">
+ <path d="M104 228 L104 62 L298 62 L298 228 L258 228 L258 158 Q252 108 201 104 Q150 108 144 158 L144 228Z" fill="#A05D41"/>
+ <!-- brick courses -->
+ <g stroke="#8a3826" stroke-width="1.4">
+  <path d="M104 84 H298 M104 106 H160 M242 106 H298 M104 128 H140 M262 128 H298 M104 152 H140 M262 152 H298 M104 178 H142 M260 178 H298 M104 204 H142 M260 204 H298"/>
+  <path d="M128 62 V84 M168 62 V84 M232 62 V84 M272 62 V84 M118 128 V152 M282 128 V152 M120 178 V204 M280 178 V204"/>
+ </g>
+ <!-- side wing wall left -->
+ <path d="M104 196 L38 210 L34 232 L104 228Z" fill="#935B46"/>
+ <!-- plaque -->
+ <rect x="152" y="72" width="98" height="30" fill="#AEB2AA"/>
+ <text x="201" y="94" text-anchor="middle" font-size="21" font-family="Noto Serif CJK TC, serif" font-weight="bold" fill="#2e3a42" stroke="none">城金載億</text>
+ <!-- arch voussoir rings -->
+ <path d="M138 228 L138 162 Q140 100 201 96 Q262 100 264 162 L264 228" fill="none" stroke="#7A3524" stroke-width="7"/>
+ <path d="M146 228 L146 164 Q150 112 201 108 Q252 112 256 164 L256 228" fill="none" stroke="#d88a68" stroke-width="3"/>
+</g>
+<!-- tunnel interior in perspective to bright far exit -->
+<path d="M144 228 L152 164 Q158 116 201 112 Q244 116 250 164 L258 228 L226 228 L222 184 Q220 160 201 158 Q182 160 180 184 L176 228Z" fill="#4A2C22"/>
+<path d="M152 164 Q180 150 201 150 Q224 150 250 164 L246 190 Q222 176 201 176 Q178 176 156 190Z" fill="#6B4030" opacity=".8"/>
+<path d="M180 228 L184 188 Q186 164 201 162 Q216 164 218 188 L222 228Z" fill="#dcead2"/>
+<circle cx="196" cy="196" r="4" fill="#2b2b26"/><path d="M196 200 v14 M192 214 l4-8 5 8" stroke="#2b2b2b" stroke-width="3" fill="none"/>
+<circle cx="208" cy="198" r="3.5" fill="#2b2b26"/><path d="M208 202 v12" stroke="#2b2b2b" stroke-width="5.5"/>
+<!-- brick-paved approach -->
+<path d="M120 300 L144 228 H258 L284 300Z" fill="#8A5A4C" stroke="#2b2b2b" stroke-width="5.5"/>
+<path d="M132 262 H272 M126 282 H278 M168 228 L160 300 M201 228 V300 M234 228 L244 300" stroke="#7a4434" stroke-width="1.6"/>
+<path d="M60 300 L120 300 L144 228 L104 228Z M284 300 L344 300 L298 228 L258 228Z" fill="#A9ACA4"/>
+<!-- white stone bridge railings, foreground both sides, round holes + ball posts -->
+<g stroke="#2b2b2b" stroke-width="5.5" stroke-linejoin="round">
+ <path d="M0 300 L0 238 L86 214 L104 228 L104 300Z" fill="#C9CDC6"/>
+ <path d="M0 252 L88 228 L104 240 L0 268Z" fill="#B4B8B0"/>
+ <path d="M400 300 L400 238 L316 214 L298 228 L298 300Z" fill="#C9CDC6"/>
+ <path d="M400 252 L314 228 L298 240 L400 268Z" fill="#B4B8B0"/>
+ <g fill="#4C504C">
+  <circle cx="26" cy="276" r="11"/><circle cx="58" cy="264" r="9"/><circle cx="82" cy="254" r="7"/>
+  <circle cx="376" cy="276" r="11"/><circle cx="344" cy="264" r="9"/><circle cx="320" cy="254" r="7"/>
+ </g>
+ <!-- ball-top newel posts -->
+ <path d="M84 248 L84 208 Q84 196 96 196 Q108 196 108 208 L108 248 Q96 256 84 248Z" fill="#D2D5CC"/>
+ <circle cx="96" cy="192" r="11" fill="#D2D5CC"/>
+ <path d="M294 248 L294 208 Q294 196 306 196 Q318 196 318 208 L318 248 Q306 256 294 248Z" fill="#D2D5CC"/>
+ <circle cx="306" cy="192" r="11" fill="#D2D5CC"/>
+</g>
+</svg>

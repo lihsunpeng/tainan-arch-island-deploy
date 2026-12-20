@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#C9D9E2"/>
+<!-- ridge behind canopy: twin green dragons + tall swallowtails -->
+<g fill="none" stroke="#2b2b2b" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M38 78 L30 38 L44 58 L52 30 L58 62 L72 44 L70 78" fill="#6E7D72"/>
+<path d="M362 78 L370 38 L356 58 L348 30 L342 62 L328 44 L330 78" fill="#6E7D72"/>
+<path d="M78 80 Q120 52 160 66 Q200 50 240 66 Q280 52 322 80" fill="#55645A"/>
+<path d="M112 70 q-20-10-14-30 l10 8-2-16 12 12 4-14 8 16 q16-8 26 6 l-14 2 10 10-18 0 q-10 8-22 6Z" fill="#3E6B52"/>
+<path d="M288 70 q20-10 14-30 l-10 8 2-16-12 12-4-14-8 16 q-16-8-26 6 l14 2-10 10 18 0 q10 8 22 6Z" fill="#3E6B52"/>
+<path d="M192 62 l8-16 8 16-8 6Z" fill="#96402F"/>
+<circle cx="128" cy="46" r="3" fill="#F6EFDD"/><circle cx="272" cy="46" r="3" fill="#F6EFDD"/>
+<!-- very wide flat canopy eave -->
+<path d="M14 92 Q200 72 386 92 L378 108 Q200 92 22 108Z" fill="#657270"/>
+<path d="M22 108 L378 108 L368 132 L32 132Z" fill="#3E1C1A"/>
+<path d="M30 100 q12-8 24 0 q12-8 24 0 q12-8 24 0 q12-8 24 0 q12-8 24 0 q12-8 24 0 q12-8 24 0 q12-8 24 0 q12-8 24 0 q12-8 24 0 q12-8 24 0 q12-8 24 0 q12-8 24 0 q12-8 24 0" fill="none" stroke="#43503f" stroke-width="1.6"/>
+</g>
+<!-- recessed dark interior -->
+<rect x="86" y="132" width="228" height="118" fill="#2B0F0E"/>
+<rect x="150" y="176" width="100" height="74" fill="#423526"/>
+<g stroke="#c9973f" stroke-width="1.6"><path d="M162 226 v-22 M178 226 v-30 M194 226 v-24 M206 226 v-24 M222 226 v-30 M238 226 v-22"/><circle cx="178" cy="192" r="4" fill="#e8b64c"/><circle cx="222" cy="192" r="4" fill="#e8b64c"/></g>
+<rect x="146" y="168" width="108" height="9" fill="#7a4a3a"/>
+<!-- side walls with posters -->
+<g stroke="#2b2b2b" stroke-width="4.2">
+<path d="M86 132 L118 146 L118 250 L86 250Z" fill="#D3C2A0"/>
+<path d="M314 132 L282 146 L282 250 L314 250Z" fill="#D3C2A0"/>
+<rect x="92" y="188" width="22" height="34" fill="#B85F36"/><rect x="286" y="188" width="22" height="34" fill="#7E8F7E"/>
+</g>
+<!-- red vertical banners -->
+<g font-family="'Noto Serif CJK TC',serif" font-size="11" fill="#2B0F0E" text-anchor="middle">
+<rect x="128" y="192" width="20" height="58" fill="#9E2A24" stroke="#2b2b2b" stroke-width="1.8"/>
+<rect x="252" y="192" width="20" height="58" fill="#9E2A24" stroke="#2b2b2b" stroke-width="1.8"/>
+<text x="138" y="210" fill="#F6EFDD">武</text><text x="138" y="226" fill="#F6EFDD">廟</text>
+<text x="262" y="210" fill="#F6EFDD">祀</text><text x="262" y="226" fill="#F6EFDD">典</text>
+</g>
+<!-- inner small orange lanterns -->
+<g stroke="#2b2b2b" stroke-width="1.8"><path d="M168 150 v10 M232 150 v10"/><ellipse cx="168" cy="172" rx="11" ry="13" fill="#C95F2E"/><ellipse cx="232" cy="172" rx="11" ry="13" fill="#C95F2E"/></g>
+<!-- tall round stone columns -->
+<g stroke="#2b2b2b" stroke-width="4.8">
+<path d="M112 132 L126 132 L124 248 L114 248Z" fill="#8A7E72"/>
+<path d="M274 132 L288 132 L286 248 L276 248Z" fill="#8A7E72"/>
+<ellipse cx="119" cy="252" rx="15" ry="7" fill="#6E675E"/>
+<ellipse cx="281" cy="252" rx="15" ry="7" fill="#6E675E"/>
+<path d="M112 132 h14 l-3 14 h-8Z M274 132 h14 l-3 14 h-8Z" fill="#6e2a24"/>
+</g>
+<!-- outer brick piers with white capitals -->
+<g stroke="#2b2b2b" stroke-width="4.8">
+<path d="M34 132 h44 l-6 18 H40Z M322 132 h44 l-6 18 h-32Z" fill="#DDD5C2"/>
+<path d="M40 150 h32 l4 100 H36Z" fill="#96544A"/>
+<path d="M328 150 h32 l4 100 h-40Z" fill="#96544A"/>
+<path d="M42 168 h30 M42 190 h31 M42 212 h32 M42 234 h33 M328 168 h30 M328 190 h31 M328 212 h32 M327 234 h33" stroke="#7c3f34" stroke-width="1.4"/>
+<rect x="30" y="118" width="52" height="14" fill="#BFB49C"/><rect x="318" y="118" width="52" height="14" fill="#BFB49C"/>
+</g>
+<!-- four big yellow lanterns -->
+<g font-family="'Noto Serif CJK TC',serif" font-size="19" font-weight="bold" fill="#9E2A24" text-anchor="middle" stroke="#2b2b2b" stroke-width="3.5">
+<path d="M138 132 v8 M178 132 v8 M222 132 v8 M262 132 v8" fill="none"/>
+<circle cx="138" cy="158" r="19" fill="#EFC93A"/><circle cx="178" cy="158" r="19" fill="#EFC93A"/>
+<circle cx="222" cy="158" r="19" fill="#EFC93A"/><circle cx="262" cy="158" r="19" fill="#EFC93A"/>
+<text x="138" y="165" stroke="none">祀</text><text x="178" y="165" stroke="none">典</text>
+<text x="222" y="165" stroke="none">武</text><text x="262" y="165" stroke="none">廟</text>
+</g>
+<!-- forecourt + steps -->
+<g stroke="#2b2b2b" stroke-width="4.2">
+<path d="M28 258 L372 258 L386 278 L14 278Z" fill="#A67E64"/>
+<path d="M70 262 L58 278 M140 262 L136 278 M260 262 L264 278 M330 262 L342 278" stroke="#8f6750" stroke-width="1.4"/>
+<rect x="158" y="278" width="84" height="9" fill="#98928A"/><rect x="150" y="287" width="100" height="9" fill="#7E7972"/>
+<path d="M18 278 h52 l-8 18 H10Z M330 278 h52 l8 18 h-52Z" fill="#8A7E72"/>
+</g>
+</svg>

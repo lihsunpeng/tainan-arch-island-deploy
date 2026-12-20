@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560"><rect x="0" y="0" width="800" height="560" fill="white"/><g id="color-fill" stroke="none"><path d="M55,508 L55,108 L258,66 L448,152 L548,208 L562,132 L756,98 L756,508 Z" fill="#8F8B97"/><path d="M70,112 L252,82 L432,168 L432,372 L70,372 Z" fill="#EFE6D2"/><path d="M562,142 L752,108 L752,508 L592,508 L592,240 Z" fill="#D8CBB6"/><path d="M60,508 L452,372" stroke="#E3B93C" stroke-width="6" fill="none"/><path d="M92,508 L466,378" stroke="#E3B93C" stroke-width="6" fill="none"/><rect x="92" y="122" width="34" height="30" fill="#6E7A82"/><rect x="180" y="108" width="34" height="30" fill="#6E7A82"/><rect x="268" y="122" width="34" height="30" fill="#6E7A82"/><rect x="345" y="150" width="34" height="30" fill="#6E7A82"/><rect x="92" y="168" width="34" height="30" fill="#6E7A82"/><rect x="180" y="152" width="34" height="30" fill="#6E7A82"/><rect x="268" y="166" width="34" height="30" fill="#6E7A82"/><rect x="345" y="192" width="34" height="30" fill="#6E7A82"/><path d="M238,240 L432,292 L432,322 L238,278 Z" fill="#7FADAA"/><path d="M52,252 L212,224 L238,276 L66,302 Z" fill="#AFC6D8"/><path d="M212,238 L368,252 L384,294 L226,288 Z" fill="#BB9A95"/><path d="M112,302 L308,292 L308,338 L112,348 Z" fill="#AFD7EA"/><rect x="96" y="356" width="120" height="78" fill="#D8D2C4"/><rect x="228" y="352" width="86" height="66" fill="#DFBF87"/><rect x="446" y="176" width="34" height="86" fill="#C36368"/><rect x="488" y="196" width="28" height="70" fill="#5E9A8A"/><rect x="520" y="214" width="24" height="56" fill="#D9B45C"/><path d="M562,142 L752,108 L752,206 L592,240 Z" fill="#B5524A"/><circle cx="486" cy="330" r="11" fill="#E8B48C"/><ellipse cx="486" cy="362" rx="14" ry="20" fill="#7A9AB8"/><circle cx="516" cy="338" r="11" fill="#E8B48C"/><ellipse cx="516" cy="370" rx="14" ry="20" fill="#B87A8A"/><path d="M352,446 Q360,414 386,412 L398,412 Q420,414 424,446 L424,466 L352,466 Z" fill="#3A3F47"/><circle cx="352" cy="446" r="20" fill="#2B2B2B"/><circle cx="424" cy="446" r="20" fill="#2B2B2B"/><rect x="620" y="372" width="122" height="86" fill="#C4B49A"/><rect x="632" y="318" width="96" height="44" fill="#F5F2EC"/><rect x="632" y="318" width="96" height="14" fill="#C0392B"/><ellipse cx="636" cy="486" rx="52" ry="15" fill="#D8A7A0"/><ellipse cx="690" cy="452" rx="46" ry="15" fill="#D8A7A0"/><ellipse cx="648" cy="420" rx="40" ry="15" fill="#D8A7A0"/><circle cx="610" cy="472" r="11" fill="#CFD98F"/><circle cx="627" cy="472" r="11" fill="#CFD98F"/><circle cx="645" cy="472" r="11" fill="#CFD98F"/><circle cx="662" cy="472" r="11" fill="#CFD98F"/><circle cx="664" cy="438" r="11" fill="#CFD98F"/><circle cx="681" cy="438" r="11" fill="#CFD98F"/><circle cx="699" cy="438" r="11" fill="#CFD98F"/><circle cx="716" cy="438" r="11" fill="#CFD98F"/><circle cx="622" cy="406" r="11" fill="#CFD98F"/><circle cx="639" cy="406" r="11" fill="#CFD98F"/><circle cx="657" cy="406" r="11" fill="#CFD98F"/><circle cx="674" cy="406" r="11" fill="#CFD98F"/><rect x="712" y="458" width="44" height="14" fill="#C0392B"/><path d="M716,470 L752,470 L746,508 L720,508 Z" fill="#A93226"/></g><g fill="none" stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round"><path class="border" d="M55,508 L55,108 L258,66 L448,152 L548,208 L562,132 L756,98 L756,508 Z" stroke-width="10" fill="none"/>
+<path d="M70,500 L70,112 L252,82 L432,168 L432,500" stroke-width="5" fill="none"/>
+<line x1="150" y1="98" x2="150" y2="500" stroke-width="3"/>
+<line x1="238" y1="84" x2="238" y2="500" stroke-width="3"/>
+<line x1="322" y1="122" x2="322" y2="500" stroke-width="3"/>
+<line x1="382" y1="148" x2="382" y2="500" stroke-width="3"/>
+<path d="M70,150 L252,122 L432,202" stroke-width="3" fill="none"/>
+<path d="M70,195 L252,167 L432,247" stroke-width="3" fill="none"/>
+<path d="M70,240 L252,212 L432,292" stroke-width="3" fill="none"/>
+<rect x="92" y="122" width="34" height="30" rx="0" stroke-width="3" fill="none"/>
+<rect x="180" y="108" width="34" height="30" rx="0" stroke-width="3" fill="none"/>
+<rect x="268" y="122" width="34" height="30" rx="0" stroke-width="3" fill="none"/>
+<rect x="345" y="150" width="34" height="30" rx="0" stroke-width="3" fill="none"/>
+<rect x="92" y="168" width="34" height="30" rx="0" stroke-width="3" fill="none"/>
+<rect x="180" y="152" width="34" height="30" rx="0" stroke-width="3" fill="none"/>
+<rect x="268" y="166" width="34" height="30" rx="0" stroke-width="3" fill="none"/>
+<rect x="345" y="192" width="34" height="30" rx="0" stroke-width="3" fill="none"/>
+<path d="M252,110 L432,190 M252,152 L432,232" stroke-width="3" fill="none"/>
+<line x1="268" y1="118" x2="268" y2="150" stroke-width="2"/>
+<line x1="292" y1="129" x2="292" y2="161" stroke-width="2"/>
+<line x1="316" y1="140" x2="316" y2="172" stroke-width="2"/>
+<line x1="340" y1="151" x2="340" y2="183" stroke-width="2"/>
+<line x1="364" y1="162" x2="364" y2="194" stroke-width="2"/>
+<line x1="388" y1="173" x2="388" y2="205" stroke-width="2"/>
+<line x1="412" y1="184" x2="412" y2="216" stroke-width="2"/>
+<path d="M52,252 L212,224 L238,276 L66,302 Z" stroke-width="5" fill="none"/>
+<line x1="72" y1="248" x2="88" y2="296" stroke-width="2"/>
+<line x1="98" y1="244" x2="114" y2="292" stroke-width="2"/>
+<line x1="124" y1="240" x2="140" y2="288" stroke-width="2"/>
+<line x1="150" y1="236" x2="166" y2="284" stroke-width="2"/>
+<line x1="176" y1="232" x2="192" y2="280" stroke-width="2"/>
+<line x1="202" y1="228" x2="218" y2="276" stroke-width="2"/>
+<path d="M212,238 L368,252 L384,294 L226,288 Z" stroke-width="5" fill="none"/>
+<line x1="232" y1="240" x2="246" y2="288" stroke-width="2"/>
+<line x1="256" y1="242" x2="270" y2="289" stroke-width="2"/>
+<line x1="280" y1="244" x2="294" y2="290" stroke-width="2"/>
+<line x1="304" y1="246" x2="318" y2="291" stroke-width="2"/>
+<line x1="328" y1="248" x2="342" y2="292" stroke-width="2"/>
+<line x1="352" y1="250" x2="366" y2="293" stroke-width="2"/>
+<path d="M112,302 L308,292 L308,338 L112,348 Z" stroke-width="4" fill="none"/>
+<text x="210" y="330" font-size="21" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">水仙宮三兄弟魚湯店</text>
+<rect x="96" y="356" width="120" height="78" rx="0" stroke-width="4" fill="none"/>
+<circle cx="118" cy="448" r="12" stroke-width="3" fill="none"/>
+<circle cx="196" cy="448" r="12" stroke-width="3" fill="none"/>
+<path d="M96,356 L150,330 L216,356" stroke-width="3" fill="none"/>
+<rect x="228" y="352" width="86" height="66" rx="0" stroke-width="3" fill="none"/>
+<text x="271" y="392" font-size="18" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">價目</text>
+<rect x="446" y="176" width="34" height="86" rx="0" stroke-width="4" fill="none"/>
+<text x="463" y="204" font-size="17" text-anchor="middle" font-weight="700" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif"><tspan x="463" dy="0">牛</tspan><tspan x="463" dy="22">肉</tspan><tspan x="463" dy="22">湯</tspan></text>
+<rect x="488" y="196" width="28" height="70" rx="0" stroke-width="3" fill="none"/>
+<text x="502" y="220" font-size="15" text-anchor="middle" font-weight="700" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif"><tspan x="502" dy="0">碗</tspan><tspan x="502" dy="20">粿</tspan></text>
+<rect x="520" y="214" width="24" height="56" rx="0" stroke-width="3" fill="none"/>
+<path d="M60,508 L452,372 M92,508 L466,378" stroke-width="4" fill="none"/>
+<path d="M250,452 L352,420 L330,402 L392,398" stroke-width="4" fill="none"/>
+<path d="M470,508 L520,392" stroke-width="3" fill="none"/>
+<circle cx="486" cy="330" r="11" stroke-width="3" fill="none"/>
+<path d="M486,341 L486,374 M486,374 L474,402 M486,374 L498,402 M486,350 L472,368 M486,350 L500,366" stroke-width="3" fill="none"/>
+<circle cx="516" cy="338" r="11" stroke-width="3" fill="none"/>
+<path d="M516,349 L516,382 M516,382 L504,410 M516,382 L528,410 M516,358 L502,376 M516,358 L530,374" stroke-width="3" fill="none"/>
+<circle cx="352" cy="446" r="20" stroke-width="4" fill="none"/>
+<circle cx="424" cy="446" r="20" stroke-width="4" fill="none"/>
+<path d="M352,446 Q360,414 386,412 L398,412 Q420,414 424,446 M386,412 L396,394 L416,392 M366,430 L410,430 M352,446 L366,430" stroke-width="4" fill="none"/>
+<path d="M562,142 L752,108 L752,206 L592,240 Z" stroke-width="6" fill="none"/>
+<path d="M580,182 L752,152 M592,240 L752,206" stroke-width="3" fill="none"/>
+<line x1="606" y1="232" x2="606" y2="500" stroke-width="6"/>
+<line x1="736" y1="214" x2="736" y2="500" stroke-width="5"/>
+<rect x="620" y="372" width="122" height="86" rx="0" stroke-width="4" fill="none"/>
+<path d="M620,372 L742,372 M648,372 L648,458 M694,372 L694,458" stroke-width="3" fill="none"/>
+<rect x="632" y="318" width="96" height="44" rx="0" stroke-width="3" fill="none"/>
+<text x="680" y="347" font-size="18" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">日曆</text>
+<ellipse cx="636" cy="486" rx="52" ry="15" stroke-width="4" fill="none"/>
+<circle cx="610" cy="472" r="11" stroke-width="3" fill="none"/>
+<circle cx="627" cy="472" r="11" stroke-width="3" fill="none"/>
+<circle cx="645" cy="472" r="11" stroke-width="3" fill="none"/>
+<circle cx="662" cy="472" r="11" stroke-width="3" fill="none"/>
+<ellipse cx="690" cy="452" rx="46" ry="15" stroke-width="4" fill="none"/>
+<circle cx="664" cy="438" r="11" stroke-width="3" fill="none"/>
+<circle cx="681" cy="438" r="11" stroke-width="3" fill="none"/>
+<circle cx="699" cy="438" r="11" stroke-width="3" fill="none"/>
+<circle cx="716" cy="438" r="11" stroke-width="3" fill="none"/>
+<ellipse cx="648" cy="420" rx="40" ry="15" stroke-width="4" fill="none"/>
+<circle cx="622" cy="406" r="11" stroke-width="3" fill="none"/>
+<circle cx="639" cy="406" r="11" stroke-width="3" fill="none"/>
+<circle cx="657" cy="406" r="11" stroke-width="3" fill="none"/>
+<circle cx="674" cy="406" r="11" stroke-width="3" fill="none"/>
+<path d="M716,470 L752,470 L746,508 M722,470 L720,508 M716,470 L720,508" stroke-width="4" fill="none"/>
+<rect x="712" y="458" width="44" height="14" rx="0" stroke-width="4" fill="none"/></g></svg>

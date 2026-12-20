@@ -1,0 +1,794 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>台南建築島 Tainan Architecture Island · WebGL 3D</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:linear-gradient(#B5D99C,#DFF0D2 55%,#B5D99C);color:#263238}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+.bar{position:absolute;left:calc(8px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right));display:flex;gap:6px;flex-wrap:wrap;align-items:center;z-index:5;pointer-events:none}
+.bar>*{pointer-events:auto}
+#top{top:calc(8px + env(safe-area-inset-top))}
+.ttl{background:#FFF9EE;border:2px solid #26323822;border-radius:999px;padding:7px 14px;font-weight:800;font-size:17px;box-shadow:0 2px 8px #0002}
+.ttl .en{font-size:12px;color:#5C5450;letter-spacing:.05em}
+button{font:inherit;font-size:14px;font-weight:700;border:2px solid #26323822;background:#FFF9EE;border-radius:999px;padding:7px 12px;cursor:pointer;box-shadow:0 2px 6px #0002;color:#263238}
+button .en{font-size:12px;color:#5C5450;font-weight:600}
+button[aria-pressed="true"]{background:#18A6F0;color:#fff}
+body.cute{background:linear-gradient(#FBDCE8,#DFF3FB 55%,#FDE9A8)}
+body.cute button{background:#FFF9EE;border-color:#F2A9C4}
+body.cute button[aria-pressed="true"]{background:#F28BB4;color:#fff}
+body.cute .ttl{background:#FFF9EE;border-color:#F2A9C4}button[aria-pressed="true"] .en{color:#EAF6FF}
+#dock{bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch}
+#dock .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#nums{display:none;flex:none;max-height:78px;overflow-y:auto;background:#fff8f4e8;border-radius:14px;padding:6px;justify-content:center}
+#nums button{font-size:12px;padding:5px 9px;box-shadow:none}
+#nums button[aria-pressed="true"]{background:#E8A04A;color:#fff}
+.panel{position:absolute;z-index:9;background:#FFFDFB;border-radius:18px;box-shadow:0 8px 30px #0004;padding:16px;max-height:76vh;overflow-y:auto}
+#info{right:calc(10px + env(safe-area-inset-right));top:calc(76px + env(safe-area-inset-top));width:min(360px,calc(100vw - 20px));display:none}
+#info h2{margin:2px 0;font-size:21px}#info .en{color:#5C5450;font-size:14px}
+#info .meta{color:#8A5E36;font-weight:700;margin:8px 0}
+#info p{line-height:1.65;margin:8px 0;font-size:15px}
+#info .src{font-size:13px;color:#546E7A}#info .srcLabel{display:block;margin-top:10px;font-weight:700}#info a.photoBtn{display:flex;align-items:center;justify-content:center;min-height:50px;margin:8px 0;padding:13px 16px;background:#1565C0;color:#fff;border-radius:14px;font-size:17px;font-weight:900;text-decoration:none;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(21,101,192,.3);box-shadow:0 3px 10px #1565C055;position:relative;z-index:2}#info a.photoBtn:active{background:#0D47A1}#info a.photoBtn .en{color:#DCEEFF;font-size:13px;margin-left:8px}
+#info .srcLabel{font-size:13px;color:#546E7A}#info .srcBtns{display:block;position:sticky;bottom:-16px;background:#FFFDFB;padding:4px 0 6px;z-index:3;box-shadow:0 -8px 14px #FFFDFB}
+.badge{display:inline-block;background:#F6C46E;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;margin:4px 4px 0 0}
+#sheet{left:50%;transform:translateX(-50%);bottom:104px;width:min(560px,calc(100vw - 20px));display:none}
+#sheet h2{margin:0 0 10px;font-size:19px}
+#sheet input{width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid #18A6F0;border-radius:12px}
+#results{margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:44vh;overflow-y:auto}
+#results button{text-align:left;border-radius:12px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border-radius:12px}
+.x{float:right;padding:4px 11px}
+#dock #months{display:none;gap:4px;flex-wrap:wrap;justify-content:center}
+#months button{padding:5px 9px;font-size:13px}
+#hint{position:absolute;left:calc(10px + env(safe-area-inset-left));top:calc(76px + env(safe-area-inset-top));z-index:4;background:#26323899;color:#fff;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.5;pointer-events:none}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:20;font-weight:800;font-size:18px;color:#1565C0;background:#CDEFF7cc;text-align:center;padding:20px}
+@media(max-width:900px){#hint{display:none}}
+@media(max-width:640px){#islands{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}#dock .row:last-child{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}#dock .row:last-child button{padding:2px 2px;line-height:1.15}#dock .row:last-child button .en{display:block}#top a{order:1}#music{order:2;margin-left:auto}.ttl{order:3;flex-basis:100%}#styles button{order:4}.first-launch-badge{bottom:calc(var(--dockH,0px) + 16px + env(safe-area-inset-bottom))!important}body.card-open .first-launch-badge{bottom:calc(8px + env(safe-area-inset-bottom))!important}#dock button{padding:4px 7px}#nums{max-height:64px}.ttl{font-size:14px;padding:6px 10px}button{font-size:12px;padding:5px 8px;min-height:40px}button .en{font-size:12px}#top a{display:inline-flex;align-items:center;min-height:40px}#hint{display:none}body.card-open #dock{display:none}#info{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));width:auto;top:auto;bottom:calc(62px + env(safe-area-inset-bottom));max-height:min(60dvh,calc(100dvh - 230px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#info .srcBtns{bottom:-12px}#sheet{bottom:calc(62px + env(safe-area-inset-bottom));max-height:62dvh}.panel{padding:12px}}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="loading">台南建築島 3D 載入中…<br>Loading Tainan Architecture Island 3D…</div>
+<div class="bar" id="top">
+ <a href="https://lihsunpeng.github.io/lihsun-studio/?v=60" style="background:#17304A;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;text-decoration:none;font-size:14px;box-shadow:0 2px 6px #0002">← 回主網頁 <span style="font-size:12px">Home</span></a>
+ <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v1</span></span>
+ <span id="styles" style="display:contents"></span>
+ <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
+ <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
+</div>
+<div id="hint">拖曳旋轉 · 滾輪/雙指縮放 · 右鍵拖曳平移 · 點建築/橋/人/車/船開小卡<br>Drag to orbit · Scroll/pinch to zoom · Tap buildings, bridges, people, cars, boats</div>
+<div class="panel" id="info"></div>
+<div class="panel" id="sheet"></div>
+<div class="bar" id="dock">
+ <div class="row" id="months"></div>
+ <div id="nums"></div>
+ <div class="row" id="islands"></div>
+ <div class="row">
+  <button data-act="search">索引搜尋 <span class="en">Search</span></button>
+  <button data-act="quiz">測驗 <span class="en">Quiz</span></button>
+  <button data-act="tour">導覽 <span class="en">Tour</span></button>
+  <button data-act="map">地圖集章 <span class="en">Stamps</span></button>
+  <button data-act="mind">心智圖 <span class="en">Mind Map</span></button>
+  <button data-act="color">色彩計劃 <span class="en">Colors</span></button>
+  <button data-act="guide">導覽小人 <span class="en">Guide</span></button>
+  <button data-act="about">關於 <span class="en">About</span></button>
+ </div>
+</div>
+<script type="module">
+/* 台南建築島 WebGL 3D — 移植台北建築島架構概念（厚量體島/參數建模/人車船/編號點選/四風格參數），
+   台北 app.js 為壓縮寫死之自製 WebGL 無法直接複製，故以 Three.js 重寫引擎、保留架構與功能清單。 */
+const DATA={"history": [{"island": "history", "name": "安平古堡（熱蘭遮城）", "en": "Fort Zeelandia (Anping Old Fort)", "meta": "1624–1634", "feat": "荷蘭人在臺最早的要塞，紅磚糯米牆與稜堡殘蹟見證大航海時代\nThe Dutch East India Company's earliest fortress in Taiwan, ", "architect": "荷蘭東印度公司", "history": "荷蘭人在臺最早的要塞，紅磚糯米牆與稜堡殘蹟見證大航海時代。", "historyEn": "The Dutch East India Company's earliest fortress in Taiwan, with red-brick bastion ruins from the Age of Exploration.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%AE%89%E5%B9%B3%E5%8F%A4%E5%A0%A1｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/statics/culture/", "outline": "outlines/history-01.svg"}, {"island": "history", "name": "赤崁樓（普羅民遮城）", "en": "Fort Provintia (Chihkan Tower)", "meta": "1653–1655", "feat": "荷蘭省城殘基上疊建海神廟與文昌閣，是府城行政商業原點。\nDutch provincial fort foundations topped by Qing sea-god and", "architect": "荷蘭東印度公司", "history": "荷蘭省城殘基上疊建海神廟與文昌閣，是府城行政商業原點。", "historyEn": "Dutch provincial fort foundations topped by Qing sea-god and Wenchang pavilions at Tainan's original civic core.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%B5%A4%E5%B4%81%E6%A8%93｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/attractions/detail/674/", "outline": "outlines/history-02.svg"}, {"island": "history", "name": "億載金城（二鯤鯓砲臺）", "en": "Eternal Golden Castle (Erkunshen Battery)", "meta": "1874–1876", "feat": "清末西式稜堡砲臺，方形平面四稜堡與護城河保存完整。\nA late-Qing Western-style bastion battery with a square plan", "architect": "沈葆楨主持、法籍工程師帛爾陀設計", "history": "清末西式稜堡砲臺，方形平面四稜堡與護城河保存完整。", "historyEn": "A late-Qing Western-style bastion battery with a square plan, four bastions and a moat.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%AF%A4%E9%AF%93%E7%A0%B2%E8%87%BA｜官方／原始出處 Official source：https://tcmb.culture.tw/zh-tw/detail?id=19831228000011&indexCode=BOCH_CountryCulture_11", "outline": "outlines/history-03.svg"}, {"island": "history", "name": "大南門（寧南門）", "en": "Great South Gate (Ningnan Gate)", "meta": "1725", "feat": "臺灣府城十四門之一，唯一僅存甕城的城門，兩層重簷歇山城樓\nOne of the fourteen prefectural gates and Taiwan's only surv", "architect": "待查", "history": "臺灣府城十四門之一，唯一僅存甕城的城門，兩層重簷歇山城樓。", "historyEn": "One of the fourteen prefectural gates and Taiwan's only surviving gate with a barbican.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%AF%A7%E5%8D%97%E9%96%80_(%E8%87%BA%E5%8D%97%E5%B8%82)｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/statics/culture/", "outline": "outlines/history-04.svg"}, {"island": "history", "name": "兌悅門", "en": "Duiyue Gate", "meta": "1835–1836", "feat": "西外城僅存城門，咾咕石基座紅磚上身，至今仍可人車通行。\nThe sole surviving outer-west gate, coral-stone based and st", "architect": "待查", "history": "西外城僅存城門，咾咕石基座紅磚上身，至今仍可人車通行。", "historyEn": "The sole surviving outer-west gate, coral-stone based and still open to traffic.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%85%8C%E6%82%85%E9%96%80｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/statics/culture/", "outline": "outlines/history-05.svg"}, {"island": "history", "name": "臺南孔子廟", "en": "Tainan Confucian Temple", "meta": "1665", "feat": "全臺首學，左學右廟格局與泮宮石坊為臺灣文廟之首。\nTaiwan's first academy and Confucian temple, with a school-l", "architect": "鄭經命建、陳永華擇地督建", "history": "全臺首學，左學右廟格局與泮宮石坊為臺灣文廟之首。", "historyEn": "Taiwan's first academy and Confucian temple, with a school-left, temple-right layout.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E5%AD%94%E5%AD%90%E5%BB%9F｜官方／原始出處 Official source：https://taiwangods.moi.gov.tw/html/Cultural/3_0011.aspx?i=107", "outline": "outlines/history-06.svg"}, {"island": "history", "name": "祀典武廟", "en": "State Temple of the Martial God", "meta": "1665", "feat": "全臺唯一列入祀典的關帝廟，66公尺朱紅山牆與五落屋脊獨步\nTaiwan's only state-rite Guandi temple, famed for its 66-met", "architect": "鄭經建關帝廳，建造者待查", "history": "全臺唯一列入祀典的關帝廟，66公尺朱紅山牆與五落屋脊獨步全臺。", "historyEn": "Taiwan's only state-rite Guandi temple, famed for its 66-metre red wall and five roof tiers.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E7%A5%80%E5%85%B8%E6%AD%A6%E5%BB%9F｜官方／原始出處 Official source：https://taiwangods.moi.gov.tw/html/Cultural/3_0011.aspx?i=28", "outline": "outlines/history-07.svg"}, {"island": "history", "name": "祀典大天后宮", "en": "Grand Matsu Temple", "meta": "1664（寧靖王府邸）／1683改廟", "feat": "原寧靖王府邸改建，臺灣最早官建媽祖廟、首座天后宮。\nConverted from Prince Ningjing's residence into Taiwan's fir", "architect": "鄭經為寧靖王朱術桂建府邸", "history": "原寧靖王府邸改建，臺灣最早官建媽祖廟、首座天后宮。", "historyEn": "Converted from Prince Ningjing's residence into Taiwan's first official Matsu temple.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E5%A4%A7%E5%A4%A9%E5%90%8E%E5%AE%AE｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/statics/religion/", "outline": "outlines/history-08.svg"}, {"island": "history", "name": "安平開臺天后宮", "en": "Kaitai Tianhou Temple, Anping", "meta": "1668", "feat": "安平渡口媽祖廟，軟身媽祖像相傳隨鄭成功船隊來臺。\nAnping's harbour Matsu temple, whose soft-bodied statue is s", "architect": "待查", "history": "安平渡口媽祖廟，軟身媽祖像相傳隨鄭成功船隊來臺。", "historyEn": "Anping's harbour Matsu temple, whose soft-bodied statue is said to have arrived with Koxinga's fleet.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%AE%89%E5%B9%B3%E5%A4%A9%E5%90%8E%E5%AE%AE｜官方／原始出處 Official source：https://web.tainan.gov.tw/tnanping/cp.aspx?n=20612&s=7274", "outline": "outlines/history-09.svg"}, {"island": "history", "name": "開元寺", "en": "Kaiyuan Temple", "meta": "1690", "feat": "鄭經北園別館改建的臺灣最早官建佛寺，七開間五落格局宏大。\nTaiwan's first official Buddhist temple, converted from Zhen", "architect": "王化行、王效宗就北園別館改建", "history": "鄭經北園別館改建的臺灣最早官建佛寺，七開間五落格局宏大。", "historyEn": "Taiwan's first official Buddhist temple, converted from Zheng Jing's northern villa.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E9%96%8B%E5%85%83%E5%AF%BA_(%E8%87%BA%E5%8D%97%E5%B8%82)｜官方／原始出處 Official source：https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=30", "outline": "outlines/history-10.svg"}, {"island": "history", "name": "臺南法華寺", "en": "Fahua Temple, Tainan", "meta": "1684", "feat": "李茂春夢蝶園舊址，法華夢蝶與延壽橋為府城七寺代表。\nBuilt on Li Maochun's Butterfly Dream Garden, known for its ", "architect": "蔣毓英集資建寺", "history": "李茂春夢蝶園舊址，法華夢蝶與延壽橋為府城七寺代表。", "historyEn": "Built on Li Maochun's Butterfly Dream Garden, known for its longevity bridge.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E6%B3%95%E8%8F%AF%E5%AF%BA｜官方／原始出處 Official source：https://tcmb.culture.tw/zh-tw/detail?indexCode=BOCH_CountryCulture_11&id=19850819000068", "outline": "outlines/history-11.svg"}, {"island": "history", "name": "竹溪寺", "en": "Zhuxi Temple", "meta": "1664–1665", "feat": "相傳臺灣最早佛寺，臨竹溪而名，了然世界匾列府城三大名匾。\nReputedly Taiwan's earliest Buddhist temple, by Bamboo Creek", "architect": "待查", "history": "相傳臺灣最早佛寺，臨竹溪而名，了然世界匾列府城三大名匾。", "historyEn": "Reputedly Taiwan's earliest Buddhist temple, by Bamboo Creek with a famed plaque.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E7%AB%B9%E6%BA%AA%E5%AF%BA｜官方／原始出處 Official source：https://tnsouth.tainan.gov.tw/News_Photo_Content.aspx?n=16962&s=7654605", "outline": "outlines/history-12.svg"}, {"island": "history", "name": "五妃廟", "en": "Temple of the Five Concubines", "meta": "1683", "feat": "墓廟合一的單進兩護龍建築，紀念寧靖王從死五妃。\nA tomb-and-temple honouring the five concubines who died wit", "architect": "寧靖王朱術桂葬五妃，建廟者待查", "history": "墓廟合一的單進兩護龍建築，紀念寧靖王從死五妃。", "historyEn": "A tomb-and-temple honouring the five concubines who died with Prince Ningjing.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E4%BA%94%E5%A6%83%E5%BB%9F｜官方／原始出處 Official source：https://historic.tainan.gov.tw/index.php?id=45&index=1&lang=cht&option=module&task=showlist", "outline": "outlines/history-13.svg"}, {"island": "history", "name": "鄭成功祖廟（鄭氏家廟）", "en": "Koxinga Ancestral Shrine", "meta": "1663", "feat": "鄭經奉祀其父鄭成功的家廟，是明鄭宗祠建築代表。\nZheng Jing's ancestral shrine to his father Koxinga, a Tungn", "architect": "鄭經建", "history": "鄭經奉祀其父鄭成功的家廟，是明鄭宗祠建築代表。", "historyEn": "Zheng Jing's ancestral shrine to his father Koxinga, a Tungning-era clan temple.", "source": "照片 Photo https://zh.wikipedia.org/zh-tw/%E9%84%AD%E6%88%90%E5%8A%9F%E7%A5%96%E5%BB%9F｜官方／原始出處 Official source：待查 To be verified", "outline": "outlines/history-14.svg"}, {"island": "history", "name": "陳德聚堂", "en": "Chen Deju Hall", "meta": "1664", "feat": "府城最古老祠堂，原鄭軍統領陳澤宅邸後改陳氏宗祠。\nTainan's oldest ancestral hall, once commander Chen Ze's res", "architect": "陳澤府邸，建造者待查", "history": "府城最古老祠堂，原鄭軍統領陳澤宅邸後改陳氏宗祠。", "historyEn": "Tainan's oldest ancestral hall, once commander Chen Ze's residence.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E9%99%B3%E5%BE%B7%E8%81%9A%E5%A0%82｜官方／原始出處 Official source：https://twtainan.net/zh-tw/attractions/detail/695/", "outline": "outlines/history-15.svg"}, {"island": "history", "name": "臺灣府城隍廟", "en": "Taiwan Prefecture City God Temple", "meta": "1669", "feat": "臺灣最早官建城隍廟，爾來了匾與大算盤對望警世。\nTaiwan's earliest official City God temple, with its famous ", "architect": "待查", "history": "臺灣最早官建城隍廟，爾來了匾與大算盤對望警世。", "historyEn": "Taiwan's earliest official City God temple, with its famous 'You Have Come' plaque and giant abacus.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E5%BA%9C%E5%9F%8E%E9%9A%8D%E5%BB%9F｜官方／原始出處 Official source：https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=21", "outline": "outlines/history-16.svg"}, {"island": "history", "name": "臺南北極殿", "en": "Beiji Temple, Tainan", "meta": "約1669以前", "feat": "鷲嶺高地大上帝廟，存臺灣唯一明鄭古匾威靈赫奕，黑色廟貌罕\nThe Great Emperor temple on Jiuling hill, holding Taiwan's o", "architect": "待查", "history": "鷲嶺高地大上帝廟，存臺灣唯一明鄭古匾威靈赫奕，黑色廟貌罕見。", "historyEn": "The Great Emperor temple on Jiuling hill, holding Taiwan's only surviving Tungning plaque.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E5%8C%97%E6%A5%B5%E6%AE%BF｜官方／原始出處 Official source：https://taiwangods.moi.gov.tw/html/cultural_cn/3_0011.aspx?i=11", "outline": "outlines/history-17.svg"}, {"island": "history", "name": "風神廟暨接官亭", "en": "Wind God Temple and Jieguan Pavilion", "meta": "1739", "feat": "全臺唯一主祀風神廟，與接官亭石坊同為府城海口門戶。\nTaiwan's only Wind God temple, paired with the officials' re", "architect": "臺灣道鄂善倡建，蔣元樞增建石坊", "history": "全臺唯一主祀風神廟，與接官亭石坊同為府城海口門戶。", "historyEn": "Taiwan's only Wind God temple, paired with the officials' reception pavilion at the old harbour gate.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%8E%A5%E5%AE%98%E4%BA%AD_(%E8%87%BA%E5%8D%97%E5%B8%82)｜官方／原始出處 Official source：https://tcmb.culture.tw/zh-tw/detail?id=19851127000055&indexCode=BOCH_CountryCulture_11", "outline": "outlines/history-18.svg"}], "dining": [{"island": "dining", "name": "西市場（大菜市）", "en": "West Market (Da Caishi)", "meta": "1905（1912重建）", "feat": "台南第一座公營市場，馬薩式屋頂與老虎窗的鋼筋混凝土本館為\nTainan's first public market, its 1912 reinforced-concrete h", "architect": "待查", "history": "台南第一座公營市場，馬薩式屋頂與老虎窗的鋼筋混凝土本館為市定古蹟。", "historyEn": "Tainan's first public market, its 1912 reinforced-concrete hall with a Mansard roof is a municipal heritage site.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%B8%82%E5%A0%B4_(%E8%87%BA%E5%8D%97%E5%B8%82)｜官方／原始出處 Official source：https://tmach-culture.tainan.gov.tw/page.asp?mainid=44CB19CA-4F39-4625-A6FA-176BF9899211", "outline": "outlines/dining-01.svg"}, {"island": "dining", "name": "東菜市（東市場）", "en": "East Market (Dong Caishi)", "meta": "1909", "feat": "台南第二座現代化公設市場，鋼架屋頂、檜木攤台與洗石子牆保\nTainan's second modern public market, retaining its steel-tr", "architect": "待查", "history": "台南第二座現代化公設市場，鋼架屋頂、檜木攤台與洗石子牆保留至今，素有好野人菜市場之稱。", "historyEn": "Tainan's second modern public market, retaining its steel-truss roof, cypress stalls and washed-stone walls.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%9D%B1%E8%8F%9C%E5%B8%82｜官方／原始出處 Official source：https://marketoffice.tainan.gov.tw/news_content.aspx?n=44648&s=8749275", "outline": "outlines/dining-02.svg"}, {"island": "dining", "name": "水仙宮市場", "en": "Shuixian Temple Market", "meta": "1918（1959設長樂市場，1985火災後重建）", "feat": "五條港南勢港畔、水仙宮廟埕發展出的老市集，被稱為台南的廚\nAn old market grown around Shuixian Temple on the former Fiv", "architect": "待查", "history": "五條港南勢港畔、水仙宮廟埕發展出的老市集，被稱為台南的廚房。", "historyEn": "An old market grown around Shuixian Temple on the former Five Channels waterfront, known as Tainan's kitchen.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%B0%B4%E4%BB%99%E5%AE%AE%E5%B8%82%E5%A0%B4｜官方／原始出處 Official source：https://marketoffice.tainan.gov.tw/news_content.aspx?n=44648&s=8749304", "outline": "outlines/dining-03.svg"}, {"island": "dining", "name": "沙卡里巴（康樂市場）", "en": "Sakariba (Kangle Market)", "meta": "1926設盛場（1930年代成形）", "feat": "日文盛り場音譯的小吃群聚地，棺材板、鱔魚意麵與鼎邊趖的發\nA snack quarter named from the Japanese sakariba, birthplace", "architect": "待查", "history": "日文盛り場音譯的小吃群聚地，棺材板、鱔魚意麵與鼎邊趖的發跡舞台。", "historyEn": "A snack quarter named from the Japanese sakariba, birthplace of coffin bread, eel noodles and dingbianzuo.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%B2%99%E5%8D%A1%E9%87%8C%E5%B7%B4｜官方／原始出處 Official source：https://marketoffice.tainan.gov.tw/News_Content.aspx?n=44648&s=8749330", "outline": "outlines/dining-04.svg"}, {"island": "dining", "name": "神農街（北勢街）", "en": "Shennong Street (Beishi Street)", "meta": "清康熙末年", "feat": "五條港南勢港北側港街，兩層木造街屋一樓店面、二樓倉庫，是\nA Five Channels port street of two-storey timber shophouses,", "architect": "待查", "history": "五條港南勢港北側港街，兩層木造街屋一樓店面、二樓倉庫，是保存較好的老街。", "historyEn": "A Five Channels port street of two-storey timber shophouses, shops below and warehouses above.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8C%97%E5%8B%A2%E8%A1%97｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/attractions/detail/1351/", "outline": "outlines/dining-05.svg"}, {"island": "dining", "name": "國華友愛商圈", "en": "Guohua-Youai Shopping District", "meta": "1980年代舶來品街（商圈成形）", "feat": "以友愛街為核心涵蓋國華街、正興街與西門淺草，府城傳統美食\nCentered on Youai Street and spanning Guohua and Zhengxing s", "architect": "待查", "history": "以友愛街為核心涵蓋國華街、正興街與西門淺草，府城傳統美食與老店最密集的街區。", "historyEn": "Centered on Youai Street and spanning Guohua and Zhengxing streets, Tainan's densest cluster of heritage eateries.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8F%8B%E6%84%9B%E5%95%86%E5%9C%88｜官方／原始出處 Official source：https://data.tainan.gov.tw/Resource/0998fe9a-5ac7-4b44-bfa2-c40d8e31e174", "outline": "outlines/dining-06.svg"}, {"island": "dining", "name": "安平老街（延平街）", "en": "Anping Old Street (Yanping Street)", "meta": "17世紀荷蘭時期", "feat": "荷蘭人在安平建立的第一條街道，有台灣第一街之稱，老屋劍獅\nThe first street built by the Dutch in Anping, lined with ol", "architect": "待查", "history": "荷蘭人在安平建立的第一條街道，有台灣第一街之稱，老屋劍獅、風獅爺與蜜餞蝦餅老店林立。", "historyEn": "The first street built by the Dutch in Anping, lined with old houses, sword-lion plaques and heritage snack shops.", "source": "照片 Photo https://en.wikipedia.org/wiki/Anping_Old_Street｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/attractions/detail/812/", "outline": "outlines/dining-07.svg"}, {"island": "dining", "name": "度小月擔仔麵老店", "en": "Du Hsiao Yueh Danzai Noodles (original shop)", "meta": "1895", "feat": "漁民洪芋頭在無法出海的小月挑擔賣麵，擔仔麵由此發源，傳承\nFisherman Hong Yutou sold shoulder-pole noodles in the rough", "architect": "創辦人洪芋頭", "history": "漁民洪芋頭在無法出海的小月挑擔賣麵，擔仔麵由此發源，傳承四代的老店街屋。", "historyEn": "Fisherman Hong Yutou sold shoulder-pole noodles in the rough-sea off-season, originating danzai noodles in 1895.", "source": "照片 Photo https://zh.wikipedia.org/zh-tw/%E6%93%94%E4%BB%94%E9%BA%B5｜官方／原始出處 Official source：https://noodle1895.com/about-du-hsiao-yueh/", "outline": "outlines/dining-08.svg"}, {"island": "dining", "name": "花園夜市", "en": "Garden Night Market", "meta": "1999（2005遷現址）", "feat": "台南規模最大流動夜市，近四百攤分區排列，曾登全球熱門打卡\nTainan's largest roving night market with nearly 400 zoned s", "architect": "待查", "history": "台南規模最大流動夜市，近四百攤分區排列，曾登全球熱門打卡地點第12名。", "historyEn": "Tainan's largest roving night market with nearly 400 zoned stalls, once ranked 12th among global check-in spots.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%8A%B1%E5%9C%92%E5%A4%9C%E5%B8%82｜官方／原始出處 Official source：https://marketoffice.tainan.gov.tw/News_Content.aspx?n=44664&s=8741819", "outline": "outlines/dining-09.svg"}, {"island": "dining", "name": "武聖夜市", "en": "Wusheng Night Market", "meta": "1984", "feat": "台南歷史最悠久的大型趕集型夜市，民族路夜市禁攤後郊區流動\nTainan's oldest large roving night market, born after the Mi", "architect": "待查", "history": "台南歷史最悠久的大型趕集型夜市，民族路夜市禁攤後郊區流動夜市的起點。", "historyEn": "Tainan's oldest large roving night market, born after the Minzu Road night market was closed in 1983.", "source": "照片 Photo https://zh.wikipedia.org/zh-tw/%E6%AD%A6%E8%81%96%E5%A4%9C%E5%B8%82｜官方／原始出處 Official source：https://marketoffice.tainan.gov.tw/News_Content.aspx?n=44651&s=8747428", "outline": "outlines/dining-10.svg"}, {"island": "dining", "name": "予島 YuDao（米其林一星＋綠星）", "en": "YuDao — MICHELIN One Star + Green Star", "meta": "2026一星・綠星・年度開業大獎", "feat": "漁光島精緻餐飲，台南首家米其林星級餐廳，2026一舉摘一\nTainan's first MICHELIN-starred restaurant (2026 One Star, G", "architect": "主廚楊柏偉・時尚臺灣菜", "history": "漁光島精緻餐飲，台南首家米其林星級餐廳，2026一舉摘一星、綠星與年度開業大獎；在地食材七成取自台南。台南無二星、三星餐廳。", "historyEn": "Tainan's first MICHELIN-starred restaurant (2026 One Star, Green Star, Opening of the Year) on Yuguang Island; Tainan has no two- or three-star restaurant.", "source": "照片 Photo https://www.yudaotw.com/｜官方／原始出處 Official source：https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8826308", "outline": "outlines/dining-11.svg"}, {"island": "dining", "name": "阿美飯店（必比登）", "en": "A-Mei Restaurant — Bib Gourmand", "meta": "2026必比登推介", "feat": "府城老臺菜宴席代表，砂鍋鴨、桂花干貝為招牌，連年必比登。\nClassic Tainan banquet Taiwanese cuisine, famed for clay-pot", "architect": "臺灣菜・砂鍋鴨", "history": "府城老臺菜宴席代表，砂鍋鴨、桂花干貝為招牌，連年必比登。", "historyEn": "Classic Tainan banquet Taiwanese cuisine, famed for clay-pot duck; Bib Gourmand 2026.", "source": "照片 Photo https://whitneyblog.com/bib-gourmand-tainan-2026/｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/statics/michelin-guide/", "outline": "outlines/dining-12.svg"}, {"island": "dining", "name": "西羅殿牛肉湯（必比登）", "en": "Xiluodian Beef Soup — Bib Gourmand", "meta": "2026必比登推介", "feat": "北區公園南路清晨溫體牛肉湯代表，配肉燥飯。\nIconic dawn fresh-beef soup in North District; Bib Gourmand ", "architect": "小吃・牛肉湯", "history": "北區公園南路清晨溫體牛肉湯代表，配肉燥飯。", "historyEn": "Iconic dawn fresh-beef soup in North District; Bib Gourmand 2026.", "source": "照片 Photo https://whitneyblog.com/bib-gourmand-tainan-2026/｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/statics/michelin-guide/", "outline": "outlines/dining-13.svg"}, {"island": "dining", "name": "阿興虱目魚（必比登）", "en": "A-Xing Milkfish — Bib Gourmand", "meta": "2026必比登推介", "feat": "煎魚肚、虱目魚腸與豬頭飯，台南虱目魚全餐代表。\nMilkfish specialist — fried belly and intestines; Bib Gourma", "architect": "小吃・虱目魚", "history": "煎魚肚、虱目魚腸與豬頭飯，台南虱目魚全餐代表。", "historyEn": "Milkfish specialist — fried belly and intestines; Bib Gourmand 2026.", "source": "照片 Photo https://whitneyblog.com/bib-gourmand-tainan-2026/｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/statics/michelin-guide/", "outline": "outlines/dining-14.svg"}, {"island": "dining", "name": "葉家小卷米粉（必比登）", "en": "Ye Family Squid Rice Noodles — Bib Gourmand", "meta": "2026必比登推介", "feat": "國華街老攤，鮮甜小卷配粗米粉，府城早餐經典。\nGuohua Street classic squid rice noodles; Bib Gourmand 2026.", "architect": "小吃・小卷米粉", "history": "國華街老攤，鮮甜小卷配粗米粉，府城早餐經典。", "historyEn": "Guohua Street classic squid rice noodles; Bib Gourmand 2026.", "source": "照片 Photo https://whitneyblog.com/bib-gourmand-tainan-2026/｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/statics/michelin-guide/", "outline": "outlines/dining-15.svg"}, {"island": "dining", "name": "一味品碗粿（必比登）", "en": "Yi Wei Pin — Bib Gourmand", "meta": "2026必比登推介", "feat": "永樂市場碗粿配虱目魚羹，國華街必吃。\nSavory rice pudding with milkfish soup at Yongle Market; Bib", "architect": "小吃・碗粿魚羹", "history": "永樂市場碗粿配虱目魚羹，國華街必吃。", "historyEn": "Savory rice pudding with milkfish soup at Yongle Market; Bib Gourmand 2026.", "source": "照片 Photo https://whitneyblog.com/bib-gourmand-tainan-2026/｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/statics/michelin-guide/", "outline": "outlines/dining-16.svg"}, {"island": "dining", "name": "落成米糕（必比登）", "en": "Luocheng Migao — Bib Gourmand", "meta": "2026必比登推介", "feat": "民族路老店米糕配四神湯，府城米食代表。\nHeritage sticky-rice cake with four-herb soup; Bib Gourmand ", "architect": "小吃・米糕四神湯", "history": "民族路老店米糕配四神湯，府城米食代表。", "historyEn": "Heritage sticky-rice cake with four-herb soup; Bib Gourmand 2026.", "source": "照片 Photo https://whitneyblog.com/bib-gourmand-tainan-2026/｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/statics/michelin-guide/", "outline": "outlines/dining-17.svg"}, {"island": "dining", "name": "竹記冬菜鴨（必比登・2026新入選）", "en": "Zhuji Winter-Vegetable Duck — Bib Gourmand (new 2026)", "meta": "2026必比登新入選", "feat": "1942年老店，煙燻鴨肉、冬菜鴨冬粉，2026新進必比登\nSince 1942; smoked duck and winter-vegetable duck noodles, n", "architect": "街頭食物・冬菜鴨", "history": "1942年老店，煙燻鴨肉、冬菜鴨冬粉，2026新進必比登。", "historyEn": "Since 1942; smoked duck and winter-vegetable duck noodles, new Bib Gourmand 2026.", "source": "照片 Photo https://whitneyblog.com/bib-gourmand-tainan-2026/｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/statics/michelin-guide/", "outline": "outlines/dining-18.svg"}, {"island": "dining", "name": "阿霞飯店", "en": "A-Sha Restaurant", "meta": "1940起（家族紀錄1936）", "feat": "興濟宮前小攤起家的府城宴席臺菜代表，紅蟳米糕、招牌拼盤、\nA Tainan banquet icon grown from a temple-front stall, famed", "architect": "創辦人吳錦霞", "history": "興濟宮前小攤起家的府城宴席臺菜代表，紅蟳米糕、招牌拼盤、炒鱔魚為經典，立勛指定保留。", "historyEn": "A Tainan banquet icon grown from a temple-front stall, famed for crab sticky rice; kept at Lihsun's request.", "source": "照片 Photo https://www.1940tainan.com/1940｜官方／原始出處 Official source：https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8700899", "outline": "outlines/dining-19.svg"}, {"island": "dining", "name": "新化老街", "en": "Xinhua Old Street", "meta": "1921起・1937造街", "feat": "中正路仿巴洛克洋樓街屋，1921年首棟林先生布行帶動仿建\nBaroque-style shophouses on Zhongzheng Road, begun in 1921 a", "architect": "待查", "history": "中正路仿巴洛克洋樓街屋，1921年首棟林先生布行帶動仿建，1937年統一造街，老商號與古早味美食林立，立勛指定保留。", "historyEn": "Baroque-style shophouses on Zhongzheng Road, begun in 1921 and unified in 1937; kept at Lihsun's request.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%96%B0%E5%8C%96%E8%80%81%E8%A1%97｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/attractions/detail/559/", "outline": "outlines/dining-20.svg"}], "modern": [{"island": "modern", "name": "原臺南州廳（國立臺灣文學館）", "en": "Former Tainan Prefectural Hall (National Museum of Taiwan Literature)", "meta": "1916", "feat": "馬薩式屋頂與衛塔的國定古蹟官廳，今為臺灣首座國家級文學博\nA national monument with a Mansard roof and guard towers, no", "architect": "森山松之助", "history": "馬薩式屋頂與衛塔的國定古蹟官廳，今為臺灣首座國家級文學博物館。", "historyEn": "A national monument with a Mansard roof and guard towers, now Taiwan's first national literature museum.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E5%B7%9E%E5%BB%B3｜官方／原始出處 Official source：https://www.nmtl.gov.tw/News_Content.aspx?n=3891&sms=13121&s=243560", "outline": "outlines/modern-01.svg"}, {"island": "modern", "name": "原臺南地方法院（司法博物館）", "en": "Former Tainan District Court (Judicial Museum)", "meta": "1914", "feat": "巴洛克式大型法院，臺灣現存最古老大型法院建築，今為司法博\nA Baroque courthouse, Taiwan's oldest surviving large court ", "architect": "森山松之助（一說小野木孝治）", "history": "巴洛克式大型法院，臺灣現存最古老大型法院建築，今為司法博物館。", "historyEn": "A Baroque courthouse, Taiwan's oldest surviving large court building, now a judicial museum.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E5%9C%B0%E6%96%B9%E6%B3%95%E9%99%A2_(%E5%8F%A4%E8%B9%9F)｜官方／原始出處 Official source：https://data.boch.gov.tw/upload/documents/2019-08-22/36f1fb44-638d-4586-9d6a-7f505609202c/103%E5%B9%B4%E5%85%AC%E5%91%8A.pdf", "outline": "outlines/modern-02.svg"}, {"island": "modern", "name": "臺南車站", "en": "Tainan Railway Station", "meta": "1936", "feat": "折衷主義二層車站，二樓曾設鐵道飯店，為日治時期唯一附旅館\nAn eclectic two-storey station whose upper floor once housed", "architect": "宇敷赳夫", "history": "折衷主義二層車站，二樓曾設鐵道飯店，為日治時期唯一附旅館車站。", "historyEn": "An eclectic two-storey station whose upper floor once housed Taiwan's only station hotel.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8F%B0%E5%8D%97%E8%BB%8A%E7%AB%99｜官方／原始出處 Official source：待查 To be verified", "outline": "outlines/modern-03.svg"}, {"island": "modern", "name": "林百貨", "en": "Hayashi Department Store", "meta": "1932", "feat": "南臺灣第一間百貨公司，六層樓高並設電梯與頂樓神社。\nSouthern Taiwan's first department store, six storeys with a", "architect": "梅澤捨次郎", "history": "南臺灣第一間百貨公司，六層樓高並設電梯與頂樓神社。", "historyEn": "Southern Taiwan's first department store, six storeys with an elevator and rooftop shrine.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%9E%97%E7%99%BE%E8%B2%A8｜官方／原始出處 Official source：https://www.hayashi.com.tw/about.php", "outline": "outlines/modern-04.svg"}, {"island": "modern", "name": "原臺南警察署（臺南市美術館1館）", "en": "Former Tainan Police Station (Tainan Art Museum Building 1)", "meta": "1931", "feat": "裝飾藝術式樣警察署，十三溝面磚外牆，今為美術館1館。\nAn Art Deco police station clad in grooved tiles, now Tainan", "architect": "梅澤捨次郎", "history": "裝飾藝術式樣警察署，十三溝面磚外牆，今為美術館1館。", "historyEn": "An Art Deco police station clad in grooved tiles, now Tainan Art Museum Building 1.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E8%AD%A6%E5%AF%9F%E7%BD%B2｜官方／原始出處 Official source：https://www.tnam.museum/about_us/building", "outline": "outlines/modern-05.svg"}, {"island": "modern", "name": "原臺南合同廳舍", "en": "Former Tainan Joint Government Office", "meta": "1938", "feat": "消防、派出所與警察會館聯合辦公廳，中央六層望火樓為昔日市\nA joint fire, police and hall office centred on a six-storey", "architect": "臺南州土木課營繕係（主任技師住谷茂夫）", "history": "消防、派出所與警察會館聯合辦公廳，中央六層望火樓為昔日市區最高建築。", "historyEn": "A joint fire, police and hall office centred on a six-storey fire-watch tower, once the city's tallest.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E5%90%88%E5%90%8C%E5%BB%B3%E8%88%8D｜官方／原始出處 Official source：https://119.tainan.gov.tw/News_Content.aspx?n=25498&s=7691534", "outline": "outlines/modern-06.svg"}, {"island": "modern", "name": "原日本勸業銀行臺南支店", "en": "Former Nippon Kangyo Bank Tainan Branch", "meta": "1937", "feat": "埃及神廟式柱廊的近世復興式銀行，今為臺灣土地銀行臺南分行\nA revival-style bank with an Egyptian-temple colonnade, now ", "architect": "日本勸業銀行營繕課", "history": "埃及神廟式柱廊的近世復興式銀行，今為臺灣土地銀行臺南分行。", "historyEn": "A revival-style bank with an Egyptian-temple colonnade, now Land Bank's Tainan branch.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E6%97%A5%E6%9C%AC%E5%8B%B8%E6%A5%AD%E9%8A%80%E8%A1%8C%E8%87%BA%E5%8D%97%E6%94%AF%E5%BA%97｜官方／原始出處 Official source：待查 To be verified", "outline": "outlines/modern-07.svg"}, {"island": "modern", "name": "原臺南測候所", "en": "Former Tainan Weather Station", "meta": "1898", "feat": "十八邊形辦公樓環繞中央風力塔，俗稱胡椒管，為臺灣現存最古\nAn 18-sided office ring around a central wind tower, Taiwan'", "architect": "待查", "history": "十八邊形辦公樓環繞中央風力塔，俗稱胡椒管，為臺灣現存最古老氣象建築。", "historyEn": "An 18-sided office ring around a central wind tower, Taiwan's oldest surviving weather building.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E6%B8%AC%E5%80%99%E6%89%80｜官方／原始出處 Official source：https://www.cwa.gov.tw/V8/C/A/organ/SRWC.html", "outline": "outlines/modern-08.svg"}, {"island": "modern", "name": "原臺南公會堂", "en": "Former Tainan Public Hall", "meta": "1911", "feat": "臺南第一座公共集會現代建築，法國式屋頂，今為吳園藝文中心\nTainan's first modern public assembly hall with a French roo", "architect": "矢田貝靜睦", "history": "臺南第一座公共集會現代建築，法國式屋頂，今為吳園藝文中心一部分。", "historyEn": "Tainan's first modern public assembly hall with a French roof, now part of Wu Garden Arts Centre.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E5%85%AC%E6%9C%83%E5%A0%82｜官方／原始出處 Official source：待查 To be verified", "outline": "outlines/modern-09.svg"}, {"island": "modern", "name": "原臺南武德殿", "en": "Former Tainan Butokuden", "meta": "1936", "feat": "鋼筋混凝土仿社殿式武道館，入母屋造十字脊頂，今為忠義國小\nA reinforced-concrete shrine-style martial arts hall with a ", "architect": "臺南州廳土木課營繕係", "history": "鋼筋混凝土仿社殿式武道館，入母屋造十字脊頂，今為忠義國小禮堂。", "historyEn": "A reinforced-concrete shrine-style martial arts hall with a cross-ridged irimoya roof.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E6%AD%A6%E5%BE%B7%E6%AE%BF｜官方／原始出處 Official source：https://nchdb.boch.gov.tw/assets/overview/monument/19980626000005", "outline": "outlines/modern-10.svg"}, {"island": "modern", "name": "原臺南縣知事官邸", "en": "Former Tainan County Governor's Residence", "meta": "1900", "feat": "和洋二館格局與四邊拱廊的首長官邸，曾作皇族御泊所。\nA governor's residence pairing Japanese and Western wings wi", "architect": "明田藤吉", "history": "和洋二館格局與四邊拱廊的首長官邸，曾作皇族御泊所。", "historyEn": "A governor's residence pairing Japanese and Western wings with surrounding arcades, once an imperial lodging.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E7%B8%A3%E7%9F%A5%E4%BA%8B%E5%AE%98%E9%82%B8｜官方／原始出處 Official source：https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=7889372", "outline": "outlines/modern-11.svg"}, {"island": "modern", "name": "原臺南高等工業學校校舍（成大博物館）", "en": "Former Tainan Higher Industrial School (NCKU Museum)", "meta": "1933", "feat": "成功大學前身本館，十三溝面磚與車寄，歷史式樣過渡現代式樣\nThe main hall of NCKU's predecessor, in grooved tile, markin", "architect": "臺灣總督府官房營繕課（井手薰課長時期）", "history": "成功大學前身本館，十三溝面磚與車寄，歷史式樣過渡現代式樣。", "historyEn": "The main hall of NCKU's predecessor, in grooved tile, marking a transition toward modernism.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E9%AB%98%E7%AD%89%E5%B7%A5%E6%A5%AD%E5%AD%B8%E6%A0%A1%E6%A0%A1%E8%88%8D｜官方／原始出處 Official source：https://museum.ncku.edu.tw/upload/publication/2022080910473665.pdf", "outline": "outlines/modern-12.svg"}, {"island": "modern", "name": "原臺南州立第二中學校校舍本館暨講堂", "en": "Former Tainan Second Middle School Main Building and Auditorium", "meta": "1928、1931", "feat": "南一中紅樓與仿羅馬式小禮堂，倫巴底帶與複合拱圈為學院風格\nTainan First Senior High's red-brick hall and Romanesque aud", "architect": "本館：臺南州土木課營繕係；講堂：臺灣總督府官房營繕課", "history": "南一中紅樓與仿羅馬式小禮堂，倫巴底帶與複合拱圈為學院風格代表。", "historyEn": "Tainan First Senior High's red-brick hall and Romanesque auditorium with Lombard bands and compound arches.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E5%B7%9E%E7%AB%8B%E7%AC%AC%E4%BA%8C%E4%B8%AD%E5%AD%B8%E6%A0%A1%E6%A0%A1%E8%88%8D%E6%9C%AC%E9%A4%A8%E6%9A%A8%E8%AC%9B%E5%A0%82｜官方／原始出處 Official source：https://www.tneast.gov.tw/en/News_Photo_Content.aspx?n=37773&s=7951327", "outline": "outlines/modern-13.svg"}, {"island": "modern", "name": "原嘉南大圳組合事務所", "en": "Former Chianan Irrigation Association Office", "meta": "1940", "feat": "現代主義初期 L 形水利官署，機能導向且少裝飾。\nAn early-modernist L-shaped irrigation office, functional in", "architect": "住谷茂夫", "history": "現代主義初期 L 形水利官署，機能導向且少裝飾。", "historyEn": "An early-modernist L-shaped irrigation office, functional in plan with little ornament.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E5%98%89%E5%8D%97%E5%A4%A7%E5%9C%B3%E7%B5%84%E5%90%88%E4%BA%8B%E5%8B%99%E6%89%80｜官方／原始出處 Official source：待查 To be verified", "outline": "outlines/modern-14.svg"}, {"island": "modern", "name": "原臺南放送局", "en": "Former Tainan Broadcasting Station", "meta": "1932", "feat": "現代主義過渡期廣播局，圓窗與八角窗並置，今為南門電影書院\nA transitional-modernist radio station mixing round and octa", "architect": "待查", "history": "現代主義過渡期廣播局，圓窗與八角窗並置，今為南門電影書院。", "historyEn": "A transitional-modernist radio station mixing round and octagonal windows, now a film centre.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E6%94%BE%E9%80%81%E5%B1%80｜官方／原始出處 Official source：https://creativetainan.culture.tainan.gov.tw/index.php?option=member&task=minfo&id=81&lang=cht", "outline": "outlines/modern-15.svg"}, {"island": "modern", "name": "原臺南愛國婦人會館", "en": "Former Tainan Patriotic Women's Association Hall", "meta": "1940", "feat": "日本本土洋風住宅式會館，前後棟以廊道相連，戰後曾作美國新\nA Japanese Western-style hall of linked front and rear wings", "architect": "待查", "history": "日本本土洋風住宅式會館，前後棟以廊道相連，戰後曾作美國新聞處圖書館。", "historyEn": "A Japanese Western-style hall of linked front and rear wings, later a USIS library.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E6%84%9B%E5%9C%8B%E5%A9%A6%E4%BA%BA%E6%9C%83%E9%A4%A8｜官方／原始出處 Official source：https://web.tainan.gov.tw/tnwcdo/News_Content.aspx?n=26178&s=7714399", "outline": "outlines/modern-16.svg"}, {"island": "modern", "name": "原臺南山林事務所", "en": "Former Tainan Forestry Office", "meta": "約1925（確切年代待查）", "feat": "紅磚二層林務官署，一樓平拱窗、二樓圓拱窗，今為葉石濤文學\nA two-storey red-brick forestry office, now the Yeh Shih-tao", "architect": "待查", "history": "紅磚二層林務官署，一樓平拱窗、二樓圓拱窗，今為葉石濤文學紀念館。", "historyEn": "A two-storey red-brick forestry office, now the Yeh Shih-tao Literature Memorial Hall.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E5%B1%B1%E6%9E%97%E4%BA%8B%E5%8B%99%E6%89%80｜官方／原始出處 Official source：https://nchdb.boch.gov.tw/assets/advanceSearch/monument/20030513000008", "outline": "outlines/modern-17.svg"}, {"island": "modern", "name": "原臺南廳長官邸", "en": "Former Tainan Prefect's Residence", "meta": "約1898-1906", "feat": "和洋併置式官舍，木造洋館迴廊與托架雕刻精緻，和館僅存遺構\nA Japanese-Western official residence whose timber Western w", "architect": "待查", "history": "和洋併置式官舍，木造洋館迴廊與托架雕刻精緻，和館僅存遺構。", "historyEn": "A Japanese-Western official residence whose timber Western wing retains fine veranda brackets.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%87%BA%E5%8D%97%E5%BB%B3%E9%95%B7%E5%AE%98%E9%82%B8｜官方／原始出處 Official source：https://nchdb.boch.gov.tw/assets/overview/monument/20010716000003", "outline": "outlines/modern-18.svg"}, {"island": "modern", "name": "原臺灣省立成功大學總圖書館（成大未來館）", "en": "Former Provincial Cheng Kung University Library (NCKU Future Venue)", "meta": "1959", "feat": "美援時期國際式樣現代主義圖書館，水平開窗、遮陽板與底層挑\nA US-aid-era International Style library with ribbon windows", "architect": "王濟昌、吳梅興（普渡大學顧問傅立爾指導）", "history": "美援時期國際式樣現代主義圖書館，水平開窗、遮陽板與底層挑空。", "historyEn": "A US-aid-era International Style library with ribbon windows, sunshades and a pilotis ground floor.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%88%90%E5%8A%9F%E5%A4%A7%E5%AD%B8%E8%88%8A%E7%B8%BD%E5%9C%96%E6%9B%B8%E9%A4%A8｜官方／原始出處 Official source：https://www.tneast.gov.tw/News_Photo_Content.aspx?n=23763&s=7672264", "outline": "outlines/modern-19.svg"}, {"island": "modern", "name": "全美戲院", "en": "Chuan Mei Theatre", "meta": "1950", "feat": "戰後重建戲院，仿巴洛克立面與手繪電影看板為臺南電影文化地\nA postwar cinema with a Baroque-inspired facade, famed for h", "architect": "李清池（據報導）", "history": "戰後重建戲院，仿巴洛克立面與手繪電影看板為臺南電影文化地標。", "historyEn": "A postwar cinema with a Baroque-inspired facade, famed for hand-painted film billboards.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%85%A8%E7%BE%8E%E6%88%B2%E9%99%A2｜官方／原始出處 Official source：待查 To be verified", "outline": "outlines/modern-20.svg"}], "contemporary": [{"island": "contemporary", "name": "臺南市美術館2館", "en": "Tainan Art Museum Building 2", "meta": "2019", "feat": "鳳凰花轉化五角碎形屋頂、白色方盒錯落堆疊，普立茲克獎得主\nA pentagonal fractal roof derived from the flame-tree flower", "architect": "坂茂建築設計事務所（坂茂）＋石昭永", "history": "鳳凰花轉化五角碎形屋頂、白色方盒錯落堆疊，普立茲克獎得主坂茂在台代表作。", "historyEn": "A pentagonal fractal roof derived from the flame-tree flower, with stacked white boxes by Pritzker laureate Shigeru Ban.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E5%B8%82%E7%BE%8E%E8%A1%93%E9%A4%A8｜官方／原始出處 Official source：https://www.tnam.museum/", "outline": "outlines/contemporary-01.svg"}, {"island": "contemporary", "name": "河樂廣場", "en": "The Spring (Tainan Spring)", "meta": "2020", "feat": "拆除中國城保留樑柱遺構，改成下凹式城市潟湖親水廣場，連結\nThe demolished China Town mall was turned into a sunken urba", "architect": "MVRDV（Winy Maas）＋李麗如＋都市里人", "history": "拆除中國城保留樑柱遺構，改成下凹式城市潟湖親水廣場，連結運河與海安路。", "historyEn": "The demolished China Town mall was turned into a sunken urban lagoon plaza retaining its concrete frame.", "source": "照片 Photo https://zh.wikipedia.org/wiki/臺南中國城｜官方／原始出處 Official source：https://udweb.tainan.gov.tw/News_Content.aspx?n=17355&s=7656929", "outline": "outlines/contemporary-02.svg"}, {"island": "contemporary", "name": "臺南市立圖書館總館", "en": "Tainan Main Public Library", "meta": "2021", "feat": "倒立階梯立面遮陰、格柵藏老屋窗花紋，台荷國際競圖首獎的複\nAn inverted stepped facade for shade, with lattice screens p", "architect": "荷蘭 Mecanoo（麥肯諾）＋張瑪龍陳玉霖聯合建築師事務所", "history": "倒立階梯立面遮陰、格柵藏老屋窗花紋，台荷國際競圖首獎的複合式總圖。", "historyEn": "An inverted stepped facade for shade, with lattice screens patterned after old Tainan window grilles.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E5%B8%82%E7%AB%8B%E5%9C%96%E6%9B%B8%E9%A4%A8%E7%B8%BD%E9%A4%A8｜官方／原始出處 Official source：https://www.tnpl.tn.edu.tw/", "outline": "outlines/contemporary-03.svg"}, {"island": "contemporary", "name": "奇美博物館", "en": "Chimei Museum", "meta": "2015", "feat": "都會公園內西洋古典柱式與圓頂、阿波羅噴泉軸線，許文龍典藏\nA Western classical museum with portico, dome and Apollo Fou", "architect": "蔡宜璋", "history": "都會公園內西洋古典柱式與圓頂、阿波羅噴泉軸線，許文龍典藏的私立博物館新館。", "historyEn": "A Western classical museum with portico, dome and Apollo Fountain axis in Tainan Metropolitan Park.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%A5%87%E7%BE%8E%E5%8D%9A%E7%89%A9%E9%A4%A8｜官方／原始出處 Official source：https://www.chimeimuseum.org/", "outline": "outlines/contemporary-04.svg"}, {"island": "contemporary", "name": "國立臺灣歷史博物館", "en": "National Museum of Taiwan History", "meta": "2011", "feat": "安南區大片園區與展示教育大樓，講述多民族與台灣自然環境互\nA national history museum campus in Annan telling Taiwan's m", "architect": "竹間聯合建築師事務所", "history": "安南區大片園區與展示教育大樓，講述多民族與台灣自然環境互動的國家級史博。", "historyEn": "A national history museum campus in Annan telling Taiwan's multi-ethnic story.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E6%AD%B7%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A4%A8｜官方／原始出處 Official source：https://www.nmth.gov.tw", "outline": "outlines/contemporary-05.svg"}, {"island": "contemporary", "name": "國立臺灣史前文化博物館南科考古館", "en": "Museum of Archaeology, Tainan Branch of National Museum of Prehistory", "meta": "2019", "feat": "玄武岩與層疊玻璃以「下探、回溯、交織」回應南科五千年考古\nBasalt and layered glass express digging down, tracing back ", "architect": "姚仁喜（大元建築工場）", "history": "玄武岩與層疊玻璃以「下探、回溯、交織」回應南科五千年考古遺址。", "historyEn": "Basalt and layered glass express digging down, tracing back and interweaving past and present.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%8F%B2%E5%89%8D%E6%96%87%E5%8C%96%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%8D%97%E7%A7%91%E8%80%83%E5%8F%A4%E9%A4%A8｜官方／原始出處 Official source：https://stsp.nmp.gov.tw/", "outline": "outlines/contemporary-06.svg"}, {"island": "contemporary", "name": "臺南市立台江文化中心", "en": "Taikang Cultural Center", "meta": "2019", "feat": "全台首座演藝廳、圖書館、社區大學三合一，不規則幾何轉化菅\nTaiwan's first theatre-library-community university complex,", "architect": "葉世宗建築師事務所", "history": "全台首座演藝廳、圖書館、社區大學三合一，不規則幾何轉化菅芒花與廟埕意象並保留老樹。", "historyEn": "Taiwan's first theatre-library-community university complex, its geometry drawn from silvergrass and temple-plaza life.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E5%B8%82%E7%AB%8B%E5%8F%B0%E6%B1%9F%E6%96%87%E5%8C%96%E4%B8%AD%E5%BF%83｜官方／原始出處 Official source：https://tkcc.tnc.gov.tw/", "outline": "outlines/contemporary-07.svg"}, {"island": "contemporary", "name": "新化果菜市場", "en": "Xinhua Fruit and Vegetable Market", "meta": "2022", "feat": "波浪綠化屋頂如山巒梯田可登上散步，大跨距挑高自然通風的批\nA wholesale market under a walkable undulating green roof, n", "architect": "MVRDV＋李麗如建築師事務所（都市里人團隊）", "history": "波浪綠化屋頂如山巒梯田可登上散步，大跨距挑高自然通風的批發市場。", "historyEn": "A wholesale market under a walkable undulating green roof, naturally ventilated with a large-span hall.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%96%B0%E5%8C%96%E6%9E%9C%E8%8F%9C%E5%B8%82%E5%A0%B4｜官方／原始出處 Official source：https://www.t-apmc.com.tw/pages/4", "outline": "outlines/contemporary-08.svg"}, {"island": "contemporary", "name": "大臺南會展中心", "en": "International Convention Centre Tainan (ICC Tainan)", "meta": "2022", "feat": "緊鄰高鐵台南站，鯤鯓意象屋頂與紅牆呼應府城古蹟，81公尺\nBeside Tainan HSR station, a whale-inspired roof and red wal", "architect": "金光裕建築師事務所", "history": "緊鄰高鐵台南站，鯤鯓意象屋頂與紅牆呼應府城古蹟，81公尺無柱展場。", "historyEn": "Beside Tainan HSR station, a whale-inspired roof and red walls with an 81-metre column-free hall.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%A4%A7%E8%87%BA%E5%8D%97%E6%9C%83%E5%B1%95%E4%B8%AD%E5%BF%83｜官方／原始出處 Official source：https://www.icctainan.com/", "outline": "outlines/contemporary-09.svg"}, {"island": "contemporary", "name": "臺南左鎮化石園區", "en": "Tainan City Zuojhen Fossil Park", "meta": "2019", "feat": "全國唯一館校合一化石博物館，清水模五館與光榮國小共構，保\nTaiwan's only museum-school fossil park, five fair-faced con", "architect": "廖偉立（立．建築師事務所）；原菜寮化石館王秀蓮", "history": "全國唯一館校合一化石博物館，清水模五館與光榮國小共構，保留王秀蓮舊館。", "historyEn": "Taiwan's only museum-school fossil park, five fair-faced concrete halls sharing a campus with an elementary school.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E5%B7%A6%E9%8E%AE%E5%8C%96%E7%9F%B3%E5%9C%92%E5%8D%80｜官方／原始出處 Official source：https://fossil.tnc.gov.tw/", "outline": "outlines/contemporary-10.svg"}, {"island": "contemporary", "name": "台江國家公園遊客中心暨行政中心（台江學園）", "en": "Taijiang National Park Visitor Center and Administration Center", "meta": "2016–2019", "feat": "魚塭上的高腳屋鑽石級綠建築，保留濕地地景讓建築浮於水面。\nDiamond-rated green stilt buildings standing over fish ponds", "architect": "九典聯合建築師事務所（郭英釗、張清華）", "history": "魚塭上的高腳屋鑽石級綠建築，保留濕地地景讓建築浮於水面。", "historyEn": "Diamond-rated green stilt buildings standing over fish ponds and wetland landscape.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B1%9F%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92｜官方／原始出處 Official source：https://www.tjnp.gov.tw/", "outline": "outlines/contemporary-11.svg"}, {"island": "contemporary", "name": "亞太國際棒球訓練中心", "en": "Tainan Asia-Pacific International Baseball Stadiums and Training Centers", "meta": "2019–2025", "feat": "七座球場、25,000席成棒主球場的台灣最大室外棒球訓練\nTaiwan's largest outdoor baseball base, with seven fields an", "architect": "劉培森建築師事務所＋日本竹中工務店（一期）；金光裕建築師事務所（二期）", "history": "七座球場、25,000席成棒主球場的台灣最大室外棒球訓練基地。", "historyEn": "Taiwan's largest outdoor baseball base, with seven fields and a 25,000-seat main stadium.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E4%BA%9E%E5%A4%AA%E5%9C%8B%E9%9A%9B%E6%A3%92%E7%90%83%E8%A8%93%E7%B7%B4%E4%B8%AD%E5%BF%83｜官方／原始出處 Official source：https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8718111", "outline": "outlines/contemporary-12.svg"}, {"island": "contemporary", "name": "成大綠色魔法學校（孫運璿綠建築研究大樓）", "en": "The Magic School of Green Technologies, NCKU", "meta": "2011", "feat": "諾亞方舟意象的台灣首座零碳建築，EEWH鑽石級與LEED\nTaiwan's first zero-carbon building, shaped like Noah's Ark ", "architect": "林憲德＋石昭永", "history": "諾亞方舟意象的台灣首座零碳建築，EEWH鑽石級與LEED白金級雙最高認證。", "historyEn": "Taiwan's first zero-carbon building, shaped like Noah's Ark with top EEWH and LEED ratings.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E7%B6%A0%E8%89%B2%E9%AD%94%E6%B3%95%E5%AD%B8%E6%A0%A1｜官方／原始出處 Official source：https://web.ncku.edu.tw/p/16-1000-81618.php?Lang=zh-tw", "outline": "outlines/contemporary-13.svg"}, {"island": "contemporary", "name": "國立臺南藝術大學圖書資訊大樓", "en": "Library and Information Building, Tainan National University of the Arts", "meta": "1996", "feat": "烏山頭水庫旁校園中軸的橢圓圖資大樓，雙鑾鳳圖徽象徵南藝精\nThe oval library on the campus axis by Wushantou Reservoir, ", "architect": "漢寶德＋登琨豔", "history": "烏山頭水庫旁校園中軸的橢圓圖資大樓，雙鑾鳳圖徽象徵南藝精神。", "historyEn": "The oval library on the campus axis by Wushantou Reservoir, crowned with a double-phoenix emblem.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E5%8D%97%E8%97%9D%E8%A1%93%E5%A4%A7%E5%AD%B8｜官方／原始出處 Official source：https://www.tnnua.edu.tw/", "outline": "outlines/contemporary-14.svg"}, {"island": "contemporary", "name": "漢寶德紀念館", "en": "Han Pao-Teh Memorial Museum", "meta": "2022", "feat": "清水混凝土「盒中盒」立方體，懸浮量體與天窗光影紀念台灣現\nA fair-faced concrete cube within a cube honoring the pionee", "architect": "姚仁喜（大元建築工場）", "history": "清水混凝土「盒中盒」立方體，懸浮量體與天窗光影紀念台灣現代建築啟蒙者。", "historyEn": "A fair-faced concrete cube within a cube honoring the pioneer of modern architecture in Taiwan.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%BC%A2%E5%AF%B6%E5%BE%B7｜官方／原始出處 Official source：https://hptmm.tnnua.edu.tw/p/412-1074-3433.php?Lang=zh-tw", "outline": "outlines/contemporary-15.svg"}, {"island": "contemporary", "name": "臺南文化中心", "en": "Tainan Cultural Center", "meta": "1984", "feat": "三棟紅色立方體品字配置如三合院，台灣各縣市唯一獲建築金牌\nThree red cubic halls in a courtyard-like composition; the o", "architect": "待查", "history": "三棟紅色立方體品字配置如三合院，台灣各縣市唯一獲建築金牌獎的文化中心。", "historyEn": "Three red cubic halls in a courtyard-like composition; the only county cultural center to win a building gold medal.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E5%B8%82%E7%AB%8B%E8%87%BA%E5%8D%97%E6%96%87%E5%8C%96%E4%B8%AD%E5%BF%83｜官方／原始出處 Official source：https://www.tmcc.gov.tw/", "outline": "outlines/contemporary-16.svg"}, {"island": "contemporary", "name": "臺南市立新營文化中心", "en": "Xinying Cultural Center", "meta": "1983", "feat": "北臺南最重要的文化機構，與臺南文化中心並列臺南兩大文化中\nThe key cultural venue of northern Tainan, paired with Taina", "architect": "待查", "history": "北臺南最重要的文化機構，與臺南文化中心並列臺南兩大文化中心。", "historyEn": "The key cultural venue of northern Tainan, paired with Tainan Cultural Center as the city's two centers.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E5%B8%82%E7%AB%8B%E6%96%B0%E7%87%9F%E6%96%87%E5%8C%96%E4%B8%AD%E5%BF%83｜官方／原始出處 Official source：https://xinying-culture.tainan.gov.tw/?inter=about&id=1", "outline": "outlines/contemporary-17.svg"}, {"island": "contemporary", "name": "正統鹿耳門聖母廟", "en": "Orthodox Luermen Shengmu Temple", "meta": "1981", "feat": "仿清代北方宮殿式、台版紫禁城之稱，台灣最大的媽祖廟之一。\nA Qing-dynasty palace-style Mazu temple, nicknamed Taiwan's ", "architect": "待查（臺北木柵指南宮高忠信等協助規劃繪圖）", "history": "仿清代北方宮殿式、台版紫禁城之稱，台灣最大的媽祖廟之一。", "historyEn": "A Qing-dynasty palace-style Mazu temple, nicknamed Taiwan's Forbidden City and among its largest.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%AD%A3%E7%B5%B1%E9%B9%BF%E8%80%B3%E9%96%80%E8%81%96%E6%AF%8D%E5%BB%9F｜官方／原始出處 Official source：https://www.luermen.org.tw/", "outline": "outlines/contemporary-18.svg"}, {"island": "contemporary", "name": "臺南市政府永華市政中心", "en": "Yonghua Civic Center, Tainan City Government", "meta": "1999", "feat": "安平區16層市政大樓地標，縣市合併後與民治市政中心雙核心\nThe 16-storey civic landmark in Anping, one of Tainan's two ", "architect": "待查", "history": "安平區16層市政大樓地標，縣市合併後與民治市政中心雙核心行政。", "historyEn": "The 16-storey civic landmark in Anping, one of Tainan's two administrative centers.", "source": "照片 Photo https://zh.wikipedia.org/zh-hant/%E5%AE%89%E5%B9%B3%E5%8D%80｜官方／原始出處 Official source：https://sec.tainan.gov.tw/cp.aspx?n=777&s=4205&ccms_cs=1&state=F5D336F102ACBC68", "outline": "outlines/contemporary-19.svg"}, {"island": "contemporary", "name": "巴克禮PARK（隈研吾住宅）", "en": "Barclay Park (Kengo Kuma Residence)", "meta": "預計2026完工", "feat": "隈研吾南台灣首座住宅，木紋鋁格柵森林光影，232戶。新增\nNew international-architect candidate — please tick.", "architect": "日本隈研吾（KKAA）・住宅・東區", "history": "隈研吾南台灣首座住宅，木紋鋁格柵森林光影，232戶。新增待勾。", "historyEn": "New international-architect candidate — please tick.", "source": "照片 Photo https://www.chinatimes.com/realtimenews/20230402001869-260410?chdtv｜官方／原始出處 Official source：https://www.nownews.com/amp/news/6691873", "outline": "outlines/contemporary-20.svg"}, {"island": "contemporary", "name": "松丹達麗（丹下憲孝住宅）", "en": "Songdan Dali (Norihiko Tange Residence)", "meta": "2025", "feat": "604戶，下沉式交誼廳與花園泳池。新增待勾。\nNew international-architect candidate — please tick.", "architect": "日本丹下憲孝・住宅・東區", "history": "604戶，下沉式交誼廳與花園泳池。新增待勾。", "historyEn": "New international-architect candidate — please tick.", "source": "照片 Photo https://estate.ltn.com.tw/article/25446｜官方／原始出處 Official source：https://market.ltn.com.tw/article/17728", "outline": "outlines/contemporary-21.svg"}, {"island": "contemporary", "name": "國家圖書館南部分館暨國家聯合典藏中心", "en": "Southern Branch of the National Central Library", "meta": "預定2026完工", "feat": "小鎮大圖，台灣第三大圖書館。新增待勾。\nNew international-architect candidate — please tick.", "architect": "義大利Carlo Ratti＋九典・公共・新營", "history": "小鎮大圖，台灣第三大圖書館。新增待勾。", "historyEn": "New international-architect candidate — please tick.", "source": "照片 Photo https://zh.wikipedia.org/zh-my/%E5%9C%8B%E5%AE%B6%E5%9C%96%E6%9B%B8%E9%A4%A8%E5%8D%97%E9%83%A8%E5%88%86%E9%A4%A8%E6%9A%A8%E8%81%AF%E5%90%88%E5%85%B8%E8%97%8F%E4%B8%AD%E5%BF%83｜官方／原始出處 Official source：https://www.ncl.edu.tw/books/0Q083561785697368489?qcat=0Q074720158582080200", "outline": "outlines/contemporary-22.svg"}, {"island": "contemporary", "name": "台糖沙崙智慧綠能循環住宅園區", "en": "Taisugar Shalun Circular Village", "meta": "2021", "feat": "循環住宅，traa最佳集合住宅首獎。新增待勾。\nNew international-architect candidate — please tick.", "architect": "九典・住宅／公共租賃・歸仁沙崙", "history": "循環住宅，traa最佳集合住宅首獎。新增待勾。", "historyEn": "New international-architect candidate — please tick.", "source": "照片 Photo https://www.traa.com.tw/13732｜官方／原始出處 Official source：https://www.bioarch.com.tw/%e7%8d%8e%e9%a0%85-%e7%ac%ac%e5%85%ab%e5%b1%86traa%e5%8f%b0%e7%81%a3%e4%bd%8f%e5%ae%85%e5%bb%ba%e7%af%89%e7%8d%8e%e3%80%8c%e6%9c%80%e4%bd%b3%e9%9b%86%e5%90%88%e4%bd%8f%e5%ae%85%e9%a6%96%e7%8d%8e/", "outline": "outlines/contemporary-23.svg"}, {"island": "contemporary", "name": "國城寳實（芦沢啓治公設）", "en": "Gem of Pinshi (Keiji Ashizawa Amenities)", "meta": "興建中", "feat": "8683坪三期開發。新增待勾。\nNew international-architect candidate — please tick.", "architect": "日本芦沢啓治公設＋張瑪龍陳玉霖・住宅・東區平實", "history": "8683坪三期開發。新增待勾。", "historyEn": "New international-architect candidate — please tick.", "source": "照片 Photo https://myhouse168.com.tw/property/36092.html｜官方／原始出處 Official source：https://www.ctee.com.tw/news/20261207700883-430602", "outline": "outlines/contemporary-24.svg"}, {"island": "contemporary", "name": "三發DIAMOND ONE（MVRDV公設）", "en": "Sanfa Diamond One (MVRDV Amenities)", "meta": "預計2029完工", "feat": "24層176戶運河水岸。新增待勾。\nNew international-architect candidate — please tick.", "architect": "荷蘭MVRDV公設・住宅・中西星鑽", "history": "24層176戶運河水岸。新增待勾。", "historyEn": "New international-architect candidate — please tick.", "source": "照片 Photo https://newhouse.591.com.tw/137049/detail｜官方／原始出處 Official source：https://www.ctee.com.tw/news/20261207700883-430602", "outline": "outlines/contemporary-25.svg"}, {"island": "contemporary", "name": "書林苑（CBT Architects住宅）", "en": "Shulinyuan (CBT Architects Residence)", "meta": "2026推出預售", "feat": "森林群聚垂直線條，南科生活圈。新增待勾。\nNew international-architect candidate — please tick.", "architect": "美國CBT Architects＋Landworks・住宅・善化", "history": "森林群聚垂直線條，南科生活圈。新增待勾。", "historyEn": "New international-architect candidate — please tick.", "source": "照片 Photo https://news.housefun.com.tw/news/article/amp/435900491838.html｜官方／原始出處 Official source：https://www.ctee.com.tw/news/20261207700883-430602", "outline": "outlines/contemporary-26.svg"}, {"island": "contemporary", "name": "聲寶橘青春台南安平館（浅井謙銀髮住宅）", "en": "Sampo Orange Life Anping (Asai Ken Senior Housing)", "meta": "預計2029完工", "feat": "高端銀髮宅。新增待勾。\nNew international-architect candidate — please tick.", "architect": "日本浅井謙AAR⁺＋美國SWA・銀髮住宅・安平", "history": "高端銀髮宅。新增待勾。", "historyEn": "New international-architect candidate — please tick.", "source": "照片 Photo https://sampojulife.com/locations_anping.php｜官方／原始出處 Official source：https://sampojulife.com/locations_anping.php", "outline": "outlines/contemporary-27.svg"}], "festival": [{"island": "festival", "name": "鹽水蜂炮", "en": "Yanshui Beehive Fireworks", "meta": "農曆正月十四、十五（2026/3/2–3/3）・鹽水區", "feat": "武廟關帝神轎遶境，炮城蜂炮齊射驅瘟祈福，世界級民俗奇觀。\nRockets fired from walls around Guandi's palanquin to drive ", "architect": "—", "history": "武廟關帝神轎遶境，炮城蜂炮齊射驅瘟祈福，世界級民俗奇觀。", "historyEn": "Rockets fired from walls around Guandi's palanquin to drive out plague.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E9%B9%BD%E6%B0%B4%E8%9C%82%E7%82%AE｜官方／原始出處 Official source：https://insidetainan.com/zh-tw/things-to-do/festivals-events/", "outline": "outlines/festival-01.svg"}, {"island": "festival", "name": "正統鹿耳門聖母廟元宵煙火", "en": "Luermen Mazu Temple Lantern Festival Fireworks", "meta": "元宵前週六（2026/2/28）・安南區", "feat": "迎春禮、遶境藝陣與高空音樂花火，廟前水池倒影最壯觀。\nSpring rites, processions and musical fireworks over the tem", "architect": "—", "history": "迎春禮、遶境藝陣與高空音樂花火，廟前水池倒影最壯觀。", "historyEn": "Spring rites, processions and musical fireworks over the temple ponds.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%AD%A3%E7%B5%B1%E9%B9%BF%E8%80%B3%E9%96%80%E8%81%96%E6%AF%8D%E5%BB%9F｜官方／原始出處 Official source：待查 To be verified", "outline": "outlines/festival-02.svg"}, {"island": "festival", "name": "月津港燈節", "en": "Yuejin Port Lantern Festival", "meta": "春節至元宵（2026/2/7–3/8）・鹽水區", "feat": "舊港水面光雕與歷史街區巷弄花燈，鹽水夜晚變成美術館。\nLight art on the old harbor and lanterns through historic la", "architect": "—", "history": "舊港水面光雕與歷史街區巷弄花燈，鹽水夜晚變成美術館。", "historyEn": "Light art on the old harbor and lanterns through historic lanes.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%9C%88%E6%B4%A5%E6%B8%AF%E7%87%88%E7%AF%80｜官方／原始出處 Official source：https://insidetainan.com/zh-tw/things-to-do/festivals-events/", "outline": "outlines/festival-03.svg"}, {"island": "festival", "name": "龍崎光節－空山祭", "en": "Longci Light Festival: Kongshan Festival", "meta": "12月底至3月初（2025/12/25–2026/3/1）・龍崎區", "feat": "虎形山公園山林光影、惡地地質與科技裝置交織的夜間展覽。\nForest light art and technology installations in the badland", "architect": "—", "history": "虎形山公園山林光影、惡地地質與科技裝置交織的夜間展覽。", "historyEn": "Forest light art and technology installations in the badlands hills.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E9%BE%8D%E5%B4%8E%E5%85%89%E7%AF%80｜官方／原始出處 Official source：待查 To be verified", "outline": "outlines/festival-04.svg"}, {"island": "festival", "name": "府城普濟燈會", "en": "Puji Lantern Festival", "meta": "農曆12/25至元宵後（2026/2/12–3/7）・中西區", "feat": "普濟殿與國華街逾1,800盞手繪燈籠，長輩孩童共創、巡展\nOver 1,800 hand-painted lanterns around Puji Temple and Guoh", "architect": "—", "history": "普濟殿與國華街逾1,800盞手繪燈籠，長輩孩童共創、巡展國際。", "historyEn": "Over 1,800 hand-painted lanterns around Puji Temple and Guohua Street.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%BA%9C%E5%9F%8E%E6%99%AE%E6%BF%9F%E7%87%88%E6%9C%83｜官方／原始出處 Official source：https://web.tainan.gov.tw/tnwcdo/News_Content.aspx?n=19945&s=8796278", "outline": "outlines/festival-05.svg"}, {"island": "festival", "name": "新化年貨大街", "en": "Xinhua Lunar New Year Market", "meta": "農曆年前約一週（2027/1/29–2/4）・新化區", "feat": "新化老街150攤年貨美食文創，南臺灣年味最濃的市集。\nA 150-stall New Year market along Xinhua Old Street.", "architect": "—", "history": "新化老街150攤年貨美食文創，南臺灣年味最濃的市集。", "historyEn": "A 150-stall New Year market along Xinhua Old Street.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%96%B0%E5%8C%96%E8%80%81%E8%A1%97｜官方／原始出處 Official source：https://economic.tainan.gov.tw//News_Content.aspx?n=5140&sms=9749&s=8793844", "outline": "outlines/festival-06.svg"}, {"island": "festival", "name": "臺灣國際蘭展", "en": "Taiwan International Orchid Show", "meta": "2月底至3月中（2026/2/27–3/16）・後壁區", "feat": "全球蘭花產業盛會，大型花藝造景與蝴蝶蘭貿易同場。\nA global orchid show mixing giant floral displays with trade", "architect": "—", "history": "全球蘭花產業盛會，大型花藝造景與蝴蝶蘭貿易同場。", "historyEn": "A global orchid show mixing giant floral displays with trade.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E5%9C%8B%E9%9A%9B%E8%98%AD%E5%B1%95｜官方／原始出處 Official source：https://insidetainan.com/things-to-do/festivals-events/", "outline": "outlines/festival-07.svg"}, {"island": "festival", "name": "學甲蜀葵花文化節", "en": "Xuejia Hollyhock Festival", "meta": "3月至5月（2026/3/14開幕）・學甲區", "feat": "光華社區2.6公頃蜀葵花海與五彩花毯，晝賞花夜觀光影。\nA 2.6-hectare hollyhock sea with colorful flower carpets.", "architect": "—", "history": "光華社區2.6公頃蜀葵花海與五彩花毯，晝賞花夜觀光影。", "historyEn": "A 2.6-hectare hollyhock sea with colorful flower carpets.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%AD%B8%E7%94%B2%E8%9C%80%E8%91%B5%E8%8A%B1%E6%96%87%E5%8C%96%E7%AF%80｜官方／原始出處 Official source：https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8802500", "outline": "outlines/festival-08.svg"}, {"island": "festival", "name": "關廟鳳梨好筍季", "en": "Guanmiao Pineapple & Bamboo Shoot Season", "meta": "4月（2026/4/25）・關廟區", "feat": "金鑽鳳梨與綠竹筍產地市集、DIY與散策集章。\nGolden Diamond pineapples and green bamboo shoots at their s", "architect": "—", "history": "金鑽鳳梨與綠竹筍產地市集、DIY與散策集章。", "historyEn": "Golden Diamond pineapples and green bamboo shoots at their source.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E9%97%9C%E5%BB%9F%E5%8D%80｜官方／原始出處 Official source：https://guanmiao.tainan.gov.tw/News_Photo_Content.aspx?n=6770&s=8810581", "outline": "outlines/festival-09.svg"}, {"island": "festival", "name": "白河蓮花季", "en": "Baihe Lotus Season", "meta": "5月底至7月（2026/5/23開幕）・白河區", "feat": "全臺最大蓮產區，蓮潭大竹竹門賞蓮、蓮子蓮藕美食。\nTaiwan's largest lotus fields with lotus-seed delicacies.", "architect": "—", "history": "全臺最大蓮產區，蓮潭大竹竹門賞蓮、蓮子蓮藕美食。", "historyEn": "Taiwan's largest lotus fields with lotus-seed delicacies.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E7%99%BD%E6%B2%B3%E8%93%AE%E8%8A%B1%E7%AF%80｜官方／原始出處 Official source：https://insidetainan.com/things-to-do/festivals-events/", "outline": "outlines/festival-10.svg"}, {"island": "festival", "name": "臺南國際芒果節", "en": "Tainan International Mango Festival", "meta": "6月底至7月中（2026/6/27–7/12）・大內、楠西、左鎮、玉井區", "feat": "走馬瀨開幕串聯玉井青果市場，愛文芒果盛產季市集。\nIrwin mango season markets from Zoumalai to Yujing.", "architect": "—", "history": "走馬瀨開幕串聯玉井青果市場，愛文芒果盛產季市集。", "historyEn": "Irwin mango season markets from Zoumalai to Yujing.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E7%8E%89%E4%BA%95%E5%8D%80｜官方／原始出處 Official source：https://insidetainan.com/zh-tw/food/seasonal-fruit/", "outline": "outlines/festival-11.svg"}, {"island": "festival", "name": "七股海鮮節", "en": "Qigu Seafood Festival", "meta": "7月至8月（2026/7/11–8/23）・七股區", "feat": "觀光赤嘴園挖文蛤、七寶宴與潟湖鹽田一日遊。\nClam digging, a seven-treasure seafood banquet and lagoon to", "architect": "—", "history": "觀光赤嘴園挖文蛤、七寶宴與潟湖鹽田一日遊。", "historyEn": "Clam digging, a seven-treasure seafood banquet and lagoon tours.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E4%B8%83%E8%82%A1%E5%8D%80｜官方／原始出處 Official source：https://Cigu.tainan.gov.tw/News_Content.aspx?n=6333&s=8829594", "outline": "outlines/festival-12.svg"}, {"island": "festival", "name": "臺南夏日音樂節－將軍吼", "en": "Jiangjun Roar Summer Music Festival", "meta": "8月第一個週末（2026/8/1–8/2）・將軍區", "feat": "將軍漁港海風演唱會加煙火，南臺灣暑假濱海音樂盛事。\nSeaside concerts and fireworks at Jiangjun Fishing Port.", "architect": "—", "history": "將軍漁港海風演唱會加煙火，南臺灣暑假濱海音樂盛事。", "historyEn": "Seaside concerts and fireworks at Jiangjun Fishing Port.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%B0%87%E8%BB%8D%E6%BC%81%E6%B8%AF｜官方／原始出處 Official source：https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8825749&Create=1", "outline": "outlines/festival-13.svg"}, {"island": "festival", "name": "府城做十六歲", "en": "Coming of Age at Sixteen", "meta": "農曆七月初七（七娘媽生）・中西區、安平區等", "feat": "臺南市定民俗成年禮，酬謝七娘媽、鑽轎腳象徵長大成人。\nTainan's traditional coming-of-age rite thanking the Seven M", "architect": "—", "history": "臺南市定民俗成年禮，酬謝七娘媽、鑽轎腳象徵長大成人。", "historyEn": "Tainan's traditional coming-of-age rite thanking the Seven Maidens.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%81%9A%E5%8D%81%E5%85%AD%E6%AD%B2｜官方／原始出處 Official source：https://tmach-culture.tainan.gov.tw/page.asp?mainid=AE52F539-93B4-4346-B029-715C265C7A4B", "outline": "outlines/festival-14.svg"}, {"island": "festival", "name": "麻豆文旦節", "en": "Madou Pomelo Festival", "meta": "8月底至中秋前（2026/9/12開幕）・麻豆區", "feat": "全臺最大文旦產區，中秋前採收市集與評鑑。\nTaiwan's largest pomelo harvest before Mid-Autumn Festival.", "architect": "—", "history": "全臺最大文旦產區，中秋前採收市集與評鑑。", "historyEn": "Taiwan's largest pomelo harvest before Mid-Autumn Festival.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E9%BA%BB%E8%B1%86%E6%96%87%E6%97%A6｜官方／原始出處 Official source：https://insidetainan.com/zh-tw/food/seasonal-fruit/", "outline": "outlines/festival-15.svg"}, {"island": "festival", "name": "臺南藝術節", "en": "Tainan Arts Festival", "meta": "10月至11月（2026/10/2–11/22）・全市各場館", "feat": "戲劇舞蹈音樂國內外團隊，古蹟空間也成舞台。\nTheatre, dance and music, some staged in historic buildings.", "architect": "—", "history": "戲劇舞蹈音樂國內外團隊，古蹟空間也成舞台。", "historyEn": "Theatre, dance and music, some staged in historic buildings.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E8%97%9D%E8%A1%93%E7%AF%80｜官方／原始出處 Official source：https://insidetainan.com/things-to-do/festivals-events/", "outline": "outlines/festival-16.svg"}, {"island": "festival", "name": "關子嶺溫泉美食節", "en": "Guanziling Hot Spring & Food Festival", "meta": "10月下旬至11月（2026/10/24–11/22）・白河區", "feat": "泥漿溫泉、天下第一鼎千人品嚐與夜祭巡行踩街。\nMud hot springs, a giant-cauldron tasting and night parade.", "architect": "—", "history": "泥漿溫泉、天下第一鼎千人品嚐與夜祭巡行踩街。", "historyEn": "Mud hot springs, a giant-cauldron tasting and night parade.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E9%97%9C%E5%AD%90%E5%B6%BA%E6%BA%AB%E6%B3%89｜官方／原始出處 Official source：https://www.tainan.gov.tw/news_content.aspx?n=13370&s=8840767", "outline": "outlines/festival-17.svg"}, {"island": "festival", "name": "東山咖啡節", "en": "Dongshan Coffee Festival", "meta": "10月下旬至11月（2026/10/25、11/1）・東山區", "feat": "175咖啡公路產地市集、咖啡體驗與山林健行。\nCoffee markets and hikes along the 175 Coffee Road.", "architect": "—", "history": "175咖啡公路產地市集、咖啡體驗與山林健行。", "historyEn": "Coffee markets and hikes along the 175 Coffee Road.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E6%9D%B1%E5%B1%B1%E5%92%96%E5%95%A1｜官方／原始出處 Official source：https://www.tainan.gov.tw/News_Content.aspx?n=13371&s=8844638", "outline": "outlines/festival-18.svg"}, {"island": "festival", "name": "鯤鯓王平安鹽祭", "en": "Kunshen King Peace Salt Festival", "meta": "10月底至11月初（2026/11/7–11/8）・北門區", "feat": "井仔腳鹽田請鹽、南鯤鯓代天府祭鹽謝鹽，領平安鹽袋。\nSalt-fetching rites between Jingzaijiao salt fields and Nank", "architect": "—", "history": "井仔腳鹽田請鹽、南鯤鯓代天府祭鹽謝鹽，領平安鹽袋。", "historyEn": "Salt-fetching rites between Jingzaijiao salt fields and Nankunshen Temple.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E9%AF%A4%E9%AF%93%E7%8E%8B%E5%B9%B3%E5%AE%89%E9%B9%BD%E7%A5%AD｜官方／原始出處 Official source：https://admin.taiwan.net.tw/News/News?a=35&id=36673&p=2", "outline": "outlines/festival-19.svg"}, {"island": "festival", "name": "德元埤荷蘭村跨年迎新生活節", "en": "Deyuanpi Dutch Village New Year Festival", "meta": "跨年（2026/12/31–2027/1/3）・柳營區", "feat": "荷蘭風車湖畔辦桌、營火倒數、草地野營與風車市集。\nBanquet, bonfire countdown and camping by the Dutch windmill", "architect": "—", "history": "荷蘭風車湖畔辦桌、營火倒數、草地野營與風車市集。", "historyEn": "Banquet, bonfire countdown and camping by the Dutch windmill lake.", "source": "照片 Photo https://zh.wikipedia.org/wiki/%E5%BE%B7%E5%85%83%E5%9F%A4%E8%8D%B7%E8%98%AD%E6%9D%91｜官方／原始出處 Official source：https://www.tainan.gov.tw/News_Content.aspx?n=--sanitized--&s=8852307&Create=1", "outline": "outlines/festival-20.svg"}]};
+const ISLANDS=[
+ {k:'history',zh:'時光古蹟島',en:'History · 18',x:0,y:-430,c:'#B5523C',land:'#E8C9A0'},
+ {k:'dining',zh:'美食市場島',en:'Food · 20',x:-470,y:-60,c:'#E8A04A',land:'#FBE09A'},
+ {k:'modern',zh:'現代島',en:'Modern · 20',x:470,y:-60,c:'#3DA764',land:'#A8E6CF'},
+ {k:'contemporary',zh:'當代島',en:'Contemporary · 27',x:-320,y:380,c:'#7DB8E8',land:'#B8D9F0',rx:6.4,rz:5.6},
+ {k:'festival',zh:'節慶島',en:'Festival · 20',x:340,y:380,c:'#E4572E',land:'#F6C46E'}];
+const PRITZKER={};
+const BRIDGES=[{"a": 3, "b": 4, "zh": "曾文溪景觀大橋", "en": "Zengwen River Landscape Bridge", "meta": "當代島 ↔ 節慶島", "metaEn": "", "body": "雙塔脊背橋，最大跨徑230公尺、橋塔高約45公尺，「撥雲見日」弧形橋塔避開黑面琵鷺飛行高度；全長3.38公里連七股—安南，預計2029完工。", "bodyEn": "Twin-tower extradosed bridge with arched 'parting clouds' towers, 3.38 km, due 2029.", "src": "照片 Photo https://www.pcc.gov.tw/content/index?eid=14178&ltype=N&nn=C61062639C0CD29F&sms=21EF9CF82726C1BB｜官方／原始出處 Official source：https://www.pcc.gov.tw/content/index?eid=14178&ltype=N&nn=C61062639C0CD29F&sms=21EF9CF82726C1BB"}, {"a": 0, "b": 1, "zh": "安平漁港跨港大橋", "en": "Anping Fishing Harbour Cross-Harbour Bridge", "meta": "時光島 ↔ 美食島", "metaEn": "", "body": "景觀橋，橋墩結合臺江候鳥展翼與臺灣山稜意象，灰白配色、夜間光雕與觀景平台；全長約1,010公尺，預計2028年6月完工。", "bodyEn": "Landscape bridge with migratory-bird wing piers and night lighting, due June 2028.", "src": "照片 Photo https://www.tainan.gov.tw/news_content.aspx?n=13370&s=7749153｜官方／原始出處 Official source：https://www.tainan.gov.tw/news_content.aspx?n=13370&s=7749153"}, {"a": 1, "b": 3, "zh": "漁光大橋", "en": "Yuguang Bridge", "meta": "美食島 ↔ 當代島（對角線）", "metaEn": "", "body": "高約10公尺拱形大橋，全臺唯一港市共用橋梁，橋長320公尺，2008年落成，連漁光島與安平市區。", "bodyEn": "10 m arch bridge, Taiwan's only shared port-city bridge, 320 m, opened 2008.", "src": "照片 Photo https://publicworks.tainan.gov.tw/News_Content.aspx?n=15843&s=4278834｜官方／原始出處 Official source：https://publicworks.tainan.gov.tw/News_Content.aspx?n=15843&s=4278834"}, {"a": 2, "b": 3, "zh": "虎月吊橋", "en": "Huyue Suspension Bridge", "meta": "現代島 ↔ 當代島", "metaEn": "", "body": "虎頭埤橫跨湖面約100公尺至八角虎月亭，第一代1938年鐵線橋，2005年整修為第四代，臺南七座愛之橋之一。", "bodyEn": "100 m suspension bridge over Hutou Pi to an octagonal pavilion.", "src": "照片 Photo https://htp.tainan.gov.tw/zh-tw/event/news/6237｜官方／原始出處 Official source：https://htp.tainan.gov.tw/zh-tw/event/news/6237"}, {"a": 1, "b": 2, "zh": "凌波吊橋", "en": "Lingbo Suspension Bridge", "meta": "美食島 ↔ 現代島", "metaEn": "", "body": "葫蘆埤紅色吊橋約90公尺，紅色橋頭呼應官田菱角紫紅，夕陽倒影為招牌畫面。", "bodyEn": "Red suspension bridge over Hulu Pi, famed for sunset reflections.", "src": "照片 Photo https://www.twtainan.net/zh-tw/attractions/detail/1218/｜官方／原始出處 Official source：https://www.twtainan.net/zh-tw/attractions/detail/1218/"}, {"a": 4, "b": 0, "zh": "水月橋", "en": "Shuiyue Bridge", "meta": "節慶島 ↔ 時光島", "metaEn": "", "body": "鹽水月津港三拱半圓紅磚景觀橋，橋面繪鹽水老照片，2009年改建，呼應月津八景「興隆水月」。", "bodyEn": "Triple-arch red-brick bridge at Yanshui's Yuejin Port, rebuilt 2009.", "src": "照片 Photo https://web.tainan.gov.tw/ysdo/cp.aspx?n=36353｜官方／原始出處 Official source：https://web.tainan.gov.tw/ysdo/cp.aspx?n=36353"}, {"a": 3, "b": 3, "zh": "南藝同安橋（裝飾小古橋・石）", "en": "TNNUA Tong'an Bridge (decorative stone bridge)", "meta": "島上水道裝飾穿插，不連島", "metaEn": "", "body": "三座購自中國浙江的古橋全為石造；同安橋遷自浙江餘姚，石拱橋，橋底宋代牡丹團花、兩側鰲頭吸水獸，推測宋元年間；石塊編號拆卸運回臺灣復原重建。", "bodyEn": "Stone arch bridge relocated from Yuyao, Zhejiang; probably Song–Yuan.", "src": "照片 Photo https://www.tnnua.edu.tw/var/file/0/1000/img/687/689371123.jpg｜官方／原始出處 Official source：https://www.tnnua.edu.tw/p/404-1000-33022.php?Lang=zh-tw"}, {"a": 3, "b": 3, "zh": "南藝枕木跨橋（裝飾小橋・木＋鋼）", "en": "TNNUA Sleeper Cross Bridge (decorative timber-and-steel bridge)", "meta": "島上水道裝飾穿插，不連島", "metaEn": "", "body": "木頭屬實但不是中國古橋：南湖畔枕木橋面＋鋼鐵拱門的現代校園橋，通往南湖餐廳。官方頁未具名第四橋，名稱材質依現場照片與遊記查證。", "bodyEn": "Modern timber-sleeper and steel-arch campus bridge by South Lake; not an imported antique.", "src": "照片 Photo https://www.walkerland.com.tw/article/view/54934｜官方／原始出處 Official source：https://www.tnnua.edu.tw/p/404-1000-33022.php?Lang=zh-tw"}];
+let style='japanese';try{style=localStorage.getItem('tainan-style')||'japanese'}catch(e){}
+const q=new URLSearchParams(location.search);if(q.get('style'))style=q.get('style');
+if(!['block','toy','cute','japanese'].includes(style))style='japanese';
+let focus=null,selected=null,month=0,tourTimer=null,guideOn=false;
+let stamps=new Set();try{stamps=new Set(JSON.parse(localStorage.getItem('tainan-stamps')||'[]'))}catch(e){}
+const GY=1.25; /* island top surface */
+const sites=[];
+ISLANDS.forEach(isl=>{isl.cx=isl.x/42;isl.cz=isl.y/42;isl.rx=isl.rx||5.6;isl.rz=isl.rz||4.1;
+ const rowsTotal=Math.ceil(DATA[isl.k].length/5),rowGap=isl.k==='contemporary'?1.68:rowsTotal>4?1.42:rowsTotal>3?1.78:2.35,colGap=isl.k==='contemporary'?2.02:1.85;
+ DATA[isl.k].forEach((d,i)=>{const col=i%5,row=(i/5)|0;
+  sites.push({...d,island:isl.k,isl,no:i+1,col,row,
+   x:isl.cx+(col-2)*colGap+(row%2?0.16:-0.12),z:isl.cz+(row-(rowsTotal-1)/2)*rowGap,seed:(i*37+isl.x)%97});});});
+/* 照片外框特色 -> 參數建模種類（依每件 feat 外框，不隨便亂弄） */
+const KINDS={history:[],dining:[],modern:[],contemporary:[],festival:[]};
+sites.forEach(s=>s.kind='outline');
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function linkify(s,name){const segs=String(s||'').split('｜');let out='<span class="srcLabel">👇 點藍色按鈕，自動跳出照片 Tap the blue button to open photos</span>';const found=[];
+ for(const seg of segs){const m=seg.match(/https?:\/\/[^\s<]+/);if(!m)continue;found.push({url:m[0],label:seg.replace(m[0],'').replace(/[：:;；\s]+$/,'').trim()});}
+ const enc=u=>esc(u.replace(/[^\x00-\x7F]/g,c=>encodeURIComponent(c)));
+ const btn=(label,url,txt)=>`<span class="srcLabel">${esc(label)}</span><a class="photoBtn" href="${enc(url)}" target="_blank" rel="noopener noreferrer">${txt}</a>`;
+ const PHOTO='📷 看照片 <span class="en">See photo ↗</span>',OFF='🏛 官方出處 <span class="en">Official source ↗</span>';
+ if(found.length>=2){out+='<span class="srcBtns">'+btn(found[0].label||'照片 Photo',found[0].url,PHOTO)+btn(found[1].label||'官方／原始出處 Official source',found[1].url,OFF);
+  for(let i=2;i<found.length;i++)out+=btn(found[i].label,found[i].url,'🔗 出處連結 <span class="en">Source link ↗</span>');out+='</span>';}
+ else if(found.length===1){const f=found[0],q=encodeURIComponent(name||'台南');
+  if(/wikipedia\.org/.test(f.url)){out+='<span class="srcBtns">'+btn(f.label||'維基百科（照片）',f.url,PHOTO)+btn('臺南觀光旅遊網（官方搜尋）','https://travel.taichung.gov.tw/zh-tw/search?keyword='+q,OFF)+'</span>';}
+  else{out+='<span class="srcBtns">'+btn('維基百科搜尋〈'+(name||'')+'〉（照片）','https://zh.wikipedia.org/w/index.php?search='+q,PHOTO)+btn(f.label||'官方／原始出處 Official source',f.url,OFF)+'</span>';}}
+ return out;}
+
+/* ---------- Three.js (external file, split loading) ---------- */
+const THREE=await import('./assets/three.module.js?v=3');
+const canvas=document.getElementById('cv');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xcdeff7,70,150);
+const camera=new THREE.PerspectiveCamera(46,1,0.1,300);
+scene.add(new THREE.HemisphereLight(0xffffff,0x7fb8d8,1.05));
+const sun=new THREE.DirectionalLight(0xfff2d8,2.0);sun.position.set(22,34,16);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-30;sun.shadow.camera.right=30;
+sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;sun.shadow.camera.far=90;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xbfe3ff,0.5);fill.position.set(-18,14,-20);scene.add(fill);
+
+/* camera orbit state */
+const cam={theta:0.12,phi:1.02,radius:innerWidth<640?50:38,tx:0,ty:1,tz:0};
+let fly=null;
+function applyCam(){const sp=Math.sin(cam.phi);
+ camera.position.set(cam.tx+cam.radius*sp*Math.sin(cam.theta),cam.ty+cam.radius*Math.cos(cam.phi),cam.tz+cam.radius*sp*Math.cos(cam.theta));
+ camera.lookAt(cam.tx,cam.ty,cam.tz);}
+function flyTo(tx,ty,tz,radius,theta){fly={t:0,from:{...cam},to:{tx,ty,tz,radius,theta:theta===undefined?cam.theta:theta,phi:1.0}};}
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();applyCam();
+
+/* ---------- style-aware materials & primitives ---------- */
+let matCache=new Map();
+function styleColor(hex){const c=new THREE.Color(hex);
+ if(style==='cute'){/* 立勛明令可愛風粉色系：粉紅/粉藍/粉綠/粉黃全粉彩，與玩具飽和塑膠區別 */
+  const hsl={};c.getHSL(hsl);
+  if(hsl.l>0.92)return new THREE.Color('#FFF9EE');
+  if(hsl.s<0.14)return new THREE.Color(hsl.l<0.35?'#B9C9D9':'#F3E6EA');
+  const h=hsl.h;
+  if(h<0.045||h>0.92)return new THREE.Color('#F7B8CC'); /* 粉紅 */
+  if(h<0.16)return new THREE.Color('#FBD3A7'); /* 粉橘黃 */
+  if(h<0.21)return new THREE.Color('#FDE9A8'); /* 粉黃 */
+  if(h<0.46)return new THREE.Color('#B5E7C8'); /* 粉綠 */
+  if(h<0.56)return new THREE.Color('#A8E6CF'); /* 粉薄荷 */
+  if(h<0.72)return new THREE.Color('#A9D7F5'); /* 粉藍 */
+  return new THREE.Color('#F9C6D8');} /* 粉紅紫歸粉紅 */
+ if(style==='block')c.offsetHSL(0,0.14,0.01);
+ if(style==='toy')c.offsetHSL(0,0.08,0.03);
+ return c;}
+function mat(hex,opts={}){const key=style+'|'+hex+'|'+(opts.e||'')+'|'+(opts.o||'');
+ if(matCache.has(key))return matCache.get(key);
+ const m=new THREE.MeshStandardMaterial({color:styleColor(hex),
+  roughness:style==='toy'?0.22:style==='block'?0.55:0.85,metalness:style==='toy'?0.08:0.02,
+  flatShading:style==='block'||!!opts.flat,
+  emissive:opts.e?new THREE.Color(opts.e):0x000000,emissiveIntensity:opts.e?0.85:0,
+  transparent:opts.o!==undefined,opacity:opts.o===undefined?1:opts.o});
+ matCache.set(key,m);return m;}
+function add(p,geo,hex,x=0,y=0,z=0,o={}){const m=new THREE.Mesh(geo,mat(hex,o));
+ m.position.set(x,y,z);if(o.rx)m.rotation.x=o.rx;if(o.ry)m.rotation.y=o.ry;if(o.rz)m.rotation.z=o.rz;
+ if(o.sx||o.sy||o.sz)m.scale.set(o.sx||1,o.sy||1,o.sz||1);
+ m.castShadow=o.shadow!==false;m.receiveShadow=true;p.add(m);return m;}
+const box=(p,w,h,d,c,x,y,z,o)=>add(p,new THREE.BoxGeometry(w,h,d),c,x,y,z,o);
+const cyl=(p,rt,rb,h,c,x,y,z,o={})=>add(p,new THREE.CylinderGeometry(rt,rb,h,o.seg||18),c,x,y,z,o);
+const cone=(p,r,h,c,x,y,z,o={})=>add(p,new THREE.ConeGeometry(r,h,o.seg||18),c,x,y,z,o);
+const sph=(p,r,c,x,y,z,o={})=>add(p,new THREE.SphereGeometry(r,style==='block'?8:20,style==='block'?6:14),c,x,y,z,o);
+const tor=(p,r,t,c,x,y,z,o={})=>add(p,new THREE.TorusGeometry(r,t,10,40,o.arc||Math.PI*2),c,x,y,z,o);
+/* triangular prism roof, ridge along x */
+function prismGeo(w,h,d){const x=w/2,z=d/2;
+ const v=[[-x,0,z],[x,0,z],[x,0,-z],[-x,0,-z],[-x,h,0],[x,h,0]];
+ const f=[[0,1,5],[0,5,4],[2,3,4],[2,4,5],[3,0,4],[1,2,5],[3,2,1],[3,1,0]];
+ const pos=[];f.forEach(t=>t.forEach(i=>pos.push(...v[i])));
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g;}
+function roof(p,w,h,d,c,x,y,z,o={}){ /* style changes roof modelling, not just colour */
+ if(style==='cute'){const m=cone(p,Math.max(w,d)*0.72,h*1.25,c,x,y+h*0.62,z,{seg:4,ry:Math.PI/4});m.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));return m;}
+ if(style==='block'){box(p,w,h*0.55,d,c,x,y+h*0.27,z);box(p,w*0.62,h*0.55,d*0.62,c,x,y+h*0.8,z);
+  for(let i=-1;i<=1;i++)cyl(p,0.09,0.09,0.1,c,x+i*w*0.28,y+h*1.12,z,{seg:10});return;}
+ if(style==='toy'){const m=add(p,prismGeo(w,h,d),c,x,y,z);cyl(p,0.07,0.07,w*0.96,c,x,y+h,z,{rz:Math.PI/2,seg:10});return m;}
+ return add(p,prismGeo(w,h,d),c,x,y,z);}
+function windows(p,w,y0,z,n,c='#33566B',rows=1,dy=0.34){for(let r=0;r<rows;r++)for(let i=0;i<n;i++)
+ box(p,0.16,0.24,0.04,c,-w/2+(i+0.5)*(w/n),y0+r*dy,z,{shadow:false});}
+function columns(p,w,y,h,z,n,c='#FDFBF4'){for(let i=0;i<n;i++)cyl(p,0.07,0.08,h,c,-w/2+(i+0.5)*(w/n),y,z,{seg:10});}
+function tree(p,x,z,s=1,leaf='#3DA764'){cyl(p,0.05*s,0.07*s,0.42*s,'#8A5E36',x,0.21*s,z,{seg:8});
+ if(style==='block'){box(p,0.52*s,0.52*s,0.52*s,leaf,x,0.72*s,z);cyl(p,0.1*s,0.1*s,0.1*s,leaf,x,1.02*s,z,{seg:8});}
+ else{sph(p,0.34*s,leaf,x,0.72*s,z);sph(p,0.24*s,leaf,x+0.2*s,0.92*s,z+0.08*s);}}
+function lanternString(p,x0,y0,z0,x1,y1,z1,n=7){for(let i=0;i<n;i++){const t=i/(n-1);
+ const x=x0+(x1-x0)*t,y=y0+(y1-y0)*t-Math.sin(t*Math.PI)*0.16,z=z0+(z1-z0)*t;
+ sph(p,0.09,i%2?'#F6C46E':'#E4572E',x,y,z,{e:i%2?'#B97A12':'#8F2D12',shadow:false});}}
+function stall(p,x,z,c,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;p.add(g);
+ box(g,0.62,0.34,0.42,'#F1DCB4',0,0.17,0);roof(g,0.78,0.24,0.58,c,0,0.52,0);
+ box(g,0.5,0.06,0.3,'#FFF3D6',0,0.37,0.05);sph(g,0.07,'#E4572E',-0.3,0.62,0.24,{e:'#8F2D12',shadow:false});
+ sph(g,0.07,'#F6C46E',0.3,0.62,0.24,{e:'#B97A12',shadow:false});return g;}
+function labelSprite(text,sub,scale=1,bg='#FFF9EE',fg='#263238'){const cv=document.createElement('canvas');cv.width=640;cv.height=sub?150:104;
+ const g=cv.getContext('2d');g.fillStyle=bg;g.strokeStyle='#26323833';g.lineWidth=5;
+ g.beginPath();g.roundRect(6,6,628,cv.height-12,44);g.fill();g.stroke();
+ g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
+ let fs=54;g.font=`800 ${fs}px "Noto Sans TC",sans-serif`;
+ while(g.measureText(text).width>590&&fs>26){fs-=3;g.font=`800 ${fs}px "Noto Sans TC",sans-serif`;}
+ g.fillText(text,320,sub?48:52);
+ if(sub){g.fillStyle='#5C5450';g.font='600 34px sans-serif';g.fillText(sub,320,108);}
+ const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+ sp.scale.set(2.5*scale,(sub?0.59:0.41)*scale,1);sp.renderOrder=20;return sp;}
+
+
+/* ---------- parametric buildings from photo outlines ---------- */
+const BRICK='#B5523C',CREAM='#FDFBF4',SAND='#F1DCB4',TILE='#C8553D',DARKTILE='#4E6E6A',WOOD='#8A5E36';
+function templeRoof(p,w,y,d,c=TILE){roof(p,w,0.34,d,c,0,y,0);
+ box(p,w*0.7,0.09,0.12,'#E8A04A',0,y+0.38,0);
+ [-1,1].forEach(s=>{const e=box(p,0.42,0.08,0.16,c,s*(w/2-0.02),y+0.30,0);e.rotation.z=s*0.62; /* 燕尾 upturned eaves */
+  sph(p,0.07,'#F6C46E',s*(w/2+0.14),y+0.44,0,{shadow:false});});
+ sph(p,0.1,'#3DA764',0,y+0.5,0,{shadow:false});}
+function buildSite(s){const g=new THREE.Group();g.position.set(s.x,GY,s.z);
+ g.rotation.y=(s.col-2)*0.05;
+ const frameC=style==='cute'?'#F28BB4':style==='block'?'#263238':style==='toy'?'#E4572E':'#2B2B2B';
+ const baseC=style==='cute'?'#FDE9A8':style==='block'?'#7DB8E8':style==='toy'?'#F6C46E':'#E7DCC4';
+ box(g,1.9,0.12,1.25,baseC,0,0.06,0);
+ if(style==='block'){for(let i=-2;i<=2;i++)cyl(g,0.09,0.09,0.1,baseC,i*0.36,0.17,0.5,{seg:10});}
+ box(g,1.78,1.32,0.16,'#FFFDF6',0,0.82,-0.06);
+ const tex=new THREE.TextureLoader().load(s.outline,t=>{t.colorSpace=THREE.SRGBColorSpace;});
+ const plane=new THREE.Mesh(new THREE.PlaneGeometry(1.72,1.2),
+   new THREE.MeshStandardMaterial({map:tex,transparent:true,roughness:style==='toy'?0.25:0.8,side:THREE.DoubleSide}));
+ plane.position.set(0,0.82,0.03);plane.castShadow=true;g.add(plane);
+ /* 邊框線 3D frame (台南島標誌) */
+ box(g,1.84,0.07,0.2,frameC,0,1.51,-0.02);box(g,1.84,0.07,0.2,frameC,0,0.13,-0.02);
+ box(g,0.07,1.45,0.2,frameC,-0.92,0.82,-0.02);box(g,0.07,1.45,0.2,frameC,0.92,0.82,-0.02);
+ if(style==='toy')sph(g,0.11,'#E4572E',0,1.68,0,{e:'#8F2D12'});
+ if(style==='cute'){sph(g,0.1,'#F7B8CC',-0.92,1.62,0);sph(g,0.1,'#A9D7F5',0.92,1.62,0);}
+ tree(g,-1.05,0.42,0.75);tree(g,1.05,0.42,0.65,'#5FA85C');
+ return g;}
+function personMesh(i,big=false){const g=new THREE.Group();const c=CLOTH[i%CLOTH.length];
+ const headR=style==='cute'?0.17:0.115;
+ cyl(g,0.11,0.14,0.34,c,0,0.42,0,{seg:12}); /* body ~0.35比例 */
+ sph(g,headR,SKIN[i%SKIN.length],0,0.72,0);
+ if(i%3===0){cyl(g,0.16,0.17,0.05,'#F6C46E',0,0.84,0,{seg:14});} /* hat */
+ else if(i%3===1){sph(g,headR*0.96,'#3A2E28',0,0.77,-0.02,{sy:0.72});} /* hair */
+ const legL=box(g,0.08,0.26,0.08,'#33566B',-0.07,0.13,0),legR=box(g,0.08,0.26,0.08,'#33566B',0.07,0.13,0);
+ const armL=box(g,0.06,0.28,0.06,c,-0.17,0.44,0),armR=box(g,0.06,0.28,0.06,c,0.17,0.44,0);
+ if(i%5===4)sph(g,0.09,'#FFFFFF',0.28,0.12,0.1); /* pet */
+ g.userData.parts={legL,legR,armL,armR};
+ if(big)g.scale.setScalar(1.45);
+ return g;}
+function carMesh(i){const g=new THREE.Group();const c=CLOTH[(i*3)%CLOTH.length];const scooter=i%4===3;
+ if(scooter){box(g,0.52,0.16,0.2,c,0,0.2,0);box(g,0.08,0.34,0.08,'#263238',0.24,0.38,0);
+  sph(g,0.13,SKIN[i%4],-0.02,0.62,0);cyl(g,0.09,0.11,0.3,c,-0.02,0.36,0,{seg:10});
+  [-0.2,0.22].forEach(x=>cyl(g,0.11,0.11,0.07,'#263238',x,0.11,0,{rx:Math.PI/2,seg:12}));}
+ else{box(g,0.78,0.26,0.4,c,0,0.26,0);box(g,0.44,0.24,0.36,'#BFE3F2',-0.03,0.5,0);
+  if(style==='block')cyl(g,0.08,0.08,0.09,c,0,0.68,0,{seg:10});
+  [-0.26,0.26].forEach(x=>[-0.21,0.21].forEach(z=>cyl(g,0.11,0.11,0.07,'#263238',x,0.11,z,{rx:Math.PI/2,seg:12})));}
+ g.userData.scooter=scooter;return g;}
+function boatMesh(i){const g=new THREE.Group();const c=CLOTH[(i*2+1)%CLOTH.length];
+ box(g,1.15,0.28,0.45,c,0,0.16,0);cone(g,0.24,0.5,c,0.72,0.16,0,{rz:-Math.PI/2,seg:4});
+ if(i%2){cyl(g,0.035,0.035,1.05,WOOD,-0.05,0.75,0,{seg:8});
+  const sail=add(g,prismGeo(0.05,0.85,0.62),'#FFFFFF',0.12,0.42,0);sail.rotation.y=Math.PI/2;}
+ else{box(g,0.5,0.34,0.36,CREAM,-0.1,0.46,0);box(g,0.56,0.07,0.42,TILE,-0.1,0.67,0);}
+ sph(g,0.1,SKIN[i%4],0.32,0.48,0);return g;}
+function buildIsland(isl){const g=new THREE.Group();g.position.set(isl.cx,0,isl.cz);
+ const RX=isl.rx,RZ=isl.rz;
+ const layer=(r,y,h,c)=>{const m=cyl(g,r,r*1.03,h,c,0,y,0,{seg:44});m.scale.set(1,1,RZ/RX);return m;};
+ layer(RX*1.14,-0.62,0.95,'#6B7F7A');layer(RX*1.08,-0.05,0.95,'#A98A68');layer(RX*1.02,0.52,0.95,'#D8C9A8'); /* 崖壁三層 */
+ layer(RX,1.02,0.5,isl.land); /* 草地頂 */
+ const beach=tor(g,RX*1.1,0.34,'#F7E3A1',0,0.12,0,{rx:Math.PI/2});beach.scale.set(1,RZ/RX,0.55);
+ const foam=tor(g,RX*1.22,0.13,'#FFFFFF',0,-0.28,0,{rx:Math.PI/2,o:0.9});foam.scale.set(1,RZ/RX,0.5); /* 白浪 */
+ const path=tor(g,RX*0.86,0.16,'#F3E6C8',0,GY+0.02,0,{rx:Math.PI/2});path.scale.set(1,RZ/RX,0.28); /* 環島步道 */
+ (isl.k==='contemporary'?[-3.36,-1.68,0,1.68,3.36]:DATA[isl.k].length>15?[-2.67,-0.89,0.89,2.67]:[-2.35,0,2.35]).forEach(z=>box(g,RX*1.55,0.04,0.5,'#F3E6C8',0,GY+0.02,z,{shadow:false}));
+ for(let i=0;i<16;i++){const a=i/16*Math.PI*2+isl.cx;
+  const x=Math.cos(a)*RX*0.93,z=Math.sin(a)*RZ*0.93;
+  if(i%4===3){cyl(g,0.035,0.035,0.62,'#5C6B73',x,GY+0.31,z,{seg:8});sph(g,0.09,'#FFF3D6',x,GY+0.68,z,{e:'#B97A12',shadow:false});}
+  else{const t=new THREE.Group();t.position.set(x,GY,z);g.add(t);tree(t,0,0,0.95+((i*13)%5)*0.09,i%3?'#3DA764':'#5FA85C');}}
+ const lab=labelSprite(isl.zh,isl.en,0.92,isl.c,'#FFFFFF');lab.position.set(0,3.15,RZ*1.02);g.add(lab);
+ return g;}
+const BRIDGE_TYPE=['gaomei','butterfly','hongyang','lovers','butterfly','wood','wood','greenArch'];
+function bridgePoint(b,t){const A=ISLANDS[b.a],B=ISLANDS[b.b];
+ if(b.a===b.b){const o=b.zh.includes('同安')?-2.2:2.2;return new THREE.Vector3(A.cx+o+(t-0.5)*3.2,GY+0.12+Math.sin(t*Math.PI)*0.35,A.cz+3.4);}
+ return new THREE.Vector3(A.cx+(B.cx-A.cx)*t,GY+0.12+Math.sin(t*Math.PI)*0.5,A.cz+(B.cz-A.cz)*t);}
+function beamBetween(g,p1,p2,th,c,o={}){const d=new THREE.Vector3().subVectors(p2,p1);const len=d.length();
+ const m=cyl(g,th,th,len,c,(p1.x+p2.x)/2,(p1.y+p2.y)/2,(p1.z+p2.z)/2,{seg:o.seg||8,shadow:o.shadow});
+ m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return m;}
+function buildBridge(b,idx){const g=new THREE.Group();const A=ISLANDS[b.a],B=ISLANDS[b.b];
+ const type=BRIDGE_TYPE[idx];const ang=Math.atan2(B.cz-A.cz,B.cx-A.cx);
+ const len=Math.hypot(B.cx-A.cx,B.cz-A.cz);
+ const px=-Math.sin(ang),pz=-Math.cos(ang); /* perpendicular unit (matches legacy offset) */
+ const P=(t,off=0,dy=0)=>{const p=bridgePoint(b,t);return new THREE.Vector3(p.x+px*off,p.y+dy,p.z+pz*off);};
+ const segAt=(t,w,h,d,c,off=0,dy=0,o)=>{const p=P(t,off,dy);const m=box(g,w,h,d,c,p.x,p.y,p.z,o);m.rotation.y=-ang;return m;};
+ const mid=bridgePoint(b,0.5);
+ if(type==='greenArch'){ /* 中山綠橋：保留原設計不動 */
+  for(let i=0;i<14;i++){const t=(i+0.5)/14,p=bridgePoint(b,t);
+   const seg=box(g,len/14+0.06,0.14,0.95,'#2E9E6B',p.x,p.y,p.z);seg.rotation.y=-ang;
+   [-0.46,0.46].forEach(off=>{const r=box(g,len/14+0.04,0.07,0.07,'#1E7A4E',
+    p.x-Math.sin(ang)*off,p.y+0.3,p.z-Math.cos(ang)*off);r.rotation.y=-ang;});}
+  [-0.52,0.52].forEach(off=>{const arc=tor(g,len*0.42,0.09,'#2E9E6B',
+   mid.x-Math.sin(ang)*off,mid.y-0.15,mid.z-Math.cos(ang)*off,{arc:Math.PI});
+   arc.rotation.y=-ang;arc.scale.set(1,0.34,1);});
+ }else{
+  /* 推薦6橋：照照片外框＋色彩，每座造型完全不同（2026-12-16 立勛選定） */
+  const W={gaomei:1.5,hongyang:1.9,lovers:1.35,butterfly:1.8,wood:1.25}[type]*(style==='cute'?1.1:1);
+  const N=30;
+  const deckSeg=(W,c,offFn)=>{for(let i=0;i<N;i++){const t=(i+0.5)/N;
+    segAt(t,len/N+0.06,0.14,W,c,offFn?offFn(t):0,0);}};
+  const rails=(W,c,h=0.34,offFn)=>{[-1,1].forEach(sd=>{let prev=null;
+    for(let i=0;i<=20;i++){const t=i/20,off=sd*(W/2-0.05)+(offFn?offFn(t):0);
+      const top=P(t,off,h);if(prev)beamBetween(g,prev,top,0.035,c);
+      if(i%2===0)beamBetween(g,P(t,off,0.05),top,0.028,c);prev=top;}});};
+  const archPts=(off,H,t0=0.02,t1=0.98,lean=0)=>{const pts=[];
+    for(let i=0;i<=28;i++){const t=t0+(t1-t0)*i/28;
+      pts.push(P(t,off*(1-lean*Math.sin(Math.PI*(t-t0)/(t1-t0))),Math.sin(Math.PI*(t-t0)/(t1-t0))*H));}return pts;};
+  const archRib=(off,H,th,c,lean=0)=>{const pts=archPts(off,H,0.02,0.98,lean);
+    for(let i=0;i<pts.length-1;i++)beamBetween(g,pts[i],pts[i+1],th,c,{seg:10});return pts;};
+  const hangers=(off,H,c,step=0.045,lean=0)=>{for(let t=0.06;t<0.95;t+=step){
+    const k=Math.sin(Math.PI*(t-0.02)/0.96);
+    beamBetween(g,P(t,off*(1-lean*k),k*H),P(t,off,0.08),0.016,c,{shadow:false});}};
+  const abut=(c)=>{[0.012,0.988].forEach(t=>{const p=P(t,0,-0.6);
+    const m=box(g,0.8,1.6,W+0.5,c,p.x,p.y,p.z);m.rotation.y=-ang;});};
+  const lamps=(W,c)=>{for(let i=1;i<6;i++){const t=i/6;[-1,1].forEach(sd=>{
+    const p=P(t,sd*(W/2-0.1),0);cyl(g,0.026,0.036,0.72,c,p.x,p.y+0.42,p.z,{seg:8});
+    sph(g,0.07,'#FFF3D6',p.x,p.y+0.84,p.z,{e:'#B97A12',shadow:false});});}};
+  if(type==='gaomei'){ /* 高美：S彎白橋面＋紅邊＋雙天青斜塔＋扇形纜 */
+   const curve=t=>Math.sin(t*Math.PI*2)*0.55;
+   deckSeg(W,'#F4F7F8',curve);
+   [-1,1].forEach(sd=>{for(let i=0;i<N;i++){const t=(i+0.5)/N;
+     segAt(t,len/N+0.05,0.2,0.14,'#E23B3B',curve(t)+sd*(W/2-0.07),0.02);}}); /* red edge stripe */
+   rails(W,'#BFE3EE',0.3,curve);
+   [[0.16,-1],[0.84,1]].forEach(([t,sd])=>{
+     const base=P(t,curve(t)+sd*1.05,-0.5),top=P(t+(sd<0?-0.05:0.05),curve(t)+sd*2.0,3.9);
+     beamBetween(g,base,top,0.17,'#12B5E5',{seg:12}); /* inclined cyan pylon */
+     sph(g,0.2,'#12B5E5',top.x,top.y,top.z);
+     for(let k=-4;k<=4;k++){const tt=Math.min(0.97,Math.max(0.03,t+k*0.055));
+       beamBetween(g,top,P(tt,curve(tt),0.1),0.014,'#E8F4F8',{shadow:false});}}); /* fan cables */
+   abut('#D9D2C2');
+  }
+  if(type==='hongyang'){ /* 虹揚：磚紅雙拱內傾＋梯形橫梁＋吊索＋寬車道 */
+   deckSeg(W,'#3E4A52');
+   for(let i=0;i<N;i++){const t=(i+0.5)/N;
+     segAt(t,len/N*0.45,0.025,0.07,'#F7E3A1',0,0.085,{shadow:false});
+     [-W*0.25,W*0.25].forEach(off=>segAt(t,len/N+0.02,0.02,0.045,'#FFFFFF',off,0.08,{shadow:false}));}
+   rails(W,'#2E6B57',0.36);
+   const H=3.6,lean=0.42,ribs=[-1,1].map(sd=>archRib(sd*(W/2+0.08),H,0.19,'#C8553D',lean));
+   for(let i=2;i<27;i+=3)beamBetween(g,ribs[0][i],ribs[1][i],0.11,'#B84A33',{seg:8}); /* ladder beams */
+   [-1,1].forEach(sd=>hangers(sd*(W/2+0.08),H,'#8A3B2A',0.055,lean));
+   [0.3,0.7].forEach(t=>{const p=P(t,0,0);cyl(g,0.2,0.24,p.y+0.45,'#CFC8B4',p.x,(p.y-0.45)/2,p.z,{seg:12});});
+   lamps(W,'#5C6B73');abut('#B9B09A');
+  }
+  if(type==='lovers'){ /* 大坑情人：桃紅拋物拱＋密吊索＋粉紅大梁 */
+   deckSeg(W,'#F6D9E4');
+   [-1,1].forEach(sd=>{for(let i=0;i<N;i++){const t=(i+0.5)/N;
+     segAt(t,len/N+0.05,0.34,0.16,'#E83E8C',sd*(W/2-0.08),-0.08);}}); /* pink girder */
+   const H=3.3;
+   [-1,1].forEach(sd=>{archRib(sd*(W/2-0.02),H,0.13,'#F0287D');
+     hangers(sd*(W/2-0.02),H,'#F7A8C4',0.032);});
+   rails(W,'#F28BB4',0.3);abut('#D9C2CC');
+   [0.5].forEach(t=>{const p=P(t,0,0);cyl(g,0.18,0.22,p.y+0.45,'#C9B8C0',p.x,(p.y-0.45)/2,p.z,{seg:12});});
+  }
+  if(type==='butterfly'){ /* 清新蝴蝶：深綠雙翼羽狀扇形＋中央雙桅＋拱紋欄杆 */
+   deckSeg(W,'#46525A');
+   for(let i=0;i<N;i++){const t=(i+0.5)/N;
+     segAt(t,len/N*0.45,0.025,0.07,'#F7E3A1',0,0.085,{shadow:false});}
+   [-1,1].forEach(sd=>{let prev=null; /* green arch-pattern railing */
+     for(let i=0;i<=24;i++){const t=i/24,top=P(t,sd*(W/2-0.05),0.36);
+       if(prev)beamBetween(g,prev,top,0.04,'#0E7A4E');
+       beamBetween(g,P(t,sd*(W/2-0.05),0.05),P(Math.min(1,t+1/24),sd*(W/2-0.05),0.36),0.024,'#15965F',{shadow:false});
+       prev=top;}});
+   [-0.14,0.14].forEach(off=>{const base=P(0.5,off,-0.1),top=P(0.5,off,1.5);
+     beamBetween(g,base,top,0.13,'#0B6B45',{seg:10});}); /* central twin masts */
+   [-1,1].forEach(sd=>{for(let i=0;i<12;i++){const a=i/11; /* feather wings */
+     const start=P(0.5,sd*0.14,0.25+a*0.85);
+     const end=P(0.5,sd*(1.5+a*2.5),1.1+Math.sin(a*Math.PI*0.82)*3.1);
+     const mid=start.clone().lerp(end,0.5);mid.y+=0.55+a*0.5;
+     let prev=start;for(let k=1;k<=6;k++){const u=k/6;
+       const q=start.clone().multiplyScalar((1-u)*(1-u))
+         .add(mid.clone().multiplyScalar(2*(1-u)*u)).add(end.clone().multiplyScalar(u*u));
+       beamBetween(g,prev,q,0.045-i*0.002,i%2?'#0E7A4E':'#12A05F',{seg:8});prev=q;}}});
+   lamps(W,'#0B6B45');abut('#B9B09A');
+  }
+  if(type==='wood'){ /* 石岡情人木：膠合木大拱＋三角桁架＋木欄杆，無墩 */
+   deckSeg(W,'#D9B98C');
+   for(let i=0;i<N;i++){const t=(i+0.5)/N;
+     segAt(t,0.05,0.03,W*0.92,'#B98A5A',0,0.085,{shadow:false});} /* plank joints */
+   const H=2.9;
+   [-1,1].forEach(sd=>{const off=sd*(W/2-0.04);
+     archRib(off,H,0.21,'#C89B6A');archRib(off,H*0.86,0.11,'#B98A5A');
+     for(let t=0.05;t<0.96;t+=0.075){const k=Math.sin(Math.PI*(t-0.02)/0.96);
+       beamBetween(g,P(t,off,k*H*0.96),P(Math.min(0.98,t+0.075),off,0.08),0.055,'#A87C4E',{seg:8});
+       beamBetween(g,P(t,off,0.08),P(Math.min(0.98,t+0.075),off,Math.sin(Math.PI*(Math.min(0.98,t+0.075)-0.02)/0.96)*H*0.96),0.04,'#BE9264',{seg:8});}
+     for(let i=0;i<36;i++){const t=(i+0.5)/36; /* slat railing */
+       segAt(t,0.035,0.42,0.035,'#8A6238',off,0.28,{shadow:false});}
+     let prev=null;for(let i=0;i<=20;i++){const t=i/20,top=P(t,off,0.5);
+       if(prev)beamBetween(g,prev,top,0.05,'#A87C4E');prev=top;}});
+   abut('#C9BBA6');
+  }
+  if(style==='block'){for(let i=0;i<12;i++){const t=(i+0.5)/12;[-1,1].forEach(sd=>{
+    const p=P(t,sd*(W/2-0.05),0.32);cyl(g,0.09,0.09,0.1,'#F6C46E',p.x,p.y,p.z,{seg:10});});}}
+ }
+ const LAB={greenArch:['#2E9E6B','#FFFFFF'],gaomei:['#12B5E5','#FFFFFF'],hongyang:['#C8553D','#FFFFFF'],lovers:['#F0287D','#FFFFFF'],butterfly:['#0B6B45','#FFFFFF'],wood:['#A87C4E','#FFFFFF']}[type]||['#FFF9EE','#263238'];
+ const lab=labelSprite(b.zh,b.en,0.95,LAB[0],LAB[1]);
+ lab.position.set(mid.x,mid.y+(type==='greenArch'?2.15:4.6),mid.z);g.add(lab);
+ g.userData={type:'bridge',bridge:b};return g;}
+
+function buildAll(){if(world){scene.remove(world);
+  world.traverse(m=>{if(m.geometry)m.geometry.dispose();});}
+ matCache=new Map();people=[];cars=[];boats=[];siteGroups=new Map();bridgeGroups=[];wheels=[];
+ world=new THREE.Group();scene.add(world);
+ const water=add(world,new THREE.PlaneGeometry(320,320),'#5FB8E8',0,-0.38,0,{rx:-Math.PI/2,o:0.92,shadow:false});
+ water.receiveShadow=false;
+ for(let i=0;i<5;i++){const ring=tor(world,15+i*4.5,0.07,'#FFFFFF',0,-0.3,0,{rx:Math.PI/2,o:0.35,shadow:false});
+  ring.scale.set(1,0.82,0.4);}
+ ISLANDS.forEach(isl=>world.add(buildIsland(isl)));
+ BRIDGES.forEach((b,i)=>{const g=buildBridge(b,i);bridgeGroups.push(g);world.add(g);});
+ sites.forEach(s=>{const g=buildSite(s);siteGroups.set(s,g);world.add(g);
+  if(g.userData.wheel)wheels.push(g.userData.wheel);});
+ /* people: island walkers + bridge crossers */
+ let pi=0;
+ ISLANDS.forEach((isl,ii)=>{for(let i=0;i<10;i++){const m=personMesh(pi);
+  m.userData={...m.userData,type:'person',idx:pi,isl,ph:i/10*Math.PI*2+ii,sp:0.05+((pi*7)%5)*0.008,r:0.86+((pi*11)%3)*0.05};
+  people.push(m);world.add(m);pi++;}});
+ BRIDGES.forEach((b,bi)=>{for(let i=0;i<2;i++){const m=personMesh(pi);
+  m.userData={...m.userData,type:'person',idx:pi,bridge:b,ph:(bi*0.37+i*0.5)%1,sp:0.016+((pi*5)%3)*0.004};
+  people.push(m);world.add(m);pi++;}});
+ /* cars: ring roads + bridges */
+ let ci=0;
+ ISLANDS.forEach((isl,ii)=>{for(let i=0;i<2;i++){const m=carMesh(ci);
+  m.userData={type:'car',idx:ci,isl,ph:i*0.5+ii*0.17,sp:0.028+((ci*7)%3)*0.006};cars.push(m);world.add(m);ci++;}});
+ BRIDGES.forEach((b,bi)=>{for(let i=0;i<2;i++){const m=carMesh(ci);
+  m.userData={type:'car',idx:ci,bridge:b,ph:(bi*0.29+i*0.52)%1,sp:0.03+((ci*5)%3)*0.007,lane:i?0.24:-0.24};
+  cars.push(m);world.add(m);ci++;}});
+ for(let i=0;i<9;i++){const m=boatMesh(i);
+  m.userData={type:'boat',idx:i,ph:i/9*Math.PI*2,sp:0.014+((i*7)%3)*0.004,rx:17.5+(i%3)*2.2,rz:14+(i%3)*1.8};
+  boats.push(m);world.add(m);}
+ guide=personMesh(3,true);guide.visible=guideOn;
+ const gl=labelSprite('立勛導覽','Guide',0.8,'#18A6F0','#FFFFFF');gl.position.y=1.55;guide.add(gl);
+ guide.userData={...guide.userData,type:'guide'};world.add(guide);
+ highlight=tor(world,1.05,0.06,'#E4572E',0,GY+0.06,0,{rx:Math.PI/2,e:'#8F2D12',shadow:false});
+ highlight.visible=!!selected;
+ if(selected)highlight.position.set(selected.x,GY+0.06,selected.z);
+ applyMonth();}
+function applyMonth(){sites.forEach(s=>{if(s.island!=='festival')return;const g=siteGroups.get(s);if(!g)return;
+ const dim=month&&s.month&&s.month!==month;
+ g.traverse(m=>{if(m.isMesh){m.material.transparent=!!dim;m.material.opacity=dim?0.16:1;}});
+ if(g.userData.label)g.userData.label.material.opacity=dim?0.25:1;});}
+
+
+/* ---------- info cards & UI (retained from 2D version) ---------- */
+function showInfo(title,en,meta,metaEn,body,bodyEn,extra=''){
+ const el=document.getElementById('info');el.style.display='block';el.scrollTop=0;document.body.classList.add('card-open');
+ el.innerHTML=`<button class="x" onclick="document.getElementById('info').style.display='none';document.body.classList.remove('card-open')">✕</button>
+ <h2>${esc(title)}</h2><div class="en">${esc(en)}</div><div class="meta">${esc(meta)}<br><span class="en">${esc(metaEn)}</span></div>
+ <p>${esc(body)}</p><p class="en">${esc(bodyEn)}</p>${extra}`;}
+function placeGuide(s){if(!guide)return;let best=null,bestScore=-1;
+ for(let k=0;k<16;k++){const a=k/16*Math.PI*2,x=s.x+Math.cos(a)*0.78,z=s.z+Math.sin(a)*0.78;
+  const ex=(x-s.isl.cx)/(s.isl.rx*0.94),ez=(z-s.isl.cz)/(s.isl.rz*0.94);if(ex*ex+ez*ez>1)continue;
+  let dmin=1e9;for(const o of sites){if(o===s)continue;const d=Math.hypot(o.x-x,o.z-z);if(d<dmin)dmin=d;}
+  if(dmin>bestScore){bestScore=dmin;best={x,z};}}
+ if(!best)best={x:s.isl.cx,z:s.isl.cz};
+ guide.position.set(best.x,GY,best.z);guide.rotation.y=Math.atan2(s.x-best.x,s.z-best.z);}
+function select(s,fly){selected=s;stamps.add(s.island+':'+s.name);
+ try{localStorage.setItem('tainan-stamps',JSON.stringify([...stamps]))}catch(e){}
+ if(fly)flyTo(s.x,GY+0.7,s.z,8.5);
+ if(highlight){highlight.visible=true;highlight.position.set(s.x,GY+0.06,s.z);}
+ placeGuide(s);
+ const archLabel=s.island==='festival'?'主辦 Organizer':'建築師 Architect';
+ const extra=(PRITZKER[s.name]?`<span class="badge">★ ${esc(PRITZKER[s.name])}</span>`:'')+
+  `${s.source?linkify(s.source,s.name):''}
+   <p><b>${archLabel}：</b>${esc(s.architect||'設計者未詳 Designer unknown')}</p>
+   <p><b>經歷 History：</b>${esc(s.history||'經歷待查，未查到可靠資料，不編造。')}</p>
+   <p class="en">${esc(s.historyEn||'History not yet verified.')}</p>
+   <p>集章 Stamps：${stamps.size}/${sites.length}</p>`;
+ showInfo(String(s.no).padStart(2,'0')+' '+s.name,s.en,s.isl.zh+' · '+s.meta,s.isl.en,
+  '外框特色 Outline：'+s.feat,'',extra);
+ renderNums();}
+function showBridge(b){showInfo(b.zh,b.en,b.meta,b.metaEn,b.body,b.bodyEn,
+ linkify(b.src||'',b.zh)+'<p>台南造型橋八座：曾文雙塔脊背／安平候鳥展翼／漁光拱橋／虎月吊橋／凌波紅塔／水月三拱／同安石拱／枕木跨橋，每座照照片輪廓與滴管色。<br><span class="en">Eight sculptural Tainan bridges, each traced from photos with eyedropper colours.</span></p>');}
+const PEOPLE_TXT=['在環島步道散步看海','帶著寵物慢慢走','和朋友聊天散步','跨橋去下一座島','停下來看建築編號'];
+function showActor(u){if(u.type==='person')showInfo('島民 Islander '+(u.idx+1),'Taichung Islander',
+  u.bridge?('跨橋中 Crossing '+u.bridge.zh):(u.isl.zh+' '+u.isl.en),'',
+  PEOPLE_TXT[u.idx%PEOPLE_TXT.length]+'。人物比例約 0.35，四風格切換時可愛風會變大頭。',
+  'Walking the island paths and bridges.');
+ else if(u.type==='car')showInfo((u.scooter?'機車 Scooter ':'汽車 Car ')+(u.idx+1),'Taichung Traffic',
+  u.bridge?('橋上行駛 On '+u.bridge.zh):(u.isl.zh+'環島路 Ring road'),'',
+  '車輛在橋面與環島路上行駛，載具比例約 0.425，不互相重疊。','Driving on bridges and ring roads.');
+ else if(u.type==='boat')showInfo('船 Boat '+(u.idx+1),'Taichung Coast',
+  '台南海線 Tainan coast','','船在五島外海航行，安平、七股一帶的海線意象。','Sailing around the five islands.');
+ else if(u.type==='guide')showInfo('立勛導覽 Guide','Lihsun Q Guide','導覽小人','','立勛 Q 版導覽小人陪你走五島，點建築時會站在旁邊。','Your Q guide walks with you.');}
+const islBox=document.getElementById('islands');
+function islandBtn(label,en,fn,pressed){const b=document.createElement('button');
+ b.innerHTML=`${label} <span class="en">${en}</span>`;b.setAttribute('aria-pressed',pressed?'true':'false');b.onclick=fn;return b;}
+function renderIslands(){islBox.innerHTML='';
+ islBox.appendChild(islandBtn('總覽','Overview',()=>{focus=null;selected=null;clearInterval(tourTimer);
+  if(highlight)highlight.visible=false;
+  flyTo(0,1,0,innerWidth<640?50:38);renderIslands();renderNums();
+  document.getElementById('months').style.display='none';},!focus));
+ ISLANDS.forEach(isl=>islBox.appendChild(islandBtn(isl.zh,isl.en,()=>{focus=isl;
+  flyTo(isl.cx,GY+0.5,isl.cz,innerWidth/innerHeight<0.7?26:innerWidth/innerHeight<1.1?21:16);renderIslands();renderNums();
+  document.getElementById('months').style.display=isl.k==='festival'?'flex':'none';},focus===isl)));}
+function renderNums(){const box=document.getElementById('nums');
+ if(!focus){box.style.display='none';return;}
+ box.style.display='flex';box.style.flexWrap='wrap';box.style.gap='5px';box.innerHTML='';
+ sites.filter(s=>s.island===focus.k).forEach(s=>{const b=document.createElement('button');
+  b.textContent=String(s.no).padStart(2,'0')+' '+s.name;b.setAttribute('aria-pressed',selected===s?'true':'false');
+  b.onclick=()=>select(s,true);box.appendChild(b);});}
+const mBox=document.getElementById('months');
+const allM=document.createElement('button');allM.textContent='全部月份 All';allM.setAttribute('aria-pressed','true');
+allM.onclick=()=>{month=0;[...mBox.children].forEach(b=>b.setAttribute('aria-pressed','false'));
+ allM.setAttribute('aria-pressed','true');applyMonth();};mBox.appendChild(allM);
+for(let m=1;m<=12;m++){const b=document.createElement('button');b.textContent=m+'月';
+ b.onclick=()=>{month=m;[...mBox.children].forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');applyMonth();
+  const hit=sites.filter(s=>s.island==='festival'&&s.month===m);
+  showInfo(m+'月節慶 Festivals in Month '+m,'','2026','',
+   hit.length?hit.map(s=>s.name+'（'+s.meta.split('·')[0].trim()+'）').join('、'):'本月無已選節慶（空檔月）',
+   hit.length?'Non-matching festival sites are dimmed. Tap a numbered festival for details.':'No selected festival this month.');};
+ mBox.appendChild(b);}
+/* styles: rebuild modelling parameters, keep all functions */
+const STYLES=[['block','積木','Block'],['toy','玩具','Toy'],['cute','可愛','Cute'],['japanese','日式','Japanese']];
+const stBox=document.getElementById('styles');document.body.classList.toggle('cute',style==='cute');
+STYLES.forEach(([k,zh,en])=>{const b=document.createElement('button');
+ b.innerHTML=`${zh} <span class="en">${en}</span>`;b.dataset.style=k;
+ b.setAttribute('aria-pressed',style===k?'true':'false');
+ b.onclick=()=>{if(style===k)return;style=k;document.body.classList.toggle('cute',k==='cute');try{localStorage.setItem('tainan-style',k)}catch(e){}
+  [...stBox.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.style===k?'true':'false'));
+  buildAll();if(selected)placeGuide(selected);if(musicOn)startMusic();};
+ stBox.appendChild(b);});
+/* brand-new Tainan music, four arrangements (WebAudio, not Taipei tunes) */
+let AC=null,master=null,timer=null,stepI=0,musicOn=false;
+const FREQ=n=>440*Math.pow(2,(n-69)/12);
+const SONGS={
+ japanese:{bpm:80,wave:'sine',vol:.13,mel:[74,76,79,81,79,76,74,72,74,76,79,84,81,79,76,null],bass:[50,null,57,null,55,null,57,null,50,null,57,null,53,null,57,null]},
+ block:{bpm:140,wave:'square',vol:.045,mel:[86,88,91,88,89,88,86,84,86,88,91,96,93,91,88,86],bass:[62,null,69,null,64,null,69,null,62,null,69,null,65,null,69,null]},
+ toy:{bpm:72,wave:'sine',vol:.15,mel:[81,null,84,null,86,null,84,81,79,null,81,null,76,null,null,null],bass:[53,null,null,null,58,null,null,null,53,null,null,null,60,null,null,null]},
+ cute:{bpm:116,wave:'triangle',vol:.12,mel:[84,86,89,86,84,81,84,null,86,89,91,89,86,84,81,null],bass:[53,null,60,null,62,null,57,null,58,null,60,null,53,null,null,null]}};
+function tone(midi,wave,vol,dur){const o=AC.createOscillator(),g=AC.createGain();
+ o.type=wave;o.frequency.value=FREQ(midi);g.gain.setValueAtTime(vol,AC.currentTime);
+ g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+dur);
+ o.connect(g);g.connect(master);o.start();o.stop(AC.currentTime+dur+.05);}
+function startMusic(){stopMusic();const s=SONGS[style];
+ if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);}
+ if(AC.state==='suspended')AC.resume();stepI=0;const spb=60/s.bpm/2;
+ timer=setInterval(()=>{const i=stepI%16;if(s.mel[i])tone(s.mel[i],s.wave,s.vol,spb*1.9);
+  if(s.bass[i])tone(s.bass[i],'sine',s.vol*.95,spb*3.2);stepI++;},spb*1000);}
+function stopMusic(){if(timer){clearInterval(timer);timer=null;}}
+document.getElementById('music').onclick=e=>{musicOn=!musicOn;
+ e.currentTarget.setAttribute('aria-pressed',musicOn);if(musicOn)startMusic();else stopMusic();};
+/* sheets: search / quiz / tour / stamps / mind / color / guide / about */
+const sheet=document.getElementById('sheet');
+function openSheet(html){sheet.innerHTML='<button class="x" onclick="document.getElementById(\'sheet\').style.display=\'none\'">✕</button>'+html;sheet.style.display='block';}
+function closeSheet(){sheet.style.display='none';}
+let quizScore=0,quizN=0;
+function newQuiz(){const s=sites[Math.floor(Math.random()*sites.length)];
+ const opts=[s];while(opts.length<4){const o=sites[Math.floor(Math.random()*sites.length)];if(!opts.includes(o))opts.push(o);}
+ opts.sort(()=>Math.random()-.5);
+ openSheet(`<h2>測驗 Quiz（${quizScore}/${quizN}）</h2><p>「${esc(s.feat.split('\n')[0])}」是哪一件？<br><span class="en">Which site is this?</span></p>`+
+  opts.map(o=>`<button class="opt" data-name="${esc(o.name)}">${esc(o.name)} <span class="en">${esc(o.en)}</span></button>`).join(''));
+ sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{quizN++;const ok=b.dataset.name===s.name;if(ok)quizScore++;
+  openSheet(`<h2>${ok?'答對了！Correct!':'答錯了 Wrong'}</h2><p>答案：${esc(s.name)}（${esc(s.isl.zh)} ${String(s.no).padStart(2,'0')}）· ${esc(s.meta)}</p><p>得分 Score：${quizScore}/${quizN}</p>
+  <button class="opt" id="qnext">下一題 Next</button><button class="opt" id="qgo">飛去看它 Fly there</button>`);
+  document.getElementById('qnext').onclick=newQuiz;
+  document.getElementById('qgo').onclick=()=>{closeSheet();focus=s.isl;renderIslands();renderNums();select(s,true);};});}
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.dataset.act;
+ if(act==='search'){openSheet(`<h2>索引搜尋 Search（89件）</h2><input id="q" placeholder="輸入名稱 / 建築師 / 行政區…"><div id="results"></div>`);
+  const qq=document.getElementById('q'),res=document.getElementById('results');
+  const render=()=>{const v=qq.value.trim();
+   const hit=sites.filter(s=>!v||(s.name+s.en+s.meta+(s.architect||'')).includes(v)).slice(0,30);
+   res.innerHTML=hit.map(s=>`<button data-n="${esc(s.name)}">${esc(s.isl.zh)} ${String(s.no).padStart(2,'0')} ${esc(s.name)} <span class="en">${esc(s.en)}</span></button>`).join('')||'<p>查無結果 No results</p>';
+   res.querySelectorAll('button').forEach(x=>x.onclick=()=>{const s=sites.find(y=>y.name===x.dataset.n);
+    closeSheet();focus=s.isl;renderIslands();renderNums();select(s,true);});};
+  qq.oninput=render;render();}
+ if(act==='quiz'){quizScore=0;quizN=0;newQuiz();}
+ if(act==='tour'){closeSheet();guideOn=true;if(guide)guide.visible=true;let i=0;clearInterval(tourTimer);
+  const go=()=>{const s=sites[i%sites.length];focus=s.isl;renderIslands();renderNums();select(s,true);i++;};
+  go();tourTimer=setInterval(go,4200);window.__tour=tourTimer;
+  showInfo('自動導覽 Tour','','每4.2秒下一件','Auto tour every 4.2s',
+   '導覽依五島編號逐件飛行，89件全走。按總覽停止。','Tour flies through all 89 sites. Tap Overview to stop.',
+   '<button onclick="clearInterval(window.__tour)">停止導覽 Stop Tour</button>');}
+ if(act==='map'){openSheet(`<h2>地圖集章 Stamps ${stamps.size}/${sites.length}</h2>`+ISLANDS.map(isl=>{
+   const got=sites.filter(s=>s.island===isl.k&&stamps.has(s.island+':'+s.name)).length;
+   const total=DATA[isl.k].length;return`<p><b>${isl.zh} ${isl.en}</b>：${got}/${total} ${'●'.repeat(got)}${'○'.repeat(total-got)}</p>`;}).join('')+
+   '<p>點建築即集章。Tap a building to collect its stamp.</p>');}
+ if(act==='mind'){openSheet(`<h2>心智圖 Mind Map</h2><p><b>台南建築島</b> → 五島105件+8橋</p>`+ISLANDS.map(isl=>
+   `<p><b style="color:${isl.c}">● ${isl.zh} ${isl.en}</b><br>${sites.filter(s=>s.island===isl.k).map(s=>String(s.no).padStart(2,'0')+s.name).join('、')}</p>`).join(''));}
+ if(act==='color'){openSheet(`<h2>色彩計劃 Color Plan</h2><p>天空藍底＋五島識別色；粉紅只在可愛風出現。</p>`+
+   ISLANDS.map(isl=>`<p><span style="display:inline-block;width:22px;height:22px;border-radius:6px;background:${isl.c};vertical-align:middle"></span> ${isl.zh} ${isl.c} · 島面 ${isl.land}</p>`).join('')+
+   '<p><b>專屬色票範例 Dedicated palettes (eyedropper)</b><br>'+ [['安平古堡','#B5523C'],['赤崁樓','#C96F4A'],['林百貨','#8A6D4B'],['美術館2館','#E8E4DA'],['河樂廣場','#7DB8E8'],['奇美博物館','#F1DCB4'],['鹽水蜂炮','#E4572E'],['月津港燈節','#F6C46E']].map(([n,c])=>`<span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:${c};vertical-align:middle;margin:3px"></span>${n} ${c}`).join('　')+'</p>'+
+   '<p class="en">Sky-blue base, five island identity colors, dedicated palettes for the fourteen new sites; pink only in Cute style.</p>');}
+ if(act==='guide'){guideOn=!guideOn;if(guide){guide.visible=guideOn;if(selected)placeGuide(selected);
+   else guide.position.set(1.6,GY,-5.6);}
+  showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
+   guideOn?'導覽小人已出現，陪你走五島。':'導覽小人已休息。',guideOn?'The guide joins your walk.':'Guide hidden.');}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v17：五島105件+8橋（時光18、美食16、現代19、當代21、節慶15），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v1: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+});
+/* ---------- pointer orbit / pinch / tap picking ---------- */
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+const pointers=new Map();let downAt=0,downXY=null,moved=0,lastPinch=0;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,btn:e.button});downAt=performance.now();
+ downXY=[e.clientX,e.clientY];moved=0;fly=null;canvas.style.cursor='grabbing';});
+canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;
+ const prev=pointers.get(e.pointerId);const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,btn:prev.btn});moved+=Math.abs(dx)+Math.abs(dy);
+ if(pointers.size===2){const pts=[...pointers.values()];
+  const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+  if(lastPinch)cam.radius=THREE.MathUtils.clamp(cam.radius*lastPinch/d,6,60);
+  lastPinch=d;applyCam();return;}
+ if(prev.btn===2||e.shiftKey){const s=cam.radius*0.0016;
+  const sin=Math.sin(cam.theta),cos=Math.cos(cam.theta);
+  cam.tx-= (dx*cos)*s;cam.tz+= (dx*sin)*s;cam.tx-= (dy*sin)*s*0;cam.tz-= (dy*cos)*s;}
+ else{cam.theta-=dx*0.0055;cam.phi=THREE.MathUtils.clamp(cam.phi-dy*0.0045,0.32,1.32);}
+ applyCam();});
+function endPointer(e){const wasTap=pointers.size===1&&moved<7&&performance.now()-downAt<900;
+ pointers.delete(e.pointerId);if(pointers.size<2)lastPinch=0;canvas.style.cursor='grab';
+ if(wasTap&&downXY)pick(e.clientX,e.clientY);}
+canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);
+canvas.addEventListener('wheel',e=>{e.preventDefault();fly=null;
+ cam.radius=THREE.MathUtils.clamp(cam.radius*(e.deltaY>0?1.1:0.9),6,60);applyCam();},{passive:false});
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+function pick(x,y){ptr.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(ptr,camera);
+ const hits=ray.intersectObjects(world.children,true);
+ const typed=[];
+ for(const h of hits){let o=h.object,hidden=false;
+  for(let n=o;n;n=n.parent){if(n.visible===false){hidden=true;break;}}
+  if(hidden)continue;
+  while(o&&!(o.userData&&o.userData.type))o=o.parent;
+  if(!o)continue;const u=o.userData;
+  if(u.type==='guide')continue; /* 導覽小人不吃3D點擊，只靠工具列開關 */
+  if(['site','bridge','person','car','boat'].includes(u.type))typed.push(u);}
+ /* 相鄰建築遮擋時，選中心投影離點選位置最近的建築，避免點到前排高樓 */
+ let bestSite=null,bestPx=1e9;
+ for(const u of typed){if(u.type!=='site')continue;
+  const v=new THREE.Vector3(u.site.x,GY+0.8,u.site.z).project(camera);
+  const px=Math.hypot((v.x*0.5+0.5)*innerWidth-x,(0.5-v.y*0.5)*innerHeight-y);
+  if(px<bestPx){bestPx=px;bestSite=u;}}
+ { /* 永遠與全站建築中心投影比對：點在建築中心附近必選最近者，導覽小人/前排高樓不搶點 */
+  for(const site of sites){const v=new THREE.Vector3(site.x,GY+0.8,site.z).project(camera);
+   if(v.z>1)continue;
+   const px=Math.hypot((v.x*0.5+0.5)*innerWidth-x,(0.5-v.y*0.5)*innerHeight-y);
+   if(px<bestPx){bestPx=px;bestSite={type:'site',site};}}}
+ const first=(bestSite&&bestPx<Math.min(85,innerWidth*0.2))?bestSite:(typed.find(u=>u.type==='site'||u.type==='bridge')||typed[0]);
+ if(!first)return;
+ if(first.type==='site'){focus=first.site.isl;renderIslands();select(first.site,false);return;}
+ if(first.type==='bridge'){showBridge(first.bridge);return;}
+ showActor(first);}
+/* ---------- animation ---------- */
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();
+ if(fly){fly.t+=1/72;const k=fly.t>=1?1:1-Math.pow(1-fly.t,3);
+  ['theta','phi','radius','tx','ty','tz'].forEach(key=>cam[key]=fly.from[key]+(fly.to[key]-fly.from[key])*k);
+  if(fly.t>=1)fly=null;applyCam();}
+ people.forEach((p,i)=>{const u=p.userData;let heading=0;
+  if(u.bridge){const tt=(u.ph+t*u.sp)%1;const pos=bridgePoint(u.bridge,tt);
+   const pos2=bridgePoint(u.bridge,Math.min(tt+0.01,1));
+   p.position.set(pos.x,pos.y+0.08,pos.z);heading=Math.atan2(pos2.x-pos.x,pos2.z-pos.z);}
+  else{const a=u.ph+t*u.sp;
+   p.position.set(u.isl.cx+Math.cos(a)*u.isl.rx*u.r,GY+0.05,u.isl.cz+Math.sin(a)*u.isl.rz*u.r);
+   heading=Math.atan2(-Math.sin(a)*u.isl.rx,Math.cos(a)*u.isl.rz);}
+  p.rotation.y=heading;p.position.y+=Math.abs(Math.sin(t*7+i))*0.045;
+  const sw=Math.sin(t*7+i)*0.55,pt=u.parts;
+  if(pt){pt.legL.rotation.x=sw;pt.legR.rotation.x=-sw;pt.armL.rotation.x=-sw*0.8;pt.armR.rotation.x=sw*0.8;}});
+ cars.forEach((c,i)=>{const u=c.userData;
+  if(u.bridge){const tt=(u.ph+t*u.sp)%1;const pos=bridgePoint(u.bridge,tt);
+   const A=ISLANDS[u.bridge.a],B=ISLANDS[u.bridge.b];const ang=Math.atan2(B.cz-A.cz,B.cx-A.cx);
+   c.position.set(pos.x-Math.sin(ang)*u.lane,pos.y+0.1,pos.z-Math.cos(ang)*u.lane);
+   c.rotation.y=-ang;c.rotation.z=Math.cos(tt*Math.PI)*0.1;}
+  else{const a=(u.ph+t*u.sp)*Math.PI*2;
+   c.position.set(u.isl.cx+Math.cos(a)*u.isl.rx*0.86,GY+0.06,u.isl.cz+Math.sin(a)*u.isl.rz*0.86);
+   c.rotation.y=Math.atan2(-Math.sin(a)*u.isl.rx,Math.cos(a)*u.isl.rz)-Math.PI/2;}});
+ boats.forEach((b,i)=>{const u=b.userData,a=u.ph+t*u.sp;
+  b.position.set(Math.cos(a)*u.rx,-0.28+Math.sin(t*1.6+i)*0.07,Math.sin(a)*u.rz);
+  b.rotation.y=Math.atan2(-Math.sin(a)*u.rx,Math.cos(a)*u.rz)-Math.PI/2;
+  b.rotation.z=Math.sin(t*1.6+i)*0.05;});
+ wheels.forEach(w=>w.rotation.z=t*0.25);
+ if(highlight&&highlight.visible){const s=1+Math.sin(t*3.2)*0.07;highlight.scale.set(s,s,1);}
+ renderer.render(scene,camera);}
+/* ---------- init ---------- */
+buildAll();renderIslands();
+if(q.get('guide')==='1'){guideOn=true;guide.visible=true;guide.position.set(1.6,GY,-5.6);}
+const focusKey=q.get('focus');
+if(focusKey){const isl=ISLANDS.find(i=>i.k===focusKey);
+ if(isl){focus=isl;cam.tx=isl.cx;cam.tz=isl.cz;cam.ty=GY+0.5;cam.radius=innerWidth/innerHeight<0.7?26:innerWidth/innerHeight<1.1?21:16;
+  renderIslands();renderNums();
+  if(isl.k==='festival')document.getElementById('months').style.display='flex';}}
+const siteQ=q.get('site');
+if(siteQ){const s=sites.find(x=>x.name===siteQ);if(s){focus=s.isl;renderIslands();renderNums();
+ cam.tx=s.x;cam.tz=s.z;cam.ty=GY+0.7;cam.radius=8.5;select(s,false);}}
+const bridgeQ=q.get('bridge');
+if(bridgeQ){const b=BRIDGES.find(x=>x.zh===bridgeQ);if(b){const A=ISLANDS[b.a],B=ISLANDS[b.b];
+ cam.tx=(A.cx+B.cx)/2;cam.tz=(A.cz+B.cz)/2;cam.ty=GY+0.6;cam.radius=13;showBridge(b);}}
+applyCam();animate();
+document.getElementById('loading').style.display='none';
+window.__tc={sites,bridges:BRIDGES,people,cars,boats,select,THREE,scene,camera,
+ get style(){return style},setStyle(k){document.querySelector(`#styles button[data-style="${k}"]`)?.click();}};
+window.__sites=sites;window.__bridges=BRIDGES;
+</script><div class="first-launch-badge" aria-label="台南建築島 v1 · 待上架 Tainan Architecture Island v1 · pending launch"><span>台南建築島 v1 · 待上架</span><span lang="en">Tainan Architecture Island v1 · pending launch</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:9998;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}</style><script>(function(){var d=document.getElementById('dock');if(!d||!window.ResizeObserver)return;function set(){document.documentElement.style.setProperty('--dockH',(d.offsetParent?d.offsetHeight:0)+'px');}new ResizeObserver(set).observe(d);set();})();</script><script>
+/* 按鈕群可往下縮小收合（2026-12-20 立勛實機批評：按鈕遮住全貌）：
+   預設收合只留緊湊工具列（回主頁＋展開/收起），點展開往下展開全部按鈕群，
+   點收起縮回，島嶼全貌完整可見。原 Coding 功能逐項保留，只控制顯示/隱藏。
+   台北島：開頭說明（致敬原文）為展開區，進入地圖後自動收合；
+   展開時工具列下方再顯示致敬原文一字不改。建築小卡/面板不收合，點建築照常開卡。 */
+(function(){
+ var css=document.createElement('style');
+ css.textContent=[
+ '#uiBar{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px));z-index:9999;display:flex;gap:6px;align-items:center;font-family:inherit}',
+ '#uiBar a,#uiToggle{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px #0003;border:2px solid #26323822;background:#FFF9EE;color:#263238;font-family:inherit;line-height:1.15}',
+ '#uiBar a{background:#17304A;color:#fff}',
+ '#uiToggle{background:#E8A04A;color:#fff;border-color:#fff}',
+ '#uiBar .en{font-size:12px;font-weight:700;margin-left:5px;opacity:.85}',
+ '#uiTribute{display:none;position:fixed;top:calc(60px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:9997;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002;color:#263238}',
+ '#uiTribute a{color:#D95D39}',
+ 'body:not(.ui-collapsed):not(.ui-intro):not(.ui-own-tribute) #uiTribute{display:block}',
+ 'body:not(.ui-collapsed) #xdock{top:calc(262px + env(safe-area-inset-top,0px))}',
+ /* 收合態：所有按鈕群隱藏，只留工具列（小卡/面板/標籤不收） */
+ 'body.ui-intro #styleTop,body.ui-intro #xdock,body.ui-intro #xtry{display:none!important}',
+ 'body.ui-collapsed #root :has(canvas)>*:not(canvas):not(:has(canvas)):not(:has(a[href])):not([aria-label]){display:none!important}',
+ 'body.ui-collapsed #styleTop,body.ui-collapsed #xdock,body.ui-collapsed #xtry,body.ui-collapsed .first-launch-badge,body.ui-collapsed #top,body.ui-collapsed #dock,body.ui-collapsed #hint,body.ui-collapsed .ui-chrome{display:none!important}',
+ /* 展開態：按鈕群往下展開，避開工具列與致敬框，不遮作品 */
+ '@keyframes uiSlideDown{from{transform:translateY(-14px)}to{transform:translateY(0)}}',
+ 'body:not(.ui-collapsed) #styleTop{top:calc(150px + env(safe-area-inset-top,0px));animation:uiSlideDown .28s ease}',
+ 'body:not(.ui-collapsed) #top{top:calc(60px + env(safe-area-inset-top,0px));animation:uiSlideDown .28s ease}',
+ 'body:not(.ui-collapsed) #dock{animation:uiSlideDown .28s ease}',
+ 'body:not(.ui-collapsed) .ui-chrome{animation:uiSlideDown .28s ease}',
+ 'body:not(.ui-collapsed) #tribute{order:-1}',
+ '@media(max-width:640px){#uiBar a,#uiToggle{min-height:44px;padding:6px 12px;font-size:13px}}'
+ ].join('\n');
+ document.head.appendChild(css);
+
+ var bar=document.createElement('div');bar.id='uiBar';
+ bar.innerHTML='<a href="https://lihsunpeng.github.io/lihsun-studio/?v=60">← 回主網頁<span class="en">Home</span></a>';
+ var toggle=document.createElement('button');toggle.type='button';toggle.id='uiToggle';
+ bar.appendChild(toggle);document.body.appendChild(bar);
+
+ var trib=document.createElement('div');trib.id='uiTribute';
+ trib.innerHTML='向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。';
+ document.body.appendChild(trib);
+ if(document.getElementById('tribute'))document.body.classList.add('ui-own-tribute');
+
+ function introPresent(){return !!document.querySelector('[data-intro-scroll]');}
+ function setCollapsed(c){
+  document.body.classList.toggle('ui-collapsed',c);
+  toggle.setAttribute('aria-expanded',c?'false':'true');
+  toggle.innerHTML=c?'▼ 展開按鈕<span class="en">Expand</span>':'▲ 收起按鈕<span class="en">Collapse</span>';
+ }
+ var startExpanded=new URLSearchParams(location.search).get('ui')==='expanded';
+ setCollapsed(!startExpanded);
+
+ toggle.addEventListener('click',function(){
+  if(introPresent()&&!document.body.classList.contains('ui-collapsed')){
+   /* 開頭說明收合＝進入地圖並收合按鈕，看全貌 */
+   var btns=document.querySelectorAll('#root button');
+   for(var i=0;i<btns.length;i++){if(btns[i].textContent.indexOf('開始散步')>=0){btns[i].click();break;}}
+   setCollapsed(true);return;
+  }
+  setCollapsed(!document.body.classList.contains('ui-collapsed'));
+ });
+
+ /* 台北 React 按鈕群標記：地圖模式下最外層含按鈕的覆蓋層（底部島列/編號/頂部列），
+    排除含照片連結的建築小卡、aria-label 面板、開頭說明與標籤 */
+ var prevIntro=null;
+ function tagChrome(){
+  var intro=introPresent();
+  document.body.classList.toggle('ui-intro',intro);
+  if(prevIntro===null&&intro)setCollapsed(false);
+  else if(prevIntro===false&&intro)setCollapsed(false);
+  else if(prevIntro===true&&!intro&&!startExpanded)setCollapsed(true);
+  prevIntro=intro;
+  var root=document.getElementById('root');if(!root)return;
+  var els=root.querySelectorAll('div');
+  for(var i=0;i<els.length;i++){
+   var el=els[i];
+   if(el.classList.contains('ui-chrome'))continue;
+   var cs=getComputedStyle(el);
+   if(cs.position!=='absolute'&&cs.position!=='fixed')continue;
+   if(el.querySelector('canvas'))continue;
+   if(el.querySelector('[data-intro-scroll]'))continue;
+   if(el.querySelector('a[href]'))continue;
+   if(el.getAttribute('aria-label'))continue;
+   if(!el.querySelector('button'))continue;
+   var r=el.getBoundingClientRect();
+   if(r.width<120||r.height<36)continue;
+   var p=el.parentElement,covered=false;
+   while(p&&p!==root){if(p.classList&&p.classList.contains('ui-chrome')){covered=true;break;}p=p.parentElement;}
+   if(!covered)el.classList.add('ui-chrome');
+  }
+ }
+ tagChrome();
+ setInterval(tagChrome,800);
+ if(window.MutationObserver){
+  var deb=null;
+  new MutationObserver(function(){clearTimeout(deb);deb=setTimeout(tagChrome,150);})
+   .observe(document.body,{childList:true,subtree:true});
+ }
+})();
+
+</script></body></html>

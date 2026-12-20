@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+<!-- Tainan island border spec: every building carries a clear thick outer border stroke (stroke-width 9, #222222), shared by all four style versions, distinguishing Tainan island from other islands. -->
+<rect x="0" y="0" width="800" height="560" fill="white"/><g id="color-fill"><rect x="60" y="60" width="680" height="440" fill="#c1b295"/><rect x="470" y="72" width="250" height="58" fill="#283641"/><rect x="60" y="78" width="390" height="128" fill="#dd233f"/><rect x="450" y="140" width="290" height="96" fill="#dd233f"/><circle cx="128" cy="142" r="50" fill="#ffffff"/><circle cx="502" cy="188" r="36" fill="#ffffff"/><ellipse cx="300" cy="102" rx="105" ry="15" fill="#e7b50d"/><path d="M52,222 L458,206 L458,282 L52,302 Z" fill="#dd233f"/><path d="M472,256 L740,256 L740,330 L472,330 Z" fill="#dd233f"/><rect x="80" y="330" width="210" height="105" fill="#283641"/><rect x="310" y="330" width="120" height="105" fill="#34362b"/><rect x="500" y="350" width="200" height="85" fill="#d7a462"/><path d="M70,455 L360,455 L360,500 L70,500 Z" fill="#a22838"/><path d="M385,500 L385,458 Q385,442 405,442 L445,442 Q465,442 465,458 L465,500 Z" fill="#c8bdb6"/><ellipse cx="520" cy="462" rx="30" ry="9" fill="#dd233f"/><ellipse cx="600" cy="462" rx="30" ry="9" fill="#dd233f"/><ellipse cx="680" cy="462" rx="30" ry="9" fill="#dd233f"/></g>
+<g fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60,500 L60,60 L740,60 L740,500 Z" stroke-width="9"/>
+<rect x="470" y="72" width="250" height="58"/>
+<line x1="492" y1="72" x2="492" y2="130" stroke-width="2.5"/>
+<line x1="532" y1="72" x2="532" y2="130" stroke-width="2.5"/>
+<line x1="572" y1="72" x2="572" y2="130" stroke-width="2.5"/>
+<line x1="612" y1="72" x2="612" y2="130" stroke-width="2.5"/>
+<line x1="652" y1="72" x2="652" y2="130" stroke-width="2.5"/>
+<line x1="692" y1="72" x2="692" y2="130" stroke-width="2.5"/>
+<circle cx="545" cy="101" r="20" stroke-width="2.5"/><circle cx="645" cy="101" r="20" stroke-width="2.5"/>
+<rect x="60" y="78" width="390" height="128" stroke-width="6"/>
+<circle cx="128" cy="142" r="50" stroke-width="4"/>
+<path d="M96,128 Q100,98 128,96 Q156,98 160,128 Q146,112 128,114 Q110,112 96,128 M104,150 q6,6 12,0 M140,150 q6,6 12,0 M116,168 q12,10 24,0 M150,176 q18,-4 16,-22 q14,8 8,24"/>
+<ellipse cx="300" cy="102" rx="105" ry="15" stroke-width="3"/>
+<text x="300" y="108" font-size="15" font-weight="bold" letter-spacing="1" text-anchor="middle" fill="#283641" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">傳承吳師傅三代好味道</text>
+<text x="302" y="172" font-size="58" font-weight="bold" letter-spacing="4" text-anchor="middle" fill="#e7b50d" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">碗粿·魚羹</text>
+<rect x="450" y="140" width="290" height="96" stroke-width="6"/>
+<circle cx="502" cy="188" r="36"/><path d="M482,178 Q486,156 502,155 Q518,156 522,178 Q512,166 502,167 Q492,166 482,178 M490,198 q12,9 24,0"/>
+<text x="640" y="192" font-size="46" font-weight="bold" letter-spacing="8" text-anchor="middle" fill="#ffffff" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">一味品</text>
+<text x="640" y="226" font-size="24" font-weight="bold" letter-spacing="1" text-anchor="middle" fill="#e7b50d" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">碗粿 40  魚羹 40</text>
+<path d="M52,222 L458,206 L458,282 L52,302 Z" stroke-width="5"/>
+<text x="150" y="272" font-size="44" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#e7b50d" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">台南碗粿</text>
+<text x="330" y="250" font-size="26" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#ffffff" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">米其林必比登</text>
+<text x="330" y="282" font-size="26" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#e7b50d" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">唯一推薦</text>
+<path d="M472,256 L740,256 L740,330 L472,330 Z" stroke-width="5"/>
+<text x="575" y="306" font-size="36" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#e7b50d" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">台南碗粿</text>
+<text x="688" y="288" font-size="19" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#ffffff" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">米其林必比登</text>
+<text x="688" y="316" font-size="19" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#e7b50d" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">連續三年</text>
+<rect x="80" y="330" width="210" height="105"/>
+<line x1="80" y1="346" x2="290" y2="346" stroke-width="2.5"/>
+<line x1="80" y1="361" x2="290" y2="361" stroke-width="2.5"/>
+<line x1="80" y1="376" x2="290" y2="376" stroke-width="2.5"/>
+<line x1="80" y1="391" x2="290" y2="391" stroke-width="2.5"/>
+<line x1="80" y1="406" x2="290" y2="406" stroke-width="2.5"/>
+<line x1="80" y1="421" x2="290" y2="421" stroke-width="2.5"/>
+<rect x="310" y="330" width="120" height="105"/><circle cx="395" cy="352" r="14"/>
+<rect x="500" y="350" width="200" height="85"/><line x1="600" y1="350" x2="600" y2="435"/>
+<path d="M70,455 L360,455 L360,500 L70,500 Z M70,472 L360,472" stroke-width="5"/>
+<path d="M385,500 L385,458 Q385,442 405,442 L445,442 Q465,442 465,458 L465,500 M398,442 q6,-14 14,0 q8,-14 16,0" stroke-width="4"/>
+<ellipse cx="520" cy="462" rx="30" ry="9"/><path d="M500,468 L494,500 M540,468 L546,500"/>
+<ellipse cx="600" cy="462" rx="30" ry="9"/><path d="M580,468 L574,500 M620,468 L626,500"/>
+<ellipse cx="680" cy="462" rx="30" ry="9"/><path d="M660,468 L654,500 M700,468 L706,500"/>
+<line x1="30" y1="500" x2="770" y2="500" stroke-width="5"/>
+</g></svg>

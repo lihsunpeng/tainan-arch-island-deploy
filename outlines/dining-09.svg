@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560"><rect x="0" y="0" width="800" height="560" fill="white"/><g id="color-fill" stroke="none"><path d="M52,508 L52,186 L246,174 L284,58 L322,174 L588,118 L756,140 L756,508 Z" fill="#020B06"/><path d="M52,430 L756,430 L756,508 L52,508 Z" fill="#2E211C"/><circle cx="278" cy="84" r="16" fill="#FFF3C4"/><circle cx="316" cy="84" r="16" fill="#FFF3C4"/><rect x="66" y="192" width="176" height="112" fill="#F2DCC6"/><rect x="66" y="392" width="176" height="78" fill="#8A6A52"/><ellipse cx="120" cy="392" rx="36" ry="11" fill="#E8C87A"/><ellipse cx="190" cy="392" rx="36" ry="11" fill="#E8C87A"/><path d="M330,316 L524,288 L524,400 L330,400 Z" fill="#6B5546"/><circle cx="372" cy="196" r="34" fill="#0E2A2A"/><rect x="420" y="222" width="104" height="66" fill="#F2E4CE"/><rect x="330" y="262" width="84" height="54" fill="#EAD9BE"/><path d="M588,132 L626,142 L622,252 L588,244 Z" fill="#A32D1D"/><path d="M604,182 L750,162 L750,282 L608,298 Z" fill="#7F3A2E"/><rect x="604" y="396" width="146" height="74" fill="#7A5A44"/><ellipse cx="640" cy="396" rx="24" ry="9" fill="#C96F3D"/><ellipse cx="686" cy="396" rx="24" ry="9" fill="#C96F3D"/><ellipse cx="728" cy="396" rx="24" ry="9" fill="#C96F3D"/><path d="M264,450 Q300,412 336,450 L336,494 L264,494 Z" fill="#D9C46B"/><circle cx="300" cy="392" r="25" fill="#E8B48C"/><path d="M326,462 Q362,424 398,462 L398,506 L326,506 Z" fill="#4A6B9A"/><circle cx="362" cy="404" r="25" fill="#E8B48C"/><path d="M394,448 Q430,410 466,448 L466,492 L394,492 Z" fill="#EDE8DC"/><circle cx="430" cy="390" r="25" fill="#E8B48C"/><path d="M456,464 Q492,426 528,464 L528,508 L456,508 Z" fill="#3A3A3E"/><circle cx="492" cy="406" r="25" fill="#E8B48C"/><path d="M520,450 Q556,412 592,450 L592,494 L520,494 Z" fill="#C46B7A"/><circle cx="556" cy="392" r="25" fill="#E8B48C"/><ellipse cx="210" cy="508" rx="48" ry="26" fill="#DBC06C"/><circle cx="210" cy="462" r="30" fill="#E8B48C"/><ellipse cx="330" cy="508" rx="48" ry="26" fill="#DBC06C"/><circle cx="330" cy="476" r="30" fill="#E8B48C"/><ellipse cx="470" cy="508" rx="48" ry="26" fill="#DBC06C"/><circle cx="470" cy="466" r="30" fill="#E8B48C"/><ellipse cx="596" cy="508" rx="48" ry="26" fill="#8A4A5E"/><circle cx="596" cy="478" r="30" fill="#E8B48C"/><rect x="486" y="428" width="20" height="30" fill="#E8A7B8"/></g><g fill="none" stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round"><path class="border" d="M52,508 L52,186 L246,174 L284,58 L322,174 L588,118 L756,140 L756,508 Z" stroke-width="10" fill="none"/>
+<line x1="296" y1="96" x2="296" y2="420" stroke-width="6"/>
+<circle cx="278" cy="84" r="16" stroke-width="4" fill="none"/>
+<circle cx="316" cy="84" r="16" stroke-width="4" fill="none"/>
+<line x1="262" y1="66" x2="246" y2="50" stroke-width="3"/>
+<line x1="296" y1="62" x2="296" y2="42" stroke-width="3"/>
+<line x1="330" y1="66" x2="346" y2="50" stroke-width="3"/>
+<rect x="66" y="192" width="176" height="112" rx="0" stroke-width="6" fill="none"/>
+<text x="154" y="242" font-size="26" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">日本</text>
+<text x="154" y="284" font-size="32" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">雞蛋燒</text>
+<line x1="82" y1="304" x2="82" y2="470" stroke-width="5"/>
+<line x1="228" y1="304" x2="228" y2="470" stroke-width="5"/>
+<rect x="66" y="392" width="176" height="78" rx="0" stroke-width="4" fill="none"/>
+<ellipse cx="120" cy="392" rx="36" ry="11" stroke-width="3" fill="none"/>
+<ellipse cx="190" cy="392" rx="36" ry="11" stroke-width="3" fill="none"/>
+<circle cx="372" cy="196" r="34" stroke-width="5" fill="none"/>
+<text x="372" y="190" font-size="24" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#82C5C5" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">阿</text>
+<text x="372" y="220" font-size="24" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#82C5C5" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">美</text>
+<line x1="372" y1="230" x2="372" y2="330" stroke-width="4"/>
+<rect x="420" y="222" width="104" height="66" rx="0" stroke-width="4" fill="none"/>
+<text x="472" y="262" font-size="20" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">義大利麵</text>
+<rect x="330" y="262" width="84" height="54" rx="0" stroke-width="3" fill="none"/>
+<text x="372" y="296" font-size="20" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">牛排</text>
+<path d="M420,288 L420,400 M524,288 L524,400 M420,368 L524,368" stroke-width="3" fill="none"/>
+<line x1="588" y1="128" x2="588" y2="430" stroke-width="5"/>
+<path d="M588,132 L626,142 L622,252 L588,244 Z" stroke-width="4" fill="none"/>
+<text x="606" y="172" font-size="16" text-anchor="middle" font-weight="700" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif"><tspan x="606" dy="0">清</tspan><tspan x="606" dy="24">蒸</tspan><tspan x="606" dy="24">鴨</tspan><tspan x="606" dy="24">翅</tspan></text>
+<path d="M604,182 L750,162 L750,282 L608,298 Z" stroke-width="6" fill="none"/>
+<text x="680" y="222" font-size="30" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#D7B759" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">冰鎮</text>
+<text x="680" y="272" font-size="48" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#D7B759" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">鴨翅</text>
+<path d="M612,298 L612,470 M742,288 L742,470" stroke-width="4" fill="none"/>
+<rect x="604" y="396" width="146" height="74" rx="0" stroke-width="4" fill="none"/>
+<ellipse cx="640" cy="396" rx="24" ry="9" stroke-width="3" fill="none"/>
+<ellipse cx="686" cy="396" rx="24" ry="9" stroke-width="3" fill="none"/>
+<ellipse cx="728" cy="396" rx="24" ry="9" stroke-width="3" fill="none"/>
+<circle cx="300" cy="392" r="24" stroke-width="4" fill="none"/>
+<path d="M264,450 Q300,412 336,450" stroke-width="4" fill="none"/>
+<circle cx="362" cy="404" r="26" stroke-width="4" fill="none"/>
+<path d="M324,464 Q362,426 400,464" stroke-width="4" fill="none"/>
+<circle cx="430" cy="390" r="24" stroke-width="4" fill="none"/>
+<path d="M394,448 Q430,410 466,448" stroke-width="4" fill="none"/>
+<circle cx="492" cy="406" r="26" stroke-width="4" fill="none"/>
+<path d="M454,466 Q492,428 530,466" stroke-width="4" fill="none"/>
+<circle cx="556" cy="392" r="24" stroke-width="4" fill="none"/>
+<path d="M520,450 Q556,412 592,450" stroke-width="4" fill="none"/>
+<circle cx="210" cy="462" r="30" stroke-width="4" fill="none"/>
+<path d="M164,508 Q210,486 256,508" stroke-width="4" fill="none"/>
+<circle cx="330" cy="476" r="32" stroke-width="4" fill="none"/>
+<path d="M282,508 Q330,502 378,508" stroke-width="4" fill="none"/>
+<circle cx="470" cy="466" r="30" stroke-width="4" fill="none"/>
+<path d="M424,508 Q470,490 516,508" stroke-width="4" fill="none"/>
+<circle cx="596" cy="478" r="28" stroke-width="4" fill="none"/>
+<path d="M552,508 Q596,500 640,508" stroke-width="4" fill="none"/>
+<path d="M276,446 L276,494 M324,446 L324,494" stroke-width="3" fill="none"/>
+<path d="M276,386 Q300,358 324,386" stroke-width="3" fill="none"/>
+<path d="M336,460 L336,508 M388,460 L388,508" stroke-width="3" fill="none"/>
+<path d="M336,398 Q362,368 388,398" stroke-width="3" fill="none"/>
+<path d="M406,444 L406,492 M454,444 L454,492" stroke-width="3" fill="none"/>
+<path d="M406,384 Q430,356 454,384" stroke-width="3" fill="none"/>
+<path d="M466,462 L466,510 M518,462 L518,510" stroke-width="3" fill="none"/>
+<path d="M466,400 Q492,370 518,400" stroke-width="3" fill="none"/>
+<path d="M532,446 L532,494 M580,446 L580,494" stroke-width="3" fill="none"/>
+<path d="M532,386 Q556,358 580,386" stroke-width="3" fill="none"/>
+<path d="M470,466 m14,-6 l26,-14" stroke-width="3" fill="none"/>
+<rect x="486" y="428" width="20" height="30" rx="0" stroke-width="3" fill="none"/></g></svg>

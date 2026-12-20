@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#f7f1e3"/>
+<path d="M0 0 H400 V58 L300 44 L90 44 L0 56Z" fill="#B5D6EE"/>
+<!-- distant building + utility pole top-left -->
+<g stroke="#2b2b2b" stroke-width="4.2">
+ <rect x="6" y="6" width="62" height="42" fill="#dfe6ea"/>
+ <path d="M14 16 h12 M34 16 h12 M14 28 h12 M34 28 h12 M52 16 h10 M52 28 h10" stroke="#5a7a94" stroke-width="5.5"/>
+ <path d="M112 52 V8 M100 16 H126" stroke="#4a4238" stroke-width="5.5"/>
+ <path d="M68 20 Q110 34 150 30 M126 16 Q170 30 215 26" fill="none" stroke="#3a3a34" stroke-width="1.4"/>
+</g>
+<!-- street seen through arch: houses, scooter, person in red -->
+<path d="M118 238 L132 150 Q200 118 268 150 L284 238Z" fill="#DCD2BE"/>
+<path d="M118 238 L132 150 Q200 118 268 150 L272 176 Q204 140 128 176Z" fill="#8a6a58" opacity=".55"/>
+<path d="M118 238 L284 238 L300 262 L104 262Z" fill="#b8b0a2"/>
+<g stroke="#2b2b2b" stroke-width="4.8">
+ <rect x="150" y="158" width="34" height="52" fill="#BFB2A0"/>
+ <rect x="186" y="152" width="30" height="34" fill="#7A4E2E"/>
+ <path d="M186 169 h30 M201 152 v34" stroke="#5e3a20" stroke-width="4.0"/>
+ <rect x="222" y="156" width="30" height="54" fill="#CFC2AC"/>
+ <path d="M150 158 l17-12 17 12 M222 156 l15-10 15 10" fill="#7a6a54"/>
+</g>
+<g stroke="#2b2b2b" stroke-width="4.2">
+ <circle cx="232" cy="216" r="8" fill="#3a3a34"/><circle cx="254" cy="216" r="8" fill="#3a3a34"/>
+ <path d="M232 216 L242 200 L254 216" fill="none"/>
+ <circle cx="262" cy="188" r="6" fill="#e8b48c"/>
+ <path d="M262 194 v20 M262 214 l-6 16 M262 214 l7 16" stroke="#c23a2e" stroke-width="7" fill="none"/>
+ <circle cx="206" cy="214" r="10" fill="#557A38"/><circle cx="188" cy="220" r="8" fill="#648A42"/>
+</g>
+<!-- ===== red brick gate wall across frame, flat top ===== -->
+<g stroke="#2b2b2b" stroke-width="5.5" stroke-linejoin="round">
+ <path d="M92 238 L92 48 L392 42 L392 238 L310 238 L310 176 Q300 122 202 118 Q106 122 96 176 L96 238Z" fill="#A36B5F" transform="translate(-4,0)"/>
+ <g stroke="#7e3424" stroke-width="1.4">
+  <path d="M92 70 H388 M92 92 H388 M92 112 H150 M256 110 H388 M330 140 H388 M92 140 H104 M92 166 H98 M316 166 H388 M320 196 H388"/>
+  <path d="M140 48 V70 M210 46 V70 M285 44 V70 M350 43 V70 M120 70 V92 M190 70 V92 M260 68 V92 M330 66 V92 M350 92 V112 M130 92 V112"/>
+ </g>
+ <!-- weathered pale bricks -->
+ <g fill="#BAA29B" stroke="none" opacity=".8">
+  <rect x="150" y="74" width="26" height="12"/><rect x="300" y="52" width="30" height="12"/>
+  <rect x="108" y="96" width="24" height="11"/><rect x="336" y="118" width="28" height="12"/>
+ </g>
+ <!-- arch voussoirs -->
+ <path d="M96 238 L100 174 Q110 116 202 112 Q294 116 306 174 L310 238" fill="none" stroke="#6E4238" stroke-width="8"/>
+ <path d="M108 238 L112 178 Q122 128 202 124 Q282 128 294 178 L298 238" fill="none" stroke="#d88a68" stroke-width="3"/>
+ <!-- stone plaque -->
+ <rect x="162" y="84" width="84" height="38" fill="#BC9E88"/>
+ <rect x="168" y="90" width="72" height="26" fill="none" stroke="#9a8464" stroke-width="2"/>
+ <text x="204" y="112" text-anchor="middle" font-size="20" font-family="Noto Serif CJK TC, serif" font-weight="bold" fill="#6e5638" stroke="none">門悅兌</text>
+ <!-- plants sprouting from wall -->
+ <g fill="#4A6B34" stroke="#2b2b2b" stroke-width="1.8">
+  <circle cx="132" cy="82" r="13"/><circle cx="120" cy="94" r="9"/><circle cx="216" cy="66" r="8"/>
+ </g>
+</g>
+<!-- left grey neighbour wall + stele + bright blue kiosk -->
+<g stroke="#2b2b2b" stroke-width="4.8" stroke-linejoin="round">
+ <path d="M0 238 L0 66 L94 58 L94 238Z" fill="#7E7268"/>
+ <path d="M0 66 L94 58 L98 74 L0 84Z" fill="#5E6A62"/>
+ <rect x="0" y="150" width="34" height="46" fill="#3a3a34"/>
+ <path d="M8 150 v46 M18 150 v46 M28 150 v46" stroke="#8a8a82" stroke-width="4.0"/>
+ <path d="M22 262 L22 176 L48 168 L48 262Z" fill="#B49A94"/>
+ <text x="35" y="196" text-anchor="middle" font-size="13" font-family="Noto Serif CJK TC, serif" fill="#6e5a48" stroke="none">兌</text>
+ <text x="35" y="216" text-anchor="middle" font-size="13" font-family="Noto Serif CJK TC, serif" fill="#6e5a48" stroke="none">悅</text>
+ <text x="35" y="236" text-anchor="middle" font-size="13" font-family="Noto Serif CJK TC, serif" fill="#6e5a48" stroke="none">門</text>
+ <rect x="76" y="156" width="26" height="104" fill="#1597EB"/>
+ <rect x="82" y="166" width="15" height="56" fill="#bfe6f6"/>
+ <rect x="70" y="132" width="44" height="17" fill="#1597EB"/>
+ <text x="92" y="145" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff" stroke="none">280M</text>
+</g>
+<!-- right white neighbour house, barred windows -->
+<g stroke="#2b2b2b" stroke-width="4.8" stroke-linejoin="round">
+ <path d="M318 262 L318 132 L400 116 L400 262Z" fill="#F2EDE4"/>
+ <path d="M312 136 L400 118 L400 132 L318 148Z" fill="#8a7a68"/>
+ <rect x="336" y="152" width="16" height="52" fill="#C9A86A"/>
+ <rect x="362" y="146" width="24" height="62" fill="#C9A86A"/>
+ <path d="M342 152 v52 M348 152 v52 M368 146 v62 M376 146 v62 M336 178 h16 M362 177 h24" stroke="#8a6f3c" stroke-width="1.8"/>
+ <path d="M384 262 q-4-34 16-48 M388 262 q2-28 12-38" fill="none" stroke="#4c8a38" stroke-width="3.5"/>
+</g>
+<!-- narrow paved street foreground, red edge lines curving in -->
+<path d="M0 300 L0 262 L96 238 H310 L400 262 L400 300Z" fill="#B8B2AA" stroke="#2b2b2b" stroke-width="5.5"/>
+<path d="M0 282 Q90 262 128 240 M400 282 Q322 264 286 240" fill="none" stroke="#D94A56" stroke-width="6"/>
+<path d="M40 300 L110 252 M360 300 L300 252 M150 300 L170 246 M250 300 L238 246" stroke="#a39c90" stroke-width="1.8"/>
+<rect x="158" y="282" width="84" height="13" fill="#5a564e" stroke="#2b2b2b" stroke-width="4.0"/>
+</svg>

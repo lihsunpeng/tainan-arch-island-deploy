@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560"><rect x="0" y="0" width="800" height="560" fill="white"/><g id="color-fill" stroke="none"><path d="M82,508 L82,178 L176,146 L188,112 L756,104 L756,508 Z" fill="#1A1211"/><path d="M82,340 L282,340 L282,478 L82,478 Z" fill="#3E2C27"/><rect x="82" y="478" width="674" height="30" fill="#5E4437"/><path d="M188,148 L502,118 L502,248 L188,276 Z" fill="#B80D01"/><rect x="502" y="118" width="250" height="130" fill="#C11207"/><circle cx="238" cy="204" r="34" fill="#FCFC06"/><circle cx="596" cy="184" r="34" fill="#FCFC06"/><rect x="226" y="158" width="24" height="12" fill="#1A1211"/><rect x="226" y="238" width="24" height="12" fill="#1A1211"/><rect x="584" y="138" width="24" height="12" fill="#1A1211"/><rect x="584" y="218" width="24" height="12" fill="#1A1211"/><path d="M188,276 L752,248 L752,282 L192,306 Z" fill="#7A0D08"/><rect x="282" y="374" width="188" height="104" fill="#4A3428"/><rect x="282" y="316" width="188" height="58" fill="#E3B93C"/><rect x="540" y="300" width="212" height="200" fill="#C9B8A6"/><rect x="222" y="312" width="40" height="150" fill="#B80D01"/><rect x="484" y="286" width="44" height="196" fill="#B80D01"/><rect x="58" y="168" width="104" height="44" fill="#23403A"/><rect x="84" y="224" width="42" height="96" fill="#2E3A34"/><path d="M148,470 Q120,430 104,442 Q128,420 146,438 Q150,408 168,420 Q164,446 156,458 Q182,440 192,456 Q168,466 148,470 Z" fill="#2E5D43"/><path d="M128,470 L168,470 L162,502 L134,502 Z" fill="#7A4A3A"/><path d="M196,470 Q210,430 240,434 L262,470 L262,489 L196,489 Z" fill="#D8CFC0"/><circle cx="196" cy="470" r="19" fill="#2B2B2B"/><circle cx="262" cy="470" r="19" fill="#2B2B2B"/><circle cx="650" cy="412" r="15" fill="#E8B48C"/><path d="M632,438 Q650,424 668,438 L668,474 L632,474 Z" fill="#8A4A3A"/><circle cx="322" cy="345" r="21" fill="#F5EFE0"/><circle cx="322" cy="345" r="11" fill="#C97B3D"/><circle cx="376" cy="345" r="21" fill="#F5EFE0"/><circle cx="376" cy="345" r="11" fill="#C97B3D"/><circle cx="430" cy="345" r="21" fill="#F5EFE0"/><circle cx="430" cy="345" r="11" fill="#C97B3D"/></g><g fill="none" stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round"><path class="border" d="M82,508 L82,178 L176,146 L188,112 L756,104 L756,508 Z" stroke-width="10" fill="none"/>
+<line x1="104" y1="210" x2="104" y2="500" stroke-width="6"/>
+<rect x="58" y="168" width="104" height="44" rx="0" stroke-width="5" fill="none"/>
+<text x="110" y="197" font-size="22" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">赤崁街</text>
+<rect x="84" y="224" width="42" height="96" rx="0" stroke-width="4" fill="none"/>
+<text x="105" y="250" font-size="17" text-anchor="middle" font-weight="700" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif"><tspan x="105" dy="0">民</tspan><tspan x="105" dy="24">族</tspan><tspan x="105" dy="24">路</tspan></text>
+<path d="M188,148 L502,118 L502,248 L188,276 Z" stroke-width="7" fill="none"/>
+<path d="M502,118 L752,118 L752,248 L502,248 Z" stroke-width="7" fill="none"/>
+<text x="348" y="202" font-size="46" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">度小月</text>
+<text x="458" y="204" font-size="26" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">担仔麵</text>
+<text x="362" y="242" font-size="17" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">SINCE 1895</text>
+<circle cx="238" cy="204" r="34" stroke-width="5" fill="none"/>
+<line x1="226" y1="164" x2="250" y2="164" stroke-width="5"/>
+<line x1="226" y1="244" x2="250" y2="244" stroke-width="5"/>
+<text x="238" y="206" font-size="14" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">度小月</text>
+<circle cx="596" cy="184" r="34" stroke-width="5" fill="none"/>
+<line x1="584" y1="144" x2="608" y2="144" stroke-width="5"/>
+<line x1="584" y1="224" x2="608" y2="224" stroke-width="5"/>
+<text x="596" y="186" font-size="14" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">度小月</text>
+<text x="700" y="214" font-size="84" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">度</text>
+<path d="M188,276 L752,248 L752,282 L192,306 Z" stroke-width="4" fill="none"/>
+<rect x="222" y="312" width="40" height="150" rx="0" stroke-width="5" fill="none"/>
+<text x="242" y="344" font-size="18" text-anchor="middle" font-weight="700" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif"><tspan x="242" dy="0">度</tspan><tspan x="242" dy="27">小</tspan><tspan x="242" dy="27">月</tspan><tspan x="242" dy="27">肉</tspan><tspan x="242" dy="27">燥</tspan></text>
+<rect x="484" y="286" width="44" height="196" rx="0" stroke-width="5" fill="none"/>
+<text x="506" y="318" font-size="17" text-anchor="middle" font-weight="700" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif"><tspan x="506" dy="0">府</tspan><tspan x="506" dy="25">城</tspan><tspan x="506" dy="25">十</tspan><tspan x="506" dy="25">大</tspan><tspan x="506" dy="25">伴</tspan><tspan x="506" dy="25">手</tspan><tspan x="506" dy="25">禮</tspan></text>
+<rect x="282" y="316" width="188" height="58" rx="0" stroke-width="4" fill="none"/>
+<circle cx="322" cy="345" r="21" stroke-width="3" fill="none"/>
+<circle cx="322" cy="345" r="11" stroke-width="2" fill="none"/>
+<circle cx="376" cy="345" r="21" stroke-width="3" fill="none"/>
+<circle cx="376" cy="345" r="11" stroke-width="2" fill="none"/>
+<circle cx="430" cy="345" r="21" stroke-width="3" fill="none"/>
+<circle cx="430" cy="345" r="11" stroke-width="2" fill="none"/>
+<path d="M282,374 L282,500 M470,374 L470,500" stroke-width="4" fill="none"/>
+<path d="M310,452 L442,452 M326,452 L326,486 M426,452 L426,486" stroke-width="3" fill="none"/>
+<rect x="540" y="300" width="212" height="200" rx="0" stroke-width="5" fill="none"/>
+<line x1="582" y1="300" x2="582" y2="500" stroke-width="2"/>
+<line x1="624" y1="300" x2="624" y2="500" stroke-width="2"/>
+<line x1="666" y1="300" x2="666" y2="500" stroke-width="2"/>
+<line x1="708" y1="300" x2="708" y2="500" stroke-width="2"/>
+<line x1="540" y1="350" x2="752" y2="350" stroke-width="2"/>
+<line x1="540" y1="400" x2="752" y2="400" stroke-width="2"/>
+<line x1="540" y1="450" x2="752" y2="450" stroke-width="2"/>
+<path d="M592,438 L712,438 M612,438 L612,474 M692,438 L692,474" stroke-width="3" fill="none"/>
+<circle cx="650" cy="412" r="15" stroke-width="3" fill="none"/>
+<path d="M632,438 Q650,424 668,438" stroke-width="3" fill="none"/>
+<circle cx="196" cy="470" r="19" stroke-width="4" fill="none"/>
+<circle cx="262" cy="470" r="19" stroke-width="4" fill="none"/>
+<path d="M196,470 Q210,430 240,434 L262,470 M240,434 L252,414 L270,416" stroke-width="4" fill="none"/>
+<path d="M128,470 L168,470 L162,502 L134,502 Z" stroke-width="4" fill="none"/>
+<path d="M148,470 Q120,430 104,442 Q128,420 146,438 Q150,408 168,420 Q164,446 156,458 Q182,440 192,456 Q168,466 148,470" stroke-width="3" fill="none"/>
+<line x1="82" y1="486" x2="756" y2="486" stroke-width="2"/>
+<line x1="82" y1="500" x2="756" y2="500" stroke-width="2"/>
+<line x1="120" y1="478" x2="120" y2="508" stroke-width="2"/>
+<line x1="176" y1="478" x2="176" y2="508" stroke-width="2"/>
+<line x1="232" y1="478" x2="232" y2="508" stroke-width="2"/>
+<line x1="288" y1="478" x2="288" y2="508" stroke-width="2"/>
+<line x1="344" y1="478" x2="344" y2="508" stroke-width="2"/>
+<line x1="400" y1="478" x2="400" y2="508" stroke-width="2"/>
+<line x1="456" y1="478" x2="456" y2="508" stroke-width="2"/>
+<line x1="512" y1="478" x2="512" y2="508" stroke-width="2"/>
+<line x1="568" y1="478" x2="568" y2="508" stroke-width="2"/>
+<line x1="624" y1="478" x2="624" y2="508" stroke-width="2"/>
+<line x1="680" y1="478" x2="680" y2="508" stroke-width="2"/>
+<line x1="736" y1="478" x2="736" y2="508" stroke-width="2"/></g></svg>

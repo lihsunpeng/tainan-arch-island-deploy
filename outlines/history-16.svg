@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect width="400" height="300" fill="#f7f0dd" />
+
+<g stroke="#2b2b2b" stroke-width="5.5">
+<rect x="8" y="150" width="62" height="104" fill="#f0ece0" /><rect x="330" y="150" width="62" height="104" fill="#f0ece0" />
+<path d="M2 154 Q20 122 44 136 Q62 126 76 154 Q40 142 2 154Z" fill="#d97a3a" />
+<path d="M324 154 Q338 126 356 136 Q380 122 398 154 Q360 142 324 154Z" fill="#d97a3a" />
+<rect x="24" y="196" width="30" height="58" fill="#5B7E96" /><rect x="346" y="196" width="30" height="58" fill="#5B7E96" />
+<rect x="18" y="162" width="42" height="22" fill="#dce8e2" /><rect x="340" y="162" width="42" height="22" fill="#dce8e2" />
+</g>
+<g fill="#c8102e"><rect x="30" y="202" width="7" height="24" /><rect x="42" y="202" width="7" height="24" /><rect x="352" y="202" width="7" height="24" /><rect x="364" y="202" width="7" height="24" /></g>
+
+<rect x="70" y="128" width="260" height="126" fill="#3a2418" stroke="#2b2b2b" stroke-width="5.5" />
+
+<path d="M52 134 Q78 100 122 88 L200 78 L278 88 Q322 100 348 134 Q200 116 52 134Z" fill="#D98A3A" stroke="#2b2b2b" stroke-width="5.5" stroke-linejoin="round" />
+<g stroke="#b86a10" stroke-width="3"><path d="M92 96 L80 126 M126 82 L118 120 M162 72 L160 116 M200 68 V114 M238 72 L240 116 M274 82 L282 120 M308 96 L320 126" /></g>
+<path d="M52 134 Q200 112 348 134" fill="none" stroke="#0a7a6a" stroke-width="6" />
+
+<path d="M66 92 Q110 44 160 66 Q200 48 240 66 Q290 44 334 92 Q290 70 240 80 Q200 68 160 80 Q110 70 66 92Z" fill="#2E5A8C" stroke="#2b2b2b" stroke-width="5.5" />
+<g fill="none" stroke-linecap="round"><path d="M92 72 q14-22 30-10 q-12 4-10 14" stroke="#0a9a6a" stroke-width="7" /><path d="M308 72 q-14-22-30-10 q12 4 10 14" stroke="#0a9a6a" stroke-width="7" /><path d="M150 60 q10-20 26-12 M250 60 q-10-20-26-12" stroke="#e85a3a" stroke-width="6" /></g>
+<g stroke="#2b2b2b" stroke-width="3.0"><circle cx="188" cy="50" r="7" fill="#f2c9a0" /><circle cx="212" cy="50" r="7" fill="#f2c9a0" /><path d="M188 57 l-8 16 h16Z" fill="#c8102e" /><path d="M212 57 l-8 16 h16Z" fill="#0a7a6a" /><path d="M70 92 Q52 86 46 66 Q66 72 80 84Z M330 92 Q348 86 354 66 Q334 72 320 84Z" fill="#0a7a6a" /></g>
+<g fill="#f2c230" stroke="#2b2b2b" stroke-width="3.0"><circle cx="120" cy="66" r="6" /><circle cx="280" cy="66" r="6" /><circle cx="200" cy="42" r="6" /></g>
+
+<g stroke="#2b2b2b" stroke-width="5.5"><rect x="112" y="140" width="26" height="104" fill="#8a8a86" /><rect x="262" y="140" width="26" height="104" fill="#8a8a86" /></g>
+<g fill="none" stroke="#4a4a46" stroke-width="4"><path d="M116 156 q18 10 4 24 q-14 12 4 24 q16 12 2 26" /><path d="M284 156 q-18 10-4 24 q14 12-4 24 q-16 12-2 26" /></g>
+<circle cx="124" cy="150" r="8" fill="#6a6a66" stroke="#2b2b2b" stroke-width="3.4" /><circle cx="276" cy="150" r="8" fill="#6a6a66" stroke="#2b2b2b" stroke-width="3.4" />
+
+<rect x="142" y="146" width="40" height="88" fill="#5a6a72" stroke="#f2c230" stroke-width="2" />
+<rect x="218" y="146" width="40" height="88" fill="#5a6a72" stroke="#f2c230" stroke-width="2" />
+<g stroke="#f7e08a" stroke-width="1.8" fill="none"><rect x="148" y="154" width="28" height="34" /><rect x="224" y="154" width="28" height="34" /><circle cx="162" cy="212" r="11" /><circle cx="238" cy="212" r="11" /></g>
+<rect x="182" y="146" width="36" height="88" fill="#140c08" stroke="#2b2b2b" stroke-width="3.4" />
+<rect x="150" y="130" width="100" height="14" fill="#2a1810" stroke="#f2c230" stroke-width="2" />
+<text x="200" y="141" text-anchor="middle" font-size="11" fill="#f7e08a" font-family="Noto Serif CJK TC, serif" font-weight="bold">臺灣府城隍廟</text>
+
+<g stroke="#2b2b2b" stroke-width="3.4"><ellipse cx="96" cy="158" rx="13" ry="16" fill="#d81f26" /><ellipse cx="304" cy="158" rx="13" ry="16" fill="#d81f26" /></g>
+<path d="M96 174 v12 M304 174 v12" stroke="#c8102e" stroke-width="3" />
+
+<rect x="76" y="156" width="30" height="88" fill="#1a100a" /><rect x="294" y="156" width="30" height="88" fill="#1a100a" />
+
+<g stroke="#2b2b2b" stroke-width="5.5">
+<path d="M178 196 L200 176 L222 196Z" fill="#f4efe2" />
+<rect x="184" y="196" width="32" height="18" fill="#0a7a6a" />
+<path d="M176 214 h48 l-8 30 h-32Z" fill="#3a2a18" />
+<path d="M176 220 q-18-6-12-24 M224 220 q18-6 12-24" fill="none" stroke="#f2c230" stroke-width="6" />
+</g>
+<g fill="#f2c230"><circle cx="192" cy="228" r="5" /><circle cx="208" cy="228" r="5" /><circle cx="200" cy="238" r="5" /></g>
+<rect x="182" y="244" width="36" height="8" fill="#2a1810" stroke="#2b2b2b" stroke-width="3.4" />
+
+<rect x="60" y="252" width="280" height="10" fill="#cbbfa8" stroke="#2b2b2b" stroke-width="3.4" />
+<rect x="44" y="262" width="312" height="10" fill="#b8a888" stroke="#2b2b2b" stroke-width="3.4" />
+<rect x="0" y="272" width="400" height="28" fill="#6a6a72" />
+<path d="M20 286h150M230 286h150" stroke="#f2c230" stroke-width="4" />
+</svg>

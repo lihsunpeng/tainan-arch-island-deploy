@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560"><rect x="0" y="0" width="800" height="560" fill="white"/><g id="color-fill" stroke="none"><path d="M48,508 L48,88 L288,60 L402,148 L556,70 L756,70 L756,508 Z" fill="#B5D8FF"/><path d="M300,320 L300,200 L520,200 L520,320 Z" fill="#DCC9B2"/><path d="M48,458 L756,458 L756,508 L48,508 Z" fill="#CBC5C3"/><path d="M62,92 L282,72 L282,460 L62,460 Z" fill="#EDE8DC"/><rect x="88" y="118" width="74" height="52" fill="#5E6A72"/><rect x="56" y="192" width="248" height="68" fill="#D9BE9A"/><circle cx="112" cy="226" r="22" fill="#C0392B"/><path d="M48,272 L322,272 L338,318 q-18,16 -36,0 q-18,16 -36,0 q-18,16 -36,0 q-18,16 -36,0 q-18,16 -36,0 q-18,16 -36,0 q-18,16 -36,0 q-18,16 -36,0 Z" fill="#AFB1BB"/><rect x="70" y="340" width="220" height="120" fill="#E3D5BE"/><rect x="92" y="362" width="84" height="62" fill="#8AA0A8"/><rect x="192" y="362" width="76" height="62" fill="#8AA0A8"/><rect x="70" y="436" width="220" height="24" fill="#B08A5E"/><path d="M322,300 L452,286 L462,322 L330,334 Z" fill="#396D69"/><rect x="350" y="238" width="112" height="44" fill="#0E6B5E"/><circle cx="348" cy="198" r="17" fill="#F2D06B"/><circle cx="456" cy="198" r="17" fill="#F2D06B"/><circle cx="402" cy="182" r="13" fill="#F2D06B"/><rect x="428" y="318" width="84" height="66" fill="#C0392B"/><rect x="560" y="82" width="190" height="376" fill="#B07A62"/><rect x="572" y="88" width="40" height="120" fill="#23403A"/><path d="M538,196 L750,170 L750,240 L542,262 Z" fill="#A62B32"/><path d="M544,268 L750,248 L750,352 L548,366 Z" fill="#B03A30"/><circle cx="574" cy="312" r="20" fill="#E8C87A"/><path d="M540,372 L750,356 L750,392 L544,404 Z" fill="#8A3A34"/><rect x="566" y="410" width="150" height="70" fill="#4A423C"/><circle cx="392" cy="392" r="12" fill="#E8B48C"/><ellipse cx="392" cy="422" rx="14" ry="20" fill="#D8D2C4"/><path d="M64,500 L78,384 L122,384 L128,500 Z" fill="#F7F4EC"/><path d="M722,470 L758,470 L752,504 L728,504 Z" fill="#2E6BC4"/><ellipse cx="402" cy="478" rx="44" ry="13" fill="#9A9A94"/></g><g fill="none" stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round"><path class="border" d="M48,508 L48,88 L288,60 L402,148 L556,70 L756,70 L756,508 Z" stroke-width="10" fill="none"/>
+<path d="M62,500 L62,92 L282,72 L282,500" stroke-width="5" fill="none"/>
+<rect x="88" y="118" width="74" height="52" rx="0" stroke-width="4" fill="none"/>
+<line x1="100" y1="118" x2="100" y2="170" stroke-width="2"/>
+<line x1="113" y1="118" x2="113" y2="170" stroke-width="2"/>
+<line x1="126" y1="118" x2="126" y2="170" stroke-width="2"/>
+<line x1="139" y1="118" x2="139" y2="170" stroke-width="2"/>
+<line x1="152" y1="118" x2="152" y2="170" stroke-width="2"/>
+<path d="M196,84 L282,72 L282,190 M210,150 L262,140" stroke-width="3" fill="none"/>
+<rect x="56" y="192" width="248" height="68" rx="0" stroke-width="5" fill="none"/>
+<text x="196" y="238" font-size="34" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">茶飲專賣</text>
+<circle cx="112" cy="226" r="22" stroke-width="4" fill="none"/>
+<text x="112" y="235" font-size="20" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">茶</text>
+<path d="M48,272 L322,272 L338,318" stroke-width="6" fill="none"/>
+<path d="M48,318 q18,16 36,0 q18,16 36,0 q18,16 36,0 q18,16 36,0 q18,16 36,0 q18,16 36,0 q18,16 36,0 q18,16 36,0" stroke-width="4" fill="none"/>
+<line x1="48" y1="272" x2="48" y2="318" stroke-width="5"/>
+<rect x="70" y="340" width="220" height="120" rx="0" stroke-width="4" fill="none"/>
+<rect x="92" y="362" width="84" height="62" rx="0" stroke-width="3" fill="none"/>
+<rect x="192" y="362" width="76" height="62" rx="0" stroke-width="3" fill="none"/>
+<path d="M70,436 L290,436" stroke-width="3" fill="none"/>
+<path d="M64,500 L78,384 L122,384 L128,500 Z" stroke-width="5" fill="none"/>
+<text x="98" y="424" font-size="24" text-anchor="middle" font-weight="700" fill="#2b2b2b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif"><tspan x="98" dy="0">超</tspan><tspan x="98" dy="32">厚</tspan><tspan x="98" dy="32">奶</tspan></text>
+<line x1="402" y1="196" x2="402" y2="452" stroke-width="6"/>
+<path d="M402,196 Q372,172 350,186 M402,196 Q432,172 454,186" stroke-width="4" fill="none"/>
+<circle cx="348" cy="198" r="17" stroke-width="4" fill="none"/>
+<circle cx="456" cy="198" r="17" stroke-width="4" fill="none"/>
+<circle cx="402" cy="182" r="13" stroke-width="4" fill="none"/>
+<rect x="350" y="238" width="112" height="44" rx="0" stroke-width="5" fill="none"/>
+<text x="406" y="268" font-size="24" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">古堡街</text>
+<rect x="428" y="318" width="84" height="66" rx="0" stroke-width="4" fill="none"/>
+<text x="470" y="350" font-size="26" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">香腸</text>
+<text x="470" y="374" font-size="16" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">30元</text>
+<path d="M560,500 L560,82 L750,82 L750,500" stroke-width="5" fill="none"/>
+<line x1="560" y1="112" x2="750" y2="112" stroke-width="2"/>
+<line x1="560" y1="142" x2="750" y2="142" stroke-width="2"/>
+<rect x="572" y="88" width="40" height="120" rx="0" stroke-width="4" fill="none"/>
+<text x="592" y="118" font-size="18" text-anchor="middle" font-weight="700" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif"><tspan x="592" dy="0">套</tspan><tspan x="592" dy="26">房</tspan><tspan x="592" dy="26">出</tspan><tspan x="592" dy="26">租</tspan></text>
+<path d="M538,196 L750,170 L750,240 L542,262 Z" stroke-width="6" fill="none"/>
+<text x="648" y="228" font-size="36" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#FFFFFF" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif">鄭家蚵仔煎</text>
+<path d="M544,268 L750,248 L750,352 L548,366 Z" stroke-width="4" fill="none"/>
+<line x1="596" y1="264" x2="596" y2="360" stroke-width="2"/>
+<line x1="636" y1="261" x2="636" y2="357" stroke-width="2"/>
+<line x1="676" y1="258" x2="676" y2="354" stroke-width="2"/>
+<line x1="716" y1="255" x2="716" y2="351" stroke-width="2"/>
+<line x1="546" y1="292" x2="750" y2="274" stroke-width="2"/>
+<line x1="546" y1="316" x2="750" y2="298" stroke-width="2"/>
+<line x1="546" y1="340" x2="750" y2="322" stroke-width="2"/>
+<circle cx="574" cy="312" r="20" stroke-width="3" fill="none"/>
+<path d="M540,372 L750,356 L750,392 L544,404 Z" stroke-width="5" fill="none"/>
+<rect x="566" y="410" width="150" height="70" rx="0" stroke-width="4" fill="none"/>
+<circle cx="740" cy="486" r="18" stroke-width="4" fill="none"/>
+<path d="M722,470 L758,470 L752,504 L728,504 Z" stroke-width="4" fill="none"/>
+<path d="M322,300 L452,286 L462,322 L330,334 Z" stroke-width="5" fill="none"/>
+<line x1="348" y1="297" x2="354" y2="330" stroke-width="2"/>
+<line x1="376" y1="294" x2="382" y2="327" stroke-width="2"/>
+<line x1="404" y1="291" x2="410" y2="324" stroke-width="2"/>
+<line x1="432" y1="288" x2="438" y2="321" stroke-width="2"/>
+<circle cx="392" cy="392" r="12" stroke-width="3" fill="none"/>
+<path d="M392,404 L392,440 M392,440 L380,470 M392,440 L404,470" stroke-width="3" fill="none"/>
+<line x1="48" y1="472" x2="756" y2="472" stroke-width="2"/>
+<line x1="48" y1="492" x2="756" y2="492" stroke-width="2"/>
+<line x1="120" y1="458" x2="106" y2="508" stroke-width="2"/>
+<line x1="210" y1="458" x2="196" y2="508" stroke-width="2"/>
+<line x1="300" y1="458" x2="286" y2="508" stroke-width="2"/>
+<line x1="390" y1="458" x2="376" y2="508" stroke-width="2"/>
+<line x1="480" y1="458" x2="466" y2="508" stroke-width="2"/>
+<line x1="570" y1="458" x2="556" y2="508" stroke-width="2"/>
+<line x1="660" y1="458" x2="646" y2="508" stroke-width="2"/>
+<ellipse cx="402" cy="478" rx="44" ry="13" stroke-width="4" fill="none"/>
+<ellipse cx="402" cy="478" rx="26" ry="7" stroke-width="2" fill="none"/></g></svg>

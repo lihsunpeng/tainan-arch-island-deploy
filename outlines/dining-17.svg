@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+<!-- Tainan island border spec: every building carries a clear thick outer border stroke (stroke-width 9, #222222), shared by all four style versions, distinguishing Tainan island from other islands. -->
+<rect x="0" y="0" width="800" height="560" fill="white"/><g id="color-fill"><rect x="80" y="55" width="640" height="450" fill="#dac199"/><rect x="80" y="55" width="640" height="40" fill="#dadce5"/><circle cx="170" cy="75" r="9" fill="#dac199"/><circle cx="400" cy="75" r="9" fill="#dac199"/><circle cx="630" cy="75" r="9" fill="#dac199"/><rect x="80" y="95" width="42" height="410" fill="#151313"/><rect x="678" y="95" width="42" height="410" fill="#151313"/><rect x="132" y="130" width="118" height="375" fill="#dadce5"/><path d="M168,166 Q191,148 214,166 L206,176 L176,176 Z" fill="#151313"/><rect x="262" y="140" width="282" height="255" fill="#dac199"/><rect x="262" y="140" width="282" height="65" fill="#dadce5"/><rect x="430" y="300" width="100" height="95" fill="#bb9455"/><circle cx="320" cy="245" r="27" fill="#dadce5"/><path d="M556,150 L678,118 L678,430 L556,470 Z" fill="#c3a565"/><path d="M556,400 L678,368 L678,430 L556,470 Z" fill="#bb9455"/><rect x="122" y="470" width="556" height="35" fill="#dac199"/><path d="M330,395 L575,395 L575,505 L330,505 Z" fill="#603e1c"/><rect x="344" y="405" width="217" height="92" fill="#dadce5"/><rect x="418" y="432" width="70" height="56" fill="#151313"/><path d="M318,395 L587,395 L575,378 L330,378 Z" fill="#13523b"/><path d="M359,378 Q375,360 391,378 Z" fill="#dadce5"/><path d="M404,378 Q420,360 436,378 Z" fill="#dadce5"/><path d="M449,378 Q465,360 481,378 Z" fill="#dadce5"/><path d="M494,378 Q510,360 526,378 Z" fill="#dadce5"/><rect x="684" y="205" width="30" height="42" fill="#dadce5"/><ellipse cx="185" cy="478" rx="34" ry="9" fill="#151313"/></g>
+<g fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80,505 L80,55 L720,55 L720,505 Z" stroke-width="9"/>
+<path d="M80,95 L720,95" stroke-width="5"/>
+<circle cx="170" cy="75" r="9"/>
+<circle cx="400" cy="75" r="9"/>
+<circle cx="630" cy="75" r="9"/>
+<rect x="80" y="95" width="42" height="410"/><rect x="678" y="95" width="42" height="410"/>
+<path d="M84,130 q16,10 34,2 M682,148 q16,-8 34,0" stroke-width="2"/>
+<path d="M84,175 q16,10 34,2 M682,193 q16,-8 34,0" stroke-width="2"/>
+<path d="M84,220 q16,10 34,2 M682,238 q16,-8 34,0" stroke-width="2"/>
+<path d="M84,265 q16,10 34,2 M682,283 q16,-8 34,0" stroke-width="2"/>
+<path d="M84,310 q16,10 34,2 M682,328 q16,-8 34,0" stroke-width="2"/>
+<path d="M84,355 q16,10 34,2 M682,373 q16,-8 34,0" stroke-width="2"/>
+<path d="M84,400 q16,10 34,2 M682,418 q16,-8 34,0" stroke-width="2"/>
+<path d="M84,445 q16,10 34,2 M682,463 q16,-8 34,0" stroke-width="2"/>
+<rect x="684" y="205" width="30" height="42" stroke-width="3"/>
+<text x="699" y="235" font-size="17" font-weight="bold" letter-spacing="0" text-anchor="middle" fill="#13523b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">241</text>
+<rect x="132" y="130" width="118" height="375" stroke-width="6"/>
+<line x1="132" y1="160" x2="250" y2="160" stroke-width="2"/>
+<line x1="132" y1="188" x2="250" y2="188" stroke-width="2"/>
+<line x1="132" y1="216" x2="250" y2="216" stroke-width="2"/>
+<line x1="132" y1="244" x2="250" y2="244" stroke-width="2"/>
+<line x1="132" y1="272" x2="250" y2="272" stroke-width="2"/>
+<line x1="132" y1="300" x2="250" y2="300" stroke-width="2"/>
+<line x1="132" y1="328" x2="250" y2="328" stroke-width="2"/>
+<line x1="132" y1="356" x2="250" y2="356" stroke-width="2"/>
+<line x1="132" y1="384" x2="250" y2="384" stroke-width="2"/>
+<line x1="132" y1="412" x2="250" y2="412" stroke-width="2"/>
+<line x1="132" y1="440" x2="250" y2="440" stroke-width="2"/>
+<line x1="132" y1="468" x2="250" y2="468" stroke-width="2"/>
+<line x1="132" y1="496" x2="250" y2="496" stroke-width="2"/>
+<path d="M191,150 q0,-16 14,-16 M168,166 Q191,148 214,166 L206,176 L176,176 Z"/>
+<text x="191" y="232" font-size="46" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#13523b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">落</text><text x="191" y="294" font-size="46" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#13523b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">成</text><text x="191" y="356" font-size="46" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#13523b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">米</text><text x="191" y="418" font-size="46" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#13523b" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">糕</text>
+<rect x="262" y="140" width="282" height="255" stroke-width="6"/>
+<line x1="403" y1="140" x2="403" y2="395" stroke-width="5"/><line x1="262" y1="205" x2="544" y2="205" stroke-width="3"/>
+<line x1="470" y1="158" x2="470" y2="178" stroke-width="2.5"/><path d="M453,190 Q470,170 487,190 Z"/>
+<line x1="470" y1="203" x2="470" y2="223" stroke-width="2.5"/><path d="M453,235 Q470,215 487,235 Z"/>
+<line x1="470" y1="243" x2="470" y2="263" stroke-width="2.5"/><path d="M453,275 Q470,255 487,275 Z"/>
+<circle cx="320" cy="245" r="27"/><path d="M320,245 L320,222 M320,245 L340,256 M320,245 L300,256 M293,245 L262,232" stroke-width="3"/>
+<rect x="430" y="300" width="100" height="95"/><line x1="480" y1="300" x2="480" y2="395"/>
+<path d="M330,395 L575,395 L575,505 L330,505 Z" stroke-width="6"/>
+<path d="M318,395 L587,395 L575,378 L330,378 Z" stroke-width="5"/>
+<line x1="344" y1="418" x2="561" y2="418" stroke-width="2"/>
+<line x1="344" y1="442" x2="561" y2="442" stroke-width="2"/>
+<line x1="344" y1="466" x2="561" y2="466" stroke-width="2"/>
+<line x1="344" y1="490" x2="561" y2="490" stroke-width="2"/>
+<rect x="418" y="432" width="70" height="56" stroke-width="4"/>
+<circle cx="436" cy="446" r="11" stroke-width="2.5"/><path d="M436,446 l0,-9 M436,446 l8,5 M436,446 l-8,5" stroke-width="2"/>
+<circle cx="470" cy="446" r="11" stroke-width="2.5"/><path d="M470,446 l0,-9 M470,446 l8,5 M470,446 l-8,5" stroke-width="2"/>
+<circle cx="436" cy="474" r="11" stroke-width="2.5"/><path d="M436,474 l0,-9 M436,474 l8,5 M436,474 l-8,5" stroke-width="2"/>
+<circle cx="470" cy="474" r="11" stroke-width="2.5"/><path d="M470,474 l0,-9 M470,474 l8,5 M470,474 l-8,5" stroke-width="2"/>
+<path d="M359,378 Q375,360 391,378 Z"/>
+<path d="M404,378 Q420,360 436,378 Z"/>
+<path d="M449,378 Q465,360 481,378 Z"/>
+<path d="M494,378 Q510,360 526,378 Z"/>
+<path d="M556,150 L678,118 L678,430 L556,470 Z" stroke-width="5"/>
+<path d="M556,400 L678,368" stroke-width="3"/>
+<path d="M572,205 L650,188" stroke-width="2"/>
+<path d="M572,239 L650,222" stroke-width="2"/>
+<path d="M572,273 L650,256" stroke-width="2"/>
+<path d="M572,307 L650,290" stroke-width="2"/>
+<path d="M572,341 L650,324" stroke-width="2"/>
+<text x="638" y="180" font-size="20" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#955c39" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">落</text><text x="638" y="207" font-size="20" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#955c39" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">成</text><text x="638" y="234" font-size="20" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#955c39" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">米</text><text x="638" y="261" font-size="20" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#955c39" stroke="none" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">糕</text>
+<ellipse cx="185" cy="478" rx="34" ry="9"/><path d="M162,484 L156,505 M208,484 L214,505"/>
+<line x1="45" y1="505" x2="755" y2="505" stroke-width="5"/>
+</g></svg>

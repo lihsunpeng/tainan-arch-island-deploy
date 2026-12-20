@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#f7f1e3"/>
+<!-- tree canopy behind / sides -->
+<g fill="#35542A" stroke="#2b2b2b" stroke-width="4.8">
+ <circle cx="66" cy="36" r="42"/><circle cx="170" cy="18" r="38"/><circle cx="300" cy="22" r="42"/>
+ <circle cx="378" cy="62" r="34"/><circle cx="30" cy="112" r="30" fill="#4E7A34"/>
+ <circle cx="368" cy="168" r="26" fill="#4E7A34"/>
+</g>
+<path d="M356 84 Q348 140 338 176" fill="none" stroke="#4a3524" stroke-width="8"/>
+<!-- view through gate: lawn, path, trees, tiny visitors -->
+<path d="M162 272 L162 168 H240 L240 272Z" fill="#D8E4CE"/>
+<circle cx="201" cy="186" r="24" fill="#42682E"/>
+<path d="M176 272 L192 214 H212 L228 272Z" fill="#C4A184"/>
+<path d="M162 232 L192 214 L188 272 L162 272Z M240 232 L212 214 L216 272 L240 272Z" fill="#6E9A3E"/>
+<g fill="#2e3440"><circle cx="194" cy="230" r="4"/><path d="M194 234 v14" stroke="#2e3440" stroke-width="5.5"/>
+<circle cx="210" cy="228" r="4"/><path d="M210 232 v14" stroke="#2e3440" stroke-width="5.5"/></g>
+<!-- low vermilion side walls -->
+<g stroke="#2b2b2b" stroke-width="5.5" stroke-linejoin="round">
+ <path d="M0 272 L0 216 L66 216 L66 272Z" fill="#C95639"/>
+ <path d="M0 216 H66" stroke="#8a3018" stroke-width="5.5"/>
+ <path d="M336 272 L336 216 L400 216 L400 272Z" fill="#C95639"/>
+ <path d="M336 216 H400" stroke="#8a3018" stroke-width="5.5"/>
+ <!-- four vermilion pillars: outer pair + inner gate pair -->
+ <path d="M62 272 L66 150 L108 150 L106 272Z" fill="#D35931"/>
+ <path d="M294 272 L292 150 L334 150 L338 272Z" fill="#D35931"/>
+ <path d="M104 272 L106 156 L140 156 L140 272Z" fill="#E57A54"/>
+ <path d="M262 272 L262 156 L296 156 L298 272Z" fill="#E57A54"/>
+ <path d="M140 272 L140 176 L152 182 L152 272Z M262 272 L262 176 L250 182 L250 272Z" fill="#7A4638"/>
+ <!-- shading streaks -->
+ <path d="M78 170 Q84 220 80 268 M312 170 Q318 220 314 268 M120 180 Q124 225 122 268" stroke="#b04426" stroke-width="4" fill="none"/>
+ <!-- small swallowtail caps on outer pillars -->
+ <path d="M52 152 Q76 128 104 140 L118 124 Q112 146 122 154 L64 160Z" fill="#5E564C"/>
+ <path d="M348 152 Q324 128 296 140 L282 124 Q288 146 278 154 L336 160Z" fill="#5E564C"/>
+ <path d="M66 146 q14-8 30-4 M334 146 q-14-8-30-4" stroke="#d8a83c" stroke-width="4" fill="none"/>
+ <!-- entablature under plaque -->
+ <path d="M104 156 H298 L298 168 H104Z" fill="#6B3A2E"/>
+ <!-- black plaque, gold characters -->
+ <rect x="138" y="104" width="126" height="48" fill="#22271F"/>
+ <rect x="138" y="104" width="126" height="48" fill="none" stroke="#8a5a34" stroke-width="4"/>
+ <text x="201" y="140" text-anchor="middle" font-size="30" font-family="Noto Serif CJK TC, serif" font-weight="bold" fill="#D9A84E" stroke="none" letter-spacing="4">學首臺全</text>
+ <!-- dark timber band above plaque -->
+ <path d="M96 104 L96 78 L306 78 L306 104Z" fill="#554135"/>
+ <path d="M130 78 v26 M201 78 v26 M272 78 v26" stroke="#2e2018" stroke-width="5.5"/>
+ <!-- orange tile roof -->
+ <path d="M74 82 Q200 58 328 82 L322 94 Q200 74 80 94Z" fill="#C96A34"/>
+ <g stroke="#a84e1c" stroke-width="4.8">
+  <path d="M96 78 L94 90 M122 72 L121 86 M148 68 L148 82 M174 65 L174 80 M200 64 V79 M226 65 L226 80 M252 68 L252 82 M278 72 L279 86 M304 78 L306 90"/>
+ </g>
+ <g fill="#D97E3E" stroke="#a84e1c" stroke-width="1.6">
+  <circle cx="94" cy="93" r="5"/><circle cx="121" cy="89" r="5"/><circle cx="148" cy="85" r="5"/>
+  <circle cx="174" cy="83" r="5"/><circle cx="200" cy="82" r="5"/><circle cx="226" cy="83" r="5"/>
+  <circle cx="252" cy="85" r="5"/><circle cx="279" cy="89" r="5"/><circle cx="306" cy="93" r="5"/>
+ </g>
+ <!-- grey swallowtail ridge -->
+ <path d="M84 70 Q200 40 318 70 L340 44 Q330 72 344 80 L318 84 Q200 58 84 84 L58 80 Q72 70 62 44Z" fill="#5E564C"/>
+ <path d="M110 62 Q200 42 292 62" fill="none" stroke="#4e463e" stroke-width="4"/>
+ <path d="M84 70 q-8-14-22-18 M318 70 q8-14 22-18" fill="none" stroke="#4e463e" stroke-width="4"/>
+</g>
+<!-- stone pavement foreground -->
+<path d="M0 300 L0 272 H400 L400 300Z" fill="#B5B0A6" stroke="#2b2b2b" stroke-width="5.5"/>
+<path d="M60 272 L52 300 M140 272 L136 300 M262 272 L266 300 M340 272 L348 300 M0 286 H400" stroke="#a39c90" stroke-width="1.8"/>
+<path d="M162 272 H240 L248 286 H154Z" fill="#8a8276"/>
+</svg>

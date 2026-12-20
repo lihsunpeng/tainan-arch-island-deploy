@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#D9D9D4"/>
+<!-- left partial tower -->
+<g stroke="#2b2b2b" stroke-width="4.2" stroke-linejoin="round">
+<path d="M2 84 Q28 62 54 84 L46 96 L10 96Z" fill="#4A8578"/>
+<rect x="14" y="96" width="8" height="34" fill="#A62E28"/><rect x="36" y="96" width="8" height="34" fill="#A62E28"/>
+<path d="M6 52 q-8-24 12-30 q10 12 2 24 q14-6 18 6 q-16 10-32 0Z" fill="#4E7A5E"/>
+</g>
+<!-- right two-tier pavilion tower -->
+<g stroke="#2b2b2b" stroke-width="4.2" stroke-linejoin="round">
+<path d="M306 96 Q338 70 370 96 L360 110 L316 110Z" fill="#4A8578"/>
+<path d="M314 86 q-12-20 4-30 q12 8 6 20 q12-6 18 4 q-12 10-28 6Z" fill="#4E7A5E"/>
+<path d="M362 86 q12-20-4-30 q-12 8-6 20 q-12-6-18 4 q12 10 28 6Z" fill="#4E7A5E"/>
+<rect x="320" y="110" width="7" height="30" fill="#A62E28"/><rect x="350" y="110" width="7" height="30" fill="#A62E28"/>
+<path d="M304 146 Q338 124 372 146 L362 158 L314 158Z" fill="#3E7F72"/>
+<rect x="318" y="158" width="7" height="26" fill="#A62E28"/><rect x="352" y="158" width="7" height="26" fill="#A62E28"/>
+<!-- white balcony railing -->
+<rect x="296" y="184" width="84" height="20" fill="#DDD8CC"/>
+<path d="M304 184 v20 M316 184 v20 M328 184 v20 M340 184 v20 M352 184 v20 M364 184 v20 M296 194 h84" stroke="#8d8578" stroke-width="1.5"/>
+</g>
+<!-- main upper green glazed roof, dense dragon ridge -->
+<g stroke="#2b2b2b" stroke-width="4.8" stroke-linejoin="round">
+<path d="M66 92 Q150 58 252 78 L246 100 Q150 82 74 108Z" fill="#4A8578"/>
+<path d="M80 96 Q152 74 238 88 M96 86 Q156 68 226 80" fill="none" stroke="#1f5c4e" stroke-width="1.6"/>
+<path d="M84 74 q-18-26 2-40 q16 10 8 26 q18-10 26 4 q-16 14-36 10Z" fill="#426E52"/>
+<path d="M150 62 q-10-26 12-34 q12 12 2 26 q16-6 22 8 q-16 10-36 0Z" fill="#718A4A"/>
+<path d="M218 70 q4-26 24-28 q8 14-4 24 q16 0 18 12 q-18 6-38-8Z" fill="#426E52"/>
+<circle cx="96" cy="42" r="3.4" fill="#D9A84E"/><circle cx="168" cy="36" r="3.4" fill="#D9A84E"/><circle cx="232" cy="50" r="3.4" fill="#D9A84E"/>
+<!-- plaque between roofs -->
+<rect x="128" y="102" width="84" height="22" fill="#26221E"/>
+<text x="170" y="118" font-family="'Noto Serif CJK TC',serif" font-size="15" fill="#D9A84E" text-anchor="middle" stroke="none">聖母安瀾</text>
+<path d="M96 104 l10 16 M244 96 l-8 18" stroke="#8a6a3a" stroke-width="5.5"/>
+<!-- lower wide green roof -->
+<path d="M50 144 Q170 112 294 136 L286 162 Q170 140 58 166Z" fill="#3E7F72"/>
+<path d="M66 152 Q170 132 278 148" fill="none" stroke="#1f5c4e" stroke-width="1.8"/>
+<path d="M52 148 q-16-4-14-22 q14 0 18 12 M292 140 q16-6 12-24 q-14 2-16 14" fill="#4E7A5E"/>
+<rect x="58" y="164" width="228" height="10" fill="#332620"/>
+</g>
+<!-- grey carved-stone facade -->
+<rect x="56" y="172" width="240" height="82" fill="#5A5E58" stroke="#2b2b2b" stroke-width="5.5"/>
+<g stroke="#2b2b2b" stroke-width="3.5">
+<rect x="76" y="184" width="40" height="70" fill="#201814"/>
+<rect x="150" y="184" width="52" height="70" fill="#201814"/>
+<rect x="232" y="184" width="40" height="70" fill="#201814"/>
+<rect x="166" y="238" width="20" height="16" fill="#A62E28"/>
+<circle cx="176" cy="206" r="6" fill="#D9A84E"/>
+<!-- carved stone panels -->
+<rect x="58" y="182" width="16" height="72" fill="#6E7068"/>
+<rect x="274" y="182" width="20" height="72" fill="#6E7068"/>
+<path d="M60 196 q6 8 0 16 q6 8 0 16 q6 8 0 16 M276 196 q8 8 0 16 q8 8 0 16 q8 8 0 16" fill="none" stroke="#4c4a46" stroke-width="2"/>
+</g>
+<!-- dragon pillars -->
+<g stroke="#2b2b2b" stroke-width="4.2">
+<rect x="122" y="172" width="18" height="82" fill="#9A968E"/>
+<rect x="206" y="172" width="18" height="82" fill="#9A968E"/>
+<path d="M122 188 q18 9 0 20 q18 9 0 20 q18 9 0 20 M206 188 q18 9 0 20 q18 9 0 20 q18 9 0 20" fill="none" stroke="#55524e" stroke-width="2.4"/>
+<circle cx="131" cy="184" r="6" fill="#5A5E58"/><circle cx="215" cy="184" r="6" fill="#5A5E58"/>
+</g>
+<!-- row of small lanterns under eave + two red -->
+<g stroke="#2b2b2b" stroke-width="1.4">
+<circle cx="146" cy="180" r="5" fill="#C95F2E"/><circle cx="160" cy="180" r="5" fill="#E8BE3A"/><circle cx="174" cy="180" r="5" fill="#C95F2E"/><circle cx="188" cy="180" r="5" fill="#E8BE3A"/><circle cx="202" cy="180" r="5" fill="#C95F2E"/>
+<ellipse cx="96" cy="190" rx="8" ry="10" fill="#B03328"/><ellipse cx="252" cy="190" rx="8" ry="10" fill="#B03328"/>
+</g>
+<!-- right stone annex under balcony -->
+<g stroke="#2b2b2b" stroke-width="3.5">
+<rect x="296" y="204" width="84" height="50" fill="#5A5E58"/>
+<rect x="326" y="216" width="22" height="38" fill="#201814"/>
+<path d="M300 214 h76 M300 226 h22 M352 226 h24" stroke="#4c4a46" stroke-width="1.6"/>
+</g>
+<!-- stone lion left -->
+<g fill="#7E7C76" stroke="#2b2b2b" stroke-width="3.5">
+<path d="M18 254 v-18 q-6-14 8-18 q16 0 14 16 l4 20Z"/><circle cx="28" cy="220" r="9"/>
+<rect x="12" y="254" width="36" height="10"/>
+</g>
+<g stroke="#2b2b2b" stroke-width="3.5">
+<path d="M48 254 h332 v10 H48Z" fill="#6E4436"/>
+<path d="M8 266 h384 v34 H8Z" fill="#9FA19C"/>
+<path d="M60 282 h110 M230 282 h120" stroke="#a39a86" stroke-width="1.6"/>
+</g>
+</svg>

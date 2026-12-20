@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect width="400" height="300" fill="#f7f0dd" />
+<rect x="0" y="0" width="400" height="70" fill="#dcecf5" />
+
+<rect x="34" y="116" width="332" height="122" fill="#E3E5E0" stroke="#2b2b2b" stroke-width="5.5" />
+<rect x="34" y="116" width="332" height="18" fill="#f4efe2" stroke="#2b2b2b" stroke-width="3.4" />
+<rect x="34" y="216" width="332" height="22" fill="#c9bfa8" stroke="#2b2b2b" stroke-width="3.4" />
+
+<g fill="#A87F5E" stroke="#2b2b2b" stroke-width="3.4"><rect x="34" y="134" width="18" height="104" /><rect x="348" y="134" width="18" height="104" /><rect x="124" y="134" width="16" height="104" /><rect x="260" y="134" width="16" height="104" /></g>
+
+<path d="M22 122 Q60 108 92 78 Q130 44 200 42 Q270 44 308 78 Q340 108 378 122 Q340 128 300 118 Q200 104 100 118 Q60 128 22 122Z" fill="#9E5A44" stroke="#2b2b2b" stroke-width="5.5" stroke-linejoin="round" />
+<path d="M30 118 Q52 66 44 34 Q78 72 118 58 Q200 38 282 58 Q322 72 356 34 Q348 66 370 118 Q300 96 200 94 Q100 96 30 118Z" fill="none" stroke="#2b2b2b" stroke-width="5.5" stroke-linecap="round" />
+<g stroke="#7a2a1a" stroke-width="2"><path d="M80 96 L64 116 M115 78 L104 112 M150 64 L146 108 M185 56 L184 106 M215 56 L216 106 M250 64 L254 108 M285 78 L296 112 M320 96 L336 116" /></g>
+<path d="M118 118 Q200 108 282 118" fill="none" stroke="#f2c230" stroke-width="5" stroke-dasharray="6 4" />
+
+<g stroke="#2b2b2b" stroke-width="5.5">
+<polygon points="68,152 94,142 114,158 114,188 94,204 68,204 50,188 50,158" fill="#37424A" stroke="#fff" stroke-width="6" />
+<polygon points="306,152 332,142 350,158 350,188 332,204 306,204 288,188 288,158" fill="#37424A" stroke="#fff" stroke-width="6" />
+</g>
+<g stroke="#bfe3c8" stroke-width="1.8" fill="none"><circle cx="82" cy="174" r="16" /><circle cx="82" cy="174" r="8" /><path d="M60 156 L104 192 M104 156 L60 192" /><circle cx="319" cy="174" r="16" /><circle cx="319" cy="174" r="8" /><path d="M297 156 L341 192 M341 156 L297 192" /></g>
+<path d="M48 146 L82 132 L116 146 M286 146 L319 132 L352 146" fill="none" stroke="#fff" stroke-width="6" />
+
+<rect x="140" y="124" width="120" height="114" fill="#1d3a6e" stroke="#2b2b2b" stroke-width="5.5" />
+<rect x="146" y="130" width="30" height="20" fill="#101820" stroke="#f2c230" stroke-width="1.5" />
+<rect x="224" y="130" width="30" height="20" fill="#101820" stroke="#f2c230" stroke-width="1.5" />
+<g stroke="#f2c230" stroke-width="2" fill="#263238"><rect x="146" y="160" width="30" height="46" /><rect x="224" y="160" width="30" height="46" /></g>
+<g stroke="#f2c230" stroke-width="1.6" fill="none"><circle cx="161" cy="183" r="11" /><circle cx="239" cy="183" r="11" /><path d="M150 168 q11-8 22 0 M228 168 q11-8 22 0" /></g>
+<rect x="146" y="212" width="30" height="22" fill="#5a6a72" stroke="#2b2b2b" stroke-width="3.4" />
+<rect x="224" y="212" width="30" height="22" fill="#5a6a72" stroke="#2b2b2b" stroke-width="3.4" />
+
+<rect x="178" y="124" width="10" height="114" fill="#c8102e" stroke="#2b2b2b" stroke-width="3.4" />
+<rect x="212" y="124" width="10" height="114" fill="#c8102e" stroke="#2b2b2b" stroke-width="3.4" />
+<rect x="188" y="158" width="24" height="80" fill="#c8102e" stroke="#2b2b2b" stroke-width="5.5" />
+<path d="M200 158 V238" stroke="#2b2b2b" stroke-width="3.4" />
+<g stroke="#2b2b2b" stroke-width="3.0"><circle cx="194" cy="176" r="5" fill="#f2c9a0" /><circle cx="206" cy="176" r="5" fill="#f2c9a0" /><path d="M194 182 Q186 200 189 228 L199 228 Q198 198 194 182Z" fill="#f2c230" /><path d="M206 182 Q214 200 211 228 L201 228 Q202 198 206 182Z" fill="#0a7a6a" /></g>
+<rect x="188" y="136" width="24" height="16" fill="#5a1018" stroke="#f2c230" stroke-width="2" />
+<text x="200" y="148" text-anchor="middle" font-size="10" fill="#f7e08a" font-family="Noto Serif CJK TC, serif" font-weight="bold">陳德聚</text>
+<circle cx="182" cy="150" r="6" fill="#f7e8c8" stroke="#2b2b2b" stroke-width="3.4" /><circle cx="218" cy="150" r="6" fill="#f7e8c8" stroke="#2b2b2b" stroke-width="3.4" />
+
+<rect x="42" y="200" width="14" height="42" fill="#e8e2d2" stroke="#2b2b2b" stroke-width="3.4" />
+<g font-size="8" fill="#333" font-family="Noto Serif CJK TC, serif"><text x="45" y="212">陳</text><text x="45" y="223">德</text><text x="45" y="234">聚</text></g>
+<g stroke="#2b2b2b" stroke-width="3.1">
+<ellipse cx="92" cy="224" rx="20" ry="13" fill="#2e7a3a" /><path d="M76 236h32l-4 12H80Z" fill="#5a6a72" />
+<ellipse cx="128" cy="220" rx="14" ry="16" fill="#2e7a3a" /><path d="M118 236h20l-3 12h-14Z" fill="#a85a44" />
+<ellipse cx="272" cy="220" rx="14" ry="16" fill="#2e7a3a" /><path d="M262 236h20l-3 12h-14Z" fill="#a85a44" />
+<ellipse cx="322" cy="224" rx="20" ry="13" fill="#2e7a3a" /><path d="M306 236h32l-4 12h-24Z" fill="#5a6a72" />
+</g>
+<g fill="#e85a7a"><circle cx="84" cy="220" r="4" /><circle cx="98" cy="226" r="4" /><circle cx="314" cy="220" r="4" /><circle cx="330" cy="226" r="4" /></g>
+
+<rect x="0" y="248" width="400" height="52" fill="#d8d2c2" />
+<g stroke="#a89c84" stroke-width="2"><path d="M0 262h400M0 278h400M60 248 L30 300 M140 248 L125 300 M220 248 L225 300 M300 248 L320 300 M370 248 L400 292" /></g>
+<rect x="160" y="238" width="80" height="10" fill="#cbbfa8" stroke="#2b2b2b" stroke-width="3.4" />
+</svg>
