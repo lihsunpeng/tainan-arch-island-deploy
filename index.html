@@ -42,12 +42,35 @@ body.cute .ttl{background:#FFF9EE;border-color:#F2A9C4}button[aria-pressed="true
 #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:20;font-weight:800;font-size:18px;color:#1565C0;background:#CDEFF7cc;text-align:center;padding:20px}
 @media(max-width:900px){#hint{display:none}}
 @media(max-width:640px){#islands{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}#dock .row:last-child{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}#dock .row:last-child button{padding:2px 2px;line-height:1.15}#dock .row:last-child button .en{display:block}#top a{order:1}#music{order:2;margin-left:auto}.ttl{order:3;flex-basis:100%}#styles button{order:4}.first-launch-badge{bottom:calc(var(--dockH,0px) + 16px + env(safe-area-inset-bottom))!important}body.card-open .first-launch-badge{bottom:calc(8px + env(safe-area-inset-bottom))!important}#dock button{padding:4px 7px}#nums{max-height:64px}.ttl{font-size:14px;padding:6px 10px}button{font-size:12px;padding:5px 8px;min-height:40px}button .en{font-size:12px}#top a{display:inline-flex;align-items:center;min-height:40px}#hint{display:none}body.card-open #dock{display:none}#info{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));width:auto;top:auto;bottom:calc(62px + env(safe-area-inset-bottom));max-height:min(60dvh,calc(100dvh - 230px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#info .srcBtns{bottom:-12px}#sheet{bottom:calc(62px + env(safe-area-inset-bottom));max-height:62dvh}.panel{padding:12px}}
+body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,body:has(#intro3d) #uiBar,body:has(#intro3d) .first-launch-badge{display:none!important}
+#intro3d{position:fixed;inset:0;z-index:10000;background:#02040c;transition:opacity .85s ease}
+#intro3d.done{opacity:0;pointer-events:none}
+#introCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#introLabel{position:absolute;left:0;right:0;bottom:calc(18vh + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:clamp(34px,8vw,64px);font-weight:900;letter-spacing:.35em;text-indent:.35em;text-shadow:0 0 26px #6db9ff,0 2px 10px #000;pointer-events:none}
+#introLabel.pop{animation:introPop 1.6s ease both}
+@keyframes introPop{0%{opacity:0;transform:translateY(16px) scale(.94)}22%{opacity:1;transform:none}82%{opacity:1}100%{opacity:.92}}
+#introSub{position:absolute;left:0;right:0;bottom:calc(13.5vh + env(safe-area-inset-bottom));text-align:center;color:#bcd8ff;font-size:15px;font-weight:700;letter-spacing:.55em;text-indent:.55em;pointer-events:none}
+#introTitle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;opacity:0;transition:opacity .6s ease;pointer-events:none;background:radial-gradient(circle at 50% 55%,transparent 30%,#02040ccc 88%)}
+#introTitle.show{opacity:1}
+#introTitle .zh{font-size:clamp(38px,9vw,72px);font-weight:900;letter-spacing:.18em;text-indent:.18em;text-shadow:0 0 34px #ffd34d}
+#introTitle .en{margin-top:10px;font-size:15px;letter-spacing:.4em;text-indent:.4em;color:#ffe9a8}
+#introStart{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:2;background:#ffd34d;color:#231a02;border:none;border-radius:999px;padding:16px 34px;font-size:20px;font-weight:900;box-shadow:0 0 34px #ffd34d88;cursor:pointer;min-height:56px}
+#introStart .en{display:block;font-size:13px;letter-spacing:.14em;margin-top:2px}
+#introSkip{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));z-index:2;display:none;background:#ffffff22;color:#fff;border:1.5px solid #ffffff66;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:800;cursor:pointer;min-height:46px;backdrop-filter:blur(4px)}
+#introSkip .en{font-size:12px;color:#d6e7ff}
 </style></head><body>
+<div id="intro3d" aria-label="台南建築島開場 Tainan Architecture Island intro">
+<canvas id="introCanvas"></canvas>
+<div id="introLabel">外太空</div><div id="introSub">OUTER SPACE</div>
+<div id="introTitle"><div class="zh">台南建築島</div><div class="en">TAINAN ARCHITECTURE ISLAND</div></div>
+<button id="introStart">▶ 開始旅程<span class="en">START THE JOURNEY · 交響樂開場</span></button>
+<button id="introSkip">跳過 <span class="en">Skip</span></button>
+</div>
 <canvas id="cv"></canvas>
 <div id="loading">台南建築島 3D 載入中…<br>Loading Tainan Architecture Island 3D…</div>
 <div class="bar" id="top">
  <a href="https://lihsunpeng.github.io/lihsun-studio/?v=60" style="background:#17304A;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;text-decoration:none;font-size:14px;box-shadow:0 2px 6px #0002">← 回主網頁 <span style="font-size:12px">Home</span></a>
- <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v1</span></span>
+ <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v2</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -70,6 +93,7 @@ body.cute .ttl{background:#FFF9EE;border-color:#F2A9C4}button[aria-pressed="true
   <button data-act="about">關於 <span class="en">About</span></button>
  </div>
 </div>
+<script type="module" src="./assets/intro3d.js?v=1"></script>
 <script type="module">
 /* 台南建築島 WebGL 3D — 移植台北建築島架構概念（厚量體島/參數建模/人車船/編號點選/四風格參數），
    台北 app.js 為壓縮寫死之自製 WebGL 無法直接複製，故以 Three.js 重寫引擎、保留架構與功能清單。 */
@@ -233,6 +257,8 @@ function buildSite(s){const g=new THREE.Group();g.position.set(s.x,GY,s.z);
  if(style==='cute'){sph(g,0.1,'#F7B8CC',-0.92,1.62,0);sph(g,0.1,'#A9D7F5',0.92,1.62,0);}
  tree(g,-1.05,0.42,0.75);tree(g,1.05,0.42,0.65,'#5FA85C');
  return g;}
+const CLOTH=['#E4572E','#18A6F0','#3DA764','#F6C46E','#7B5EA7','#E8A04A','#2E9E6B','#C8553D'];
+const SKIN=['#F2C49B','#E8B088','#D99A6C','#C68642'];
 function personMesh(i,big=false){const g=new THREE.Group();const c=CLOTH[i%CLOTH.length];
  const headR=style==='cute'?0.17:0.115;
  cyl(g,0.11,0.14,0.34,c,0,0.42,0,{seg:12}); /* body ~0.35比例 */
@@ -400,6 +426,7 @@ function buildBridge(b,idx){const g=new THREE.Group();const A=ISLANDS[b.a],B=ISL
  lab.position.set(mid.x,mid.y+(type==='greenArch'?2.15:4.6),mid.z);g.add(lab);
  g.userData={type:'bridge',bridge:b};return g;}
 
+let world=null,people=[],cars=[],boats=[],siteGroups=new Map(),bridgeGroups=[],wheels=[],guide=null,highlight=null;
 function buildAll(){if(world){scene.remove(world);
   world.traverse(m=>{if(m.geometry)m.geometry.dispose();});}
  matCache=new Map();people=[];cars=[];boats=[];siteGroups=new Map();bridgeGroups=[];wheels=[];
