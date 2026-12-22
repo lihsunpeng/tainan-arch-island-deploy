@@ -77,7 +77,7 @@ body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,bod
 <canvas id="cv"></canvas>
 <div id="loading">台南建築島 3D 載入中…<br>Loading Tainan Architecture Island 3D…</div>
 <div class="bar" id="top">
- <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v11</span></span>
+ <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v12</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -673,7 +673,215 @@ function buildFoodSite(s){
  badge.position.set(-0.78,0.42,0.82);badge.raycast=()=>{};g.add(badge);
  return g;}
 
-function buildSite(s){return s.island==='history'?buildHistorySite(s):s.island==='dining'?buildFoodSite(s):buildSiteBoard(s);}
+
+/* ===== v12 第2批：現代島20棟真量體重做（照描圖紙描摹線建模，trace 對照） =====
+   曲線方向守則：拱窗/拱門弧向上拱、馬薩屋頂與簷角上揚、圓頂向上收——與描摹紅箭頭同向。
+   色票取自勾選頁輪廓 SVG 滴管填色（outlines/modern-*.svg），四風格共用輪廓只換表皮。
+   本地無現代20棟照片檔，照片以點選卡「看照片」連結為準（沿用既有查證，未編造）。 */
+function archWin(p,x,y,z,w=0.13,h=0.26,c='#2B3540'){bx(p,w,h-w/2,0.05,c,x,y,z,{noEdge:true});
+ const a=cy2(p,w/2,w/2,0.05,c,x,y+(h-w/2)/2,z,{seg:14,noEdge:true});a.rotation.x=Math.PI/2; /* 拱頂向上 */
+ bx(p,w+0.045,0.035,0.055,'#FFF9EE',x,y-h/2-0.01,z,{noEdge:true});} /* 窗台 */
+function rectWin(p,x,y,z,w=0.14,h=0.22,c='#33566B'){bx(p,w,h,0.05,c,x,y,z,{noEdge:true});
+ bx(p,w,0.03,0.055,'#FFF9EE',x,y,z+0.004,{noEdge:true});
+ bx(p,0.03,h,0.055,'#FFF9EE',x,y,z+0.004,{noEdge:true});}
+function winRow(p,n,y,z,span,arch=false,w,h){for(let i=0;i<n;i++){const x=n===1?0:-span/2+span*i/(n-1);
+ if(Math.abs(x)<0.24&&n>4)continue; /* 中央門廊讓位 */
+ arch?archWin(p,x,y,z,w,h):rectWin(p,x,y,z,w,h);}}
+function sideWins(p,w,d,y0,h,arch=false){[-1,1].forEach(s=>{for(let i=0;i<2;i++){
+ const z=-d/4+i*d/2;bx(p,0.05,0.24,0.16,'#33566B',s*(w/2+0.01),y0+h*0.58,z,{noEdge:true});
+ if(arch){const a=cy2(p,0.08,0.08,0.05,'#33566B',s*(w/2+0.01),y0+h*0.58+0.12,z,{seg:12,noEdge:true});a.rotation.z=Math.PI/2;}}});}
+function portico(p,o={}){const {w=0.72,h=0.95,z=0.52,y0=0.1,c='#9C705F',cols=4,ped=true}=o;
+ bx(p,w+0.16,0.09,0.34,'#CFC4A8',0,y0+0.02,z+0.05); /* 前階台基 */
+ bx(p,w*0.5,h*0.82,0.06,'#2B2520',0,y0+h*0.44,z-0.14,{noEdge:true}); /* 大門洞 */
+ for(let i=0;i<cols;i++){const x=-w/2+w*(i+0.5)/cols;
+  cy2(p,0.045,0.055,h,c,x,y0+h/2,z,{seg:12}); /* 柱列 */
+  bx(p,0.13,0.06,0.13,c,x,y0+h+0.02,z);} /* 柱頭 */
+ bx(p,w+0.14,0.09,0.24,c,0,y0+h+0.09,z); /* 楣樑 */
+ if(ped){const t=add(p,prismGeo(w+0.2,0.24,0.26),c,0,y0+h+0.13,z);edgeOf(t); /* 三角楣 */
+  const oc=cy2(p,0.07,0.07,0.05,'#2B2520',0,y0+h+0.2,z+0.14,{seg:16,noEdge:true});oc.rotation.x=Math.PI/2;}}
+function mansard(p,w,d,c,x,y,z,h=0.42){ /* 馬薩式屋頂：陡坡下段+緩坡上段+老虎窗，坡面向上收 */
+ const low=add(p,prismGeo(w,h*0.72,d),c,x,y,z);edgeOf(low);
+ bx(p,w*0.78,h*0.34,d*0.62,c,x,y+h*0.72,z);
+ bx(p,w+0.06,0.06,d+0.06,c,x,y+0.02,z); /* 簷口 */
+ for(let i=-1;i<=1;i++){bx(p,0.17,0.2,0.1,'#FFF9EE',x+i*w*0.3,y+h*0.34,z+d/2-0.1);
+  bx(p,0.11,0.13,0.05,'#33566B',x+i*w*0.3,y+h*0.34,z+d/2-0.04,{noEdge:true});} /* 老虎窗 */
+ return y+h;}
+function civic(p,o){const {w=1.6,d=0.95,h=0.95,wall='#EDE6D6',trim='#9C705F',roofC='#4A423E',
+  roof='hip',arch=true,bays=7,rows=2,y0=0.1,z=-0.12,port=false,dome=false}=o;
+ bx(p,w+0.2,0.12,d+0.22,'#B9AC93',0,y0-0.04,z); /* 台基 */
+ bx(p,w,h,d,wall,0,y0+h/2,z); /* 深度牆體 */
+ const fz=z+d/2;
+ bx(p,w+0.04,0.09,d+0.04,trim,0,y0+h*0.52,z); /* 腰線飾帶 */
+ bx(p,w+0.08,0.1,d+0.08,trim,0,y0+h+0.03,z); /* 簷口飾帶 */
+ for(let r=0;r<rows;r++)winRow(p,bays,y0+h*(rows===1?0.55:0.3+r*0.44),fz+0.02,w*0.82,arch,0.13,0.3);
+ sideWins(p,w,d,y0,h,arch);
+ if(port)portico(p,{w:Math.min(0.78,w*0.48),h:h*0.96,z:fz+0.14,y0,c:trim});
+ const ry=y0+h+0.08;
+ if(roof==='mansard')mansard(p,w+0.14,d+0.16,roofC,0,ry,z,0.44);
+ else if(roof==='flat'){bx(p,w+0.1,0.12,d+0.1,trim,0,ry+0.04,z); /* 女兒牆平頂 */
+  bx(p,w*0.4,0.2,d*0.5,wall,0,ry+0.18,z-0.08);}
+ else if(roof==='gable')roofMass(p,w+0.26,0.4,d+0.3,roofC,0,ry,z,'hard');
+ else roofMass(p,w+0.26,0.38,d+0.3,roofC,0,ry,z,'hip');
+ if(dome){cy2(p,0.3,0.34,0.24,trim,0,ry+0.3,z,{seg:18}); /* 鼓座 */
+  const dm=sph(p,0.32,roofC,0,ry+0.42,z);dm.scale.y=0.95;edgeOf(dm); /* 圓頂向上收 */
+  cy2(p,0.03,0.05,0.22,trim,0,ry+0.82,z,{seg:8});
+  sph(p,0.055,'#F6C46E',0,ry+0.96,z,{shadow:false});}
+ return ry;}
+const MODERN_BUILD=[
+ /* 現01 原臺南州廳（文學館）：馬薩屋頂+老虎窗+中央門廊三角楣+拱窗列 */
+ g=>{civic(g,{w:1.66,h:0.98,wall:'#C3C7CE',trim:'#9C705F',roofC:'#3A352B',roof:'mansard',port:true,bays:7});},
+ /* 現02 原臺南地方法院：中央圓頂+門廊柱列+兩翼拱窗 */
+ g=>{civic(g,{w:1.66,h:0.92,wall:'#D7DEDE',trim:'#8A9A9C',roofC:'#4E5E63',roof:'flat',port:true,dome:true,bays:7});},
+ /* 現03 臺南車站：長棟二層+中央突出拱門+月台雨棚+鐵軌小火車 */
+ g=>{civic(g,{w:1.72,h:0.88,d:0.8,wall:'#E4D8C4',trim:'#948472',roofC:'#5E4A38',roof:'hip',bays:9});
+  bx(g,0.56,1.14,0.3,'#EFE4CE',0,0.67,0.32); /* 中央突出 */
+  archWin(g,0,0.62,0.49,0.3,0.62,'#28261B');
+  const ped=add(g,prismGeo(0.66,0.2,0.36),'#948472',0,1.24,0.32);edgeOf(ped);
+  const can=bx(g,1.7,0.05,0.44,'#735A41',0,0.62,0.62);can.rotation.x=0.16; /* 月台雨棚前緣上揚 */
+  [-0.72,0.72].forEach(x=>cy2(g,0.03,0.035,0.55,'#4A423E',x,0.36,0.78,{seg:8,noEdge:true}));
+  bx(g,1.8,0.05,0.3,'#8A887E',0,0.13,0.72); /* 月台 */
+  [-0.07,0.07].forEach(dz=>bx(g,1.8,0.03,0.035,'#4A4A4A',0,0.17,0.72+dz,{noEdge:true})); /* 鐵軌 */
+  bx(g,0.52,0.3,0.24,'#2E6E8E',0.48,0.36,0.72); /* 小火車 */
+  bx(g,0.56,0.07,0.28,'#F6C46E',0.48,0.54,0.72);
+  [-0.16,0.16].forEach(dx=>{const wh=cy2(g,0.075,0.075,0.05,'#263238',0.48+dx,0.2,0.86,{seg:12,noEdge:true});wh.rotation.x=Math.PI/2;});},
+ /* 現04 林百貨：六層轉角塔樓+圓窗+頂樓神社小亭+電梯塔 */
+ g=>{bx(g,1.3,0.12,1.05,'#B9AC93',-0.1,0.06,-0.05);
+  bx(g,1.15,1.5,0.92,'#F3EEDE',-0.18,0.87,-0.1); /* 百貨樓身 */
+  bx(g,0.52,1.78,0.52,'#EFE6D2',0.52,1.01,0.18); /* 轉角塔樓 */
+  for(let r=0;r<5;r++){winRow(g,4,0.42+r*0.28,0.38,0.85,false,0.15,0.18);
+   const oc=cy2(g,0.085,0.085,0.05,'#33566B',0.52,0.5+r*0.32,0.46,{seg:16,noEdge:true});oc.rotation.x=Math.PI/2;} /* 塔樓圓窗 */
+  bx(g,1.2,0.09,0.97,'#A65921',-0.18,1.66,-0.1);bx(g,0.58,0.09,0.58,'#A65921',0.52,1.94,0.18);
+  signBoard(g,0.72,0.2,'#A65921',-0.18,1.82,0.3);
+  hall(g,{w:0.42,d:0.4,h:0.3,x:-0.42,z:-0.28,y0:1.72,doors:1,kind:'hip',roofC:'#511E0A',wall:'#F3EEDE',roofH:0.2}); /* 頂樓神社 */
+  bx(g,0.3,0.5,0.3,'#D8CDB2',0.18,1.9,-0.32);}, /* 電梯塔 */
+ /* 現05 原臺南警察署（美術館1館）：折衷洋風+入口門廊+拱窗+寄棟 */
+ g=>{civic(g,{w:1.6,h:0.95,wall:'#E8DCC2',trim:'#AD8859',roofC:'#4E4234',roof:'hip',port:true,bays:7});
+  bx(g,0.5,0.34,0.06,'#C7B99E',0,1.32,0.5);}, /* 山牆飾面 */
+ /* 現06 原合同廳舍：消防瞭望高塔+低棟廳舍+拱門車庫 */
+ g=>{civic(g,{w:1.15,h:0.78,d:0.85,wall:'#DADDE0',trim:'#8A7A68',roofC:'#575B60',roof:'flat',bays:5});
+  bx(g,0.44,1.85,0.44,'#E6E2D8',0.62,1.02,-0.05); /* 消防塔 */
+  for(let r=0;r<4;r++)rectWin(g,0.62,0.45+r*0.42,0.19,0.16,0.24);
+  bx(g,0.56,0.3,0.56,'#575B60',0.62,2.08,-0.05); /* 瞭望室 */
+  bx(g,0.44,0.18,0.05,'#BFE3F2',0.62,2.08,0.24,{noEdge:true});
+  const cap=cone(g,0.44,0.3,'#3E4348',0.62,2.38,-0.05,{seg:4,ry:Math.PI/4});edgeOf(cap);
+  sph(g,0.05,'#E4572E',0.62,2.58,-0.05,{shadow:false});
+  archWall(g,0.62,0.52,0.16,'#B5A496',0.42,0.46,-0.45,0.1,0.46);}, /* 消防車庫拱門 */
+ /* 現07 原日本勸業銀行臺南支店：古典柱列門廊+三角楣+石材牆面 */
+ g=>{civic(g,{w:1.5,h:0.9,wall:'#E2E0D0',trim:'#C7BA95',roofC:'#6E6250',roof:'flat',port:true,bays:5,arch:false});
+  [-0.62,0.62].forEach(x=>bx(g,0.2,1.0,0.2,'#C7BA95',x,0.6,0.36));}, /* 角柱 */
+ /* 現08 原臺南測候所：圓形塔身（胡椒管）+圓錐頂+風向計+低棟 */
+ g=>{bx(g,1.5,0.12,1.1,'#B9AC93',0,0.06,0);
+  bx(g,1.05,0.55,0.8,'#EEF0E8',-0.28,0.4,-0.12); /* 低棟 */
+  roofMass(g,1.2,0.3,0.95,'#7E5A2E',-0.28,0.7,-0.12,'hip');
+  winRow(g,3,0.42,0.3,0.7,true,0.13,0.28);
+  cy2(g,0.34,0.4,1.35,'#F4F2EA',0.52,0.8,0.05,{seg:24}); /* 圓塔身 */
+  [0.5,0.95,1.32].forEach(y=>{const a=cy2(g,0.09,0.09,0.06,'#33566B',0.52,y,0.4,{seg:14,noEdge:true});a.rotation.x=Math.PI/2;});
+  cy2(g,0.42,0.44,0.1,'#DCE3EB',0.52,1.52,0.05,{seg:24});
+  const cap=cone(g,0.46,0.44,'#5E6E7E',0.52,1.79,0.05,{seg:24});edgeOf(cap); /* 圓錐頂向上收 */
+  cy2(g,0.02,0.02,0.34,'#4A423E',0.52,2.16,0.05,{seg:6,noEdge:true}); /* 風向計 */
+  const vane=bx(g,0.3,0.07,0.02,'#E4572E',0.62,2.3,0.05,{noEdge:true});vane.rotation.y=0.5;},
+ /* 現09 原臺南公會堂：拱廊列+中央山牆+紅磚飾帶 */
+ g=>{civic(g,{w:1.64,h:0.9,wall:'#E9DFCE',trim:'#AC7E72',roofC:'#4E3E36',roof:'gable',bays:7});
+  archWall(g,1.5,0.62,0.14,'#C2B499',0.3,0.52,0,0.1,0.48); /* 正面拱廊（拱弧向上） */
+  const ped=add(g,prismGeo(0.7,0.3,0.2),'#AC7E72',0,1.06,0.42);edgeOf(ped);},
+ /* 現10 原臺南武德殿：高台基階梯+入母屋大屋頂+唐破風入口 */
+ g=>{bx(g,1.66,0.34,1.2,'#9A958A',0,0.27,-0.05); /* 高台基 */
+  for(let i=0;i<3;i++)bx(g,0.7,0.09,0.18,'#B5B0A2',0,0.14+i*0.11,0.62-i*0.12); /* 正面階梯 */
+  bx(g,1.4,0.72,0.95,'#F2EFE4',0,0.8,-0.08); /* 殿身 */
+  bx(g,0.9,0.52,0.05,'#3A322A',0,0.74,0.41,{noEdge:true});
+  [-0.52,0,0.52].forEach(x=>cy2(g,0.05,0.055,0.72,'#6E5A44',x,0.8,0.44,{seg:10,noEdge:true}));
+  winRow(g,5,0.88,0.42,1.15,false,0.13,0.2);
+  roofMass(g,1.78,0.52,1.3,'#3E3A36',0,1.2,-0.08,'hip'); /* 入母屋大屋頂 */
+  const kara=add(g,prismGeo(0.66,0.26,0.3),'#3E3A36',0,1.06,0.5);edgeOf(kara); /* 唐破風意象 */
+  [-1,1].forEach(s=>{const tip=bx(g,0.26,0.06,0.12,'#3E3A36',s*0.92,1.32,-0.08);tip.rotation.z=s*0.55;});}, /* 簷角上翹 */
+ /* 現11 原縣知事官邸：洋樓拱廊陽台+馬薩屋頂+紅磚飾帶 */
+ g=>{civic(g,{w:1.5,h:0.95,wall:'#EFE8DA',trim:'#B77C64',roofC:'#4A3E34',roof:'mansard',bays:5});
+  bx(g,1.1,0.07,0.34,'#D0CBCE',0,0.62,0.52); /* 陽台板 */
+  for(let i=0;i<7;i++)cy2(g,0.025,0.025,0.26,'#8A6A54',-0.48+i*0.16,0.78,0.66,{seg:6,noEdge:true});
+  bx(g,1.1,0.05,0.06,'#8A6A54',0,0.92,0.66);
+  archWall(g,1.06,0.5,0.12,'#E4D8C4',0.26,0.42,0,0.1,0.5);}, /* 一樓拱廊 */
+ /* 現12 原高等工業學校校舍：紅磚長棟+拱窗列+中央山牆塔樓 */
+ g=>{civic(g,{w:1.7,h:0.95,wall:'#C08A68',trim:'#8A5A40',roofC:'#4E3A30',roof:'hip',bays:9});
+  bx(g,0.52,1.3,0.34,'#B2886A',0,0.75,0.36); /* 中央塔樓 */
+  archWin(g,0,0.95,0.55,0.2,0.42,'#2A231F');archWin(g,0,0.45,0.55,0.26,0.5,'#2A231F');
+  const ped=add(g,prismGeo(0.62,0.28,0.4),'#AD8263',0,1.4,0.36);edgeOf(ped);},
+ /* 現13 原州立第二中學校校舍：講堂大山牆+校舍長棟拱窗 */
+ g=>{civic(g,{w:1.05,h:0.82,d:0.85,wall:'#E6DCC8',trim:'#8A6C5B',roofC:'#54463A',roof:'hip',bays:5});
+  bx(g,0.72,0.95,0.9,'#EFE4CE',0.58,0.58,-0.08); /* 講堂 */
+  const ped=add(g,prismGeo(0.84,0.42,0.98),'#8A6C5B',0.58,1.06,-0.08);edgeOf(ped);
+  const oc=cy2(g,0.11,0.11,0.06,'#33566B',0.58,1.18,0.42,{seg:16,noEdge:true});oc.rotation.x=Math.PI/2; /* 講堂圓窗 */
+  archWin(g,0.58,0.55,0.39,0.3,0.66,'#373629');},
+ /* 現14 原嘉南大圳組合事務所：現代平頂+綠飾帶+圓窗+入口雨棚 */
+ g=>{civic(g,{w:1.58,h:0.92,wall:'#E8E4D8',trim:'#5B6D4C',roofC:'#5B6D4C',roof:'flat',arch:false,bays:7});
+  [-0.55,0.55].forEach(x=>{const oc=cy2(g,0.1,0.1,0.06,'#33566B',x,0.95,0.38,{seg:16,noEdge:true});oc.rotation.x=Math.PI/2;});
+  awning(g,0.8,'#5B6D4C',0,0.62,0.52); /* 入口雨棚前緣上揚 */
+  bx(g,0.34,0.5,0.06,'#292B23',0,0.36,0.38,{noEdge:true});},
+ /* 現15 原臺南放送局：現代弧形轉角+綠瓦寄棟+放送天線塔 */
+ g=>{bx(g,1.55,0.12,1.05,'#B9AC93',0,0.06,-0.05);
+  bx(g,1.35,0.88,0.9,'#EDE8DA',-0.08,0.56,-0.1);
+  cy2(g,0.3,0.3,0.88,'#E4DCC8',0.62,0.56,0.18,{seg:20}); /* 弧形轉角 */
+  winRow(g,5,0.72,0.37,1.0,false,0.15,0.24);winRow(g,5,0.36,0.37,1.0,true,0.13,0.28);
+  bx(g,1.42,0.09,0.97,'#425B40',-0.08,1.04,-0.1);
+  roofMass(g,1.55,0.36,1.1,'#425B40',-0.08,1.1,-0.1,'hip');
+  cy2(g,0.025,0.04,0.85,'#4A423E',0.45,1.75,-0.3,{seg:6,noEdge:true}); /* 放送天線 */
+  [1.95,2.12].forEach(y=>bx(g,0.42,0.03,0.03,'#4A423E',0.45,y,-0.3,{noEdge:true}));
+  sph(g,0.045,'#E4572E',0.45,2.2,-0.3,{shadow:false});
+  signBoard(g,0.6,0.18,'#8C835A',-0.25,1.28,0.42);},
+ /* 現16 原愛國婦人會館：洋風會館+拱窗+寄棟+門廊 */
+ g=>{civic(g,{w:1.45,h:0.88,wall:'#F0E4D4',trim:'#DABAA6',roofC:'#5E4A42',roof:'hip',port:true,bays:5});
+  lanternRow(g,0,0.78,0.72,3,0.5,'#C8553D');},
+ /* 現17 原山林事務所：木造洋樓+二樓陽台+寄棟+淺色牆面 */
+ g=>{civic(g,{w:1.45,h:0.92,wall:'#E8EDF2',trim:'#AC7C64',roofC:'#4E4238',roof:'hip',arch:false,bays:5});
+  bx(g,1.2,0.07,0.36,'#C3D1E1',0,0.6,0.52); /* 陽台 */
+  for(let i=0;i<8;i++)cy2(g,0.022,0.022,0.24,'#7A5A44',-0.52+i*0.15,0.75,0.67,{seg:6,noEdge:true});
+  bx(g,1.2,0.05,0.06,'#7A5A44',0,0.88,0.67);
+  [-0.5,0.5].forEach(x=>cy2(g,0.04,0.045,0.55,'#AC7C64',x,0.36,0.64,{seg:8,noEdge:true}));},
+ /* 現18 原廳長官邸：和洋折衷+寄棟瓦頂+陽台+庭園石燈籠 */
+ g=>{civic(g,{w:1.5,h:0.88,wall:'#EFE6D2',trim:'#877B5F',roofC:'#4A4038',roof:'hip',arch:false,bays:5});
+  bx(g,1.05,0.07,0.32,'#D8CDB2',0,0.58,0.5);
+  for(let i=0;i<7;i++)cy2(g,0.022,0.022,0.22,'#705A4B',-0.45+i*0.15,0.72,0.63,{seg:6,noEdge:true});
+  bx(g,1.05,0.05,0.06,'#705A4B',0,0.84,0.63);
+  cy2(g,0.05,0.07,0.34,'#9A958A',-0.72,0.28,0.62,{seg:8}); /* 石燈籠 */
+  bx(g,0.2,0.16,0.2,'#B5B0A2',-0.72,0.53,0.62);
+  const cap=cone(g,0.2,0.16,'#877B5F',-0.72,0.69,0.62,{seg:4,ry:Math.PI/4});edgeOf(cap);},
+ /* 現19 原成大總圖書館（未來館）：現代主義柱列+格柵遮陽+平頂 */
+ g=>{bx(g,1.7,0.12,1.1,'#B9AC93',0,0.06,-0.05);
+  bx(g,1.55,0.95,0.92,'#CECBC9',0,0.6,-0.12); /* 館身 */
+  bx(g,1.4,0.7,0.05,'#2F3332',0,0.58,0.36,{noEdge:true}); /* 玻璃面 */
+  for(let i=0;i<9;i++)bx(g,0.05,0.78,0.07,'#575D60',-0.68+i*0.17,0.58,0.4); /* 格柵遮陽 */
+  bx(g,1.66,0.1,1.02,'#8A8D8A',0,1.12,-0.12); /* 平頂板 */
+  bx(g,0.7,0.22,0.5,'#B8B5B0',0,1.28,-0.2);
+  for(let i=0;i<5;i++)cy2(g,0.045,0.05,0.5,'#E8E6E1',-0.64+i*0.32,0.36,0.52,{seg:10}); /* 入口柱列 */
+  bx(g,1.5,0.07,0.34,'#D8D5D0',0,0.64,0.52);
+  signBoard(g,0.66,0.18,'#575D60',0,1.42,0.34);},
+ /* 現20 全美戲院：招牌塔+手繪海報看板+入口雨棚+售票口 */
+ g=>{bx(g,1.45,0.12,1.0,'#B9AC93',0,0.06,-0.05);
+  bx(g,1.3,1.15,0.9,'#E8E2D4',-0.12,0.7,-0.14); /* 戲院樓身 */
+  bx(g,0.34,1.72,0.34,'#CCCBCB',0.62,0.98,0.22); /* 招牌塔 */
+  signBoard(g,0.3,1.1,'#C0392B',0.62,1.15,0.42);
+  bx(g,0.42,0.09,0.42,'#B0887E',0.62,1.88,0.22);
+  sph(g,0.06,'#F6C46E',0.62,1.98,0.22,{shadow:false});
+  bx(g,0.62,0.78,0.06,'#F6C46E',-0.48,0.72,0.33); /* 手繪海報看板 */
+  bx(g,0.5,0.62,0.065,'#18A6F0',-0.48,0.72,0.34,{noEdge:true});
+  sph(g,0.13,'#F2C49B',-0.48,0.86,0.39,{shadow:false});
+  bx(g,0.62,0.78,0.06,'#E4572E',0.18,0.72,0.33);
+  bx(g,0.5,0.62,0.065,'#7B5EA7',0.18,0.72,0.34,{noEdge:true});
+  awning(g,1.25,'#C0392B',-0.12,1.22,0.44); /* 入口雨棚前緣上揚 */
+  bx(g,0.4,0.44,0.06,'#1F1D1D',-0.12,0.34,0.33,{noEdge:true}); /* 入口 */
+  lanternString(g,-0.8,1.5,0.55,0.45,1.5,0.55,7);}
+];
+function buildModernSite(s){
+ const g=new THREE.Group();g.position.set(s.x,GY,s.z);g.rotation.y=(s.col-2)*0.05;
+ const baseC=style==='cute'?'#FDE9A8':style==='block'?'#7DB8E8':style==='toy'?'#F6C46E':'#E7DCC4';
+ bx(g,1.86,0.1,1.55,baseC,0,0.05,0);
+ if(style==='block'){for(let i=-2;i<=2;i++)cy2(g,0.08,0.08,0.09,baseC,i*0.38,0.15,0.68,{seg:10,noEdge:true});}
+ MODERN_BUILD[s.no-1](g);
+ tree(g,-0.98,-0.55,0.62);tree(g,0.98,-0.55,0.55,'#5FA85C');
+ const badge=labelSprite(String(s.no).padStart(2,'0'),null,0.34,'#3DA764','#FFFFFF');
+ badge.position.set(-0.78,0.42,0.82);badge.raycast=()=>{};g.add(badge);
+ return g;}
+
+function buildSite(s){return s.island==='history'?buildHistorySite(s):s.island==='dining'?buildFoodSite(s):s.island==='modern'?buildModernSite(s):buildSiteBoard(s);}
 const CLOTH=['#E4572E','#18A6F0','#3DA764','#F6C46E','#7B5EA7','#E8A04A','#2E9E6B','#C8553D'];
 const SKIN=['#F2C49B','#E8B088','#D99A6C','#C68642'];
 function personMesh(i,big=false,pose='stand'){const g=new THREE.Group();const c=CLOTH[i%CLOTH.length];
@@ -1312,7 +1520,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
     guideOn?'導覽小人已出現：戴斗笠、穿鹽田白圍裙、手持虱目魚，陪你走五島；點建築會走到作品前站好。':'導覽小人已休息。',
     guideOn?'The guide joins your walk in a bamboo hat and salt-field white apron, holding a milkfish.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v11：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），九艘具名台南船（戎克船/紅頭船/漁船/鹽筏/燈船/帆船/渡輪/蚵棚船/生態船）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10時光古蹟島18棟、v11第1批美食市場島20棟照描圖紙描摹線重做真量體（台基+深度牆體+屋頂剖面+開口節奏+標誌特徵+邊框描邊+滴管色票），其餘三島67棟依序重做中。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v11: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 History 18 and v11 batch 1 Food 20 rebuilt as true volumes traced from photos (arches and swallowtail ridges sweep up); the remaining 67 follow in batches. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and nine named Tainan boats (junk, red-head, fishing, salt raft, lantern, sail, ferry, oyster and eco boats) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v12：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），九艘具名台南船（戎克船/紅頭船/漁船/鹽筏/燈船/帆船/渡輪/蚵棚船/生態船）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10時光古蹟島18棟、v11第1批美食市場島20棟、v12第2批現代島20棟照描圖紙描摹線重做真量體（台基+深度牆體+屋頂剖面+開口節奏+標誌特徵+邊框描邊+滴管色票），其餘兩島47棟依序重做中。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v12: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 History 18, v11 batch 1 Food 20 and v12 batch 2 Modern 20 rebuilt as true volumes traced from photos (arches and eaves sweep up); the remaining 47 follow in batches. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and nine named Tainan boats (junk, red-head, fishing, salt raft, lantern, sail, ferry, oyster and eco boats) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
