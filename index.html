@@ -77,7 +77,7 @@ body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,bod
 <canvas id="cv"></canvas>
 <div id="loading">台南建築島 3D 載入中…<br>Loading Tainan Architecture Island 3D…</div>
 <div class="bar" id="top">
- <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v13</span></span>
+ <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v14</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -1236,7 +1236,373 @@ function buildContempSite(s){
  badge.position.set(-0.78,0.42,0.82);badge.raycast=()=>{};g.add(badge);
  return g;}
 
-function buildSite(s){return s.island==='history'?buildHistorySite(s):s.island==='dining'?buildFoodSite(s):s.island==='modern'?buildModernSite(s):s.island==='contemporary'?buildContempSite(s):buildSiteBoard(s);}
+
+/* ===== v14 第4批：節慶島20件真量體重做（照描圖紙描摹線建模，trace 對照） =====
+   曲線向上：燕尾上翹、燈籠串弧垂中段低兩端高、風車葉片放射——與描摹紅箭頭同向。105件全數真量體完成。 */
+/* ===== v14 節慶島20件真量體（照 trace/01..20.svg 描摹線建模）=====
+   色票滴管取自 outlines/festival-01..20.svg（各件註色碼）；地基 y=0.1、寬約1.7深1.1、高1–2.2、正面+z。
+   曲線守則：燕尾脊/簷角上翹、拱弧向上拱、橋拱向上拱、荷葉/花瓣向上捲——與描摹紅箭頭同向，不反彎。
+   熱鬧元素：燈籠串/攤位/旗幟/煙火球/花田逐件配置。四風格共用輪廓只換表皮（helper 內建）。 */
+const FESTIVAL_BUILD=[
+ /* 節01 鹽水蜂炮：武廟燕尾＋神轎蜂炮架（方格炮城）＋滿天火光球（#FF8C1A/#FFD23F） */
+ g=>{bx(g,1.7,0.1,1.1,'#4A3428',0,0.05,0);
+  hall(g,{w:0.95,d:0.62,h:0.52,x:-0.34,z:-0.2,y0:0.1,doors:3,kind:'swallow',roofC:'#773F2B',wall:'#C29074',roofH:0.3});
+  /* 蜂炮架：木架方格＋成排炮管 */
+  bx(g,0.62,0.08,0.5,'#8A5E36',0.48,0.34,0.18);bx(g,0.62,0.08,0.5,'#8A5E36',0.48,0.86,0.18);
+  [-0.28,0.28].forEach(dx=>[-0.2,0.2].forEach(dz=>cy2(g,0.03,0.03,0.8,'#6B4A2F',0.48+dx,0.5,0.18+dz,{seg:8,noEdge:true})));
+  for(let i=0;i<4;i++)for(let j=0;j<3;j++)
+   cy2(g,0.035,0.035,0.3,j%2?'#C93D3D':'#F6C46E',0.3+i*0.12,0.48+j*0.16,0.4,{seg:8,noEdge:true,rx:Math.PI/2});
+  /* 神轎：轎身＋轎頂＋抬轎槓 */
+  bx(g,0.4,0.3,0.34,'#C93D3D',-0.48,0.42,0.34);roofMass(g,0.52,0.2,0.44,'#E8A04A',-0.48,0.58,0.34,'swallow');
+  [-0.16,0.16].forEach(dx=>{const bar=cy2(g,0.025,0.025,0.85,'#8A5E36',-0.48+dx,0.3,0.34,{seg:8,noEdge:true});bar.rotation.x=Math.PI/2;});
+  lanternRow(g,-0.48,0.82,0.52,3,0.36,'#E4572E');
+  /* 蜂炮火光：橘黃火球＋火星射線 */
+  [[0.1,1.5,0.3],[0.55,1.75,0.1],[0.68,1.35,0.35],[-0.1,1.85,-0.1],[0.35,1.25,0.45]].forEach(([x,y,z],i)=>{
+   sph(g,0.09,i%2?'#FFD23F':'#FF8C1A',x,y,z,{e:i%2?'#B97A12':'#C25E08',shadow:false});
+   for(let k=0;k<4;k++){const ray=bx(g,0.3,0.03,0.03,'#FFD23F',x,y,z,{noEdge:true});ray.rotation.z=k*Math.PI/4+i*0.4;}});
+  signBoard(g,0.62,0.16,'#8F2D12',-0.34,0.98,0.16);},
+ /* 節02 鹿耳門元宵煙火：聖母廟重簷燕尾＋雙塔＋高空煙火球（#D98A2B/#E8A33D/#6294CE） */
+ g=>{bx(g,1.7,0.1,1.1,'#3E4A5C',0,0.05,0);
+  hall(g,{w:1.25,d:0.7,h:0.55,z:-0.16,y0:0.1,doors:5,kind:'swallow',roofC:'#8F4C30',wall:'#E8DCC2',roofH:0.34});
+  hall(g,{w:0.8,d:0.55,h:0.4,z:-0.16,y0:0.98,doors:3,kind:'swallow',roofC:'#8F4C30',wall:'#F1DCB4',roofH:0.28});
+  [-0.72,0.72].forEach(x=>{bx(g,0.24,0.95,0.24,'#C7C0B2',x,0.58,-0.16);
+   roofMass(g,0.36,0.24,0.36,'#8F4C30',x,1.06,-0.16,'swallow');});
+  archWall(g,0.7,0.5,0.16,'#B5523C',0.36,0.42,0,0.1,0.42); /* 廟前牌樓拱門，弧向上 */
+  lanternString(g,-0.8,1.15,0.45,0.8,1.15,0.45,9);
+  /* 煙火：三朵放射球 */
+  [[-0.55,1.95,-0.2,'#FFD23F'],[0.15,2.12,-0.25,'#E84F4F'],[0.68,1.88,-0.15,'#6294CE']].forEach(([x,y,z,c])=>{
+   sph(g,0.08,c,x,y,z,{e:c,shadow:false});
+   for(let k=0;k<6;k++){const ray=bx(g,0.42,0.028,0.028,c,x,y,z,{noEdge:true});ray.rotation.z=k*Math.PI/6;}});
+  stall(g,-0.58,0.38,'#D98A2B',0.15);stall(g,0.58,0.38,'#C93D3D',-0.15);},
+ /* 節03 月津港燈節：河道水面＋拱橋（拱向上）＋橋上燈飾＋岸邊燈籠串（#FFE9A8/#76603D） */
+ g=>{bx(g,1.7,0.1,1.1,'#2E5D6B',0,0.05,0); /* 港道水面 */
+  bx(g,1.7,0.14,0.3,'#CFC6B0',0,0.12,-0.4);bx(g,1.7,0.14,0.3,'#CFC6B0',0,0.12,0.42); /* 兩岸 */
+  /* 拱橋：橋面微拱向上＋欄杆＋橋墩 */
+  for(let i=0;i<7;i++){const t=i/6,x=-0.66+t*1.32,y=0.3+Math.sin(t*Math.PI)*0.34;
+   const seg=bx(g,0.24,0.09,0.42,'#76603D',x,y,0);seg.rotation.z=Math.cos(t*Math.PI)*0.42;
+   bx(g,0.05,0.2,0.05,'#F1DCB4',x,y+0.14,0.18,{noEdge:true});bx(g,0.05,0.2,0.05,'#F1DCB4',x,y+0.14,-0.18,{noEdge:true});
+   sph(g,0.06,i%2?'#FFE9A8':'#E4572E',x,y+0.3,0.18,{e:'#B97A12',shadow:false});}
+  [-0.45,0.45].forEach(x=>bx(g,0.16,0.34,0.36,'#9A8878',x,0.2,0));
+  /* 水上燈飾：浮燈球＋倒影光點 */
+  [[-0.6,0.32],[0,0.36],[0.6,0.32],[-0.3,-0.34],[0.35,-0.34]].forEach(([x,z],i)=>{
+   sph(g,0.09,i%2?'#E88AC0':'#FFE9A8',x,0.2,z,{e:'#B97A12',shadow:false});
+   bx(g,0.2,0.02,0.08,'#7FB2E0',x,0.11,z,{noEdge:true});});
+  lanternString(g,-0.82,1.05,-0.42,0.82,1.05,-0.42,9);
+  tree(g,-0.72,-0.4,0.8,'#2E6B4F');tree(g,0.72,-0.4,0.7,'#3DA764');
+  signBoard(g,0.66,0.16,'#352316',0,0.95,0.5);},
+ /* 節04 龍崎光節空山祭：竹林山丘光影＋光球裝置＋步道燈（#FFD23F/#E84FA0/#3FA7E8/#7B4FD0） */
+ g=>{bx(g,1.7,0.1,1.1,'#263238',0,0.05,0);
+  /* 山丘量體：三座圓丘錯落 */
+  const h1=sph(g,0.62,'#2E5D43',-0.42,0.18,-0.18);h1.scale.y=0.85;
+  const h2=sph(g,0.5,'#35704F',0.42,0.14,-0.22);h2.scale.y=0.9;
+  const h3=sph(g,0.36,'#2E6B4F',0.05,0.1,0.28);h3.scale.y=0.75;
+  /* 竹林：細竹竿＋竹葉球 */
+  [[-0.75,-0.35],[-0.62,-0.1],[-0.2,-0.42],[0.68,-0.38],[0.78,-0.05],[0.55,0.3],[-0.7,0.3]].forEach(([x,z],i)=>{
+   cy2(g,0.02,0.025,1.05,'#5FA85C',x,0.62,z,{seg:6,noEdge:true});
+   sph(g,0.13,'#3DA764',x,1.2+(i%3)*0.1,z,{shadow:false});});
+  /* 光影裝置：彩色光球＋光環 */
+  [[-0.42,0.95,0.05,'#FFD23F'],[0.42,0.85,0.02,'#E84FA0'],[0.05,0.62,0.42,'#3FA7E8'],[-0.05,1.35,-0.2,'#7B4FD0']].forEach(([x,y,z,c])=>{
+   sph(g,0.13,c,x,y,z,{e:c,shadow:false});
+   const ring=bx(g,0.44,0.03,0.03,c,x,y,z,{noEdge:true});ring.rotation.z=0.5;});
+  /* 步道小燈列 */
+  for(let i=0;i<5;i++)sph(g,0.05,i%2?'#FF9A3D':'#FFD23F',-0.6+i*0.3,0.2,0.48,{e:'#B97A12',shadow:false});
+  signBoard(g,0.5,0.34,'#1A1513',0,1.62,0.3);}, /* 空山祭直式燈箱 */
+ /* 節05 普濟燈會：普濟殿廟前燈籠海（#D83A3A/#E84F4F 手繪燈籠） */
+ g=>{bx(g,1.7,0.1,1.1,'#5C4A3A',0,0.05,0);
+  hall(g,{w:1.15,d:0.65,h:0.55,z:-0.22,y0:0.1,doors:3,kind:'swallow',roofC:'#853B3A',wall:'#F1DCB4',roofH:0.34});
+  /* 燈籠海：三排燈籠串高低錯落 */
+  lanternString(g,-0.82,1.28,0.28,0.82,1.28,0.28,9);
+  lanternString(g,-0.82,1.08,0.45,0.82,1.08,0.45,9);
+  lanternString(g,-0.7,1.45,0.08,0.7,1.45,0.08,7);
+  /* 燈籠架柱 */
+  [-0.82,0.82].forEach(x=>cy2(g,0.03,0.035,1.35,'#6B4A2F',x,0.72,0.36,{seg:8,noEdge:true}));
+  /* 大型主燈 */
+  sph(g,0.17,'#D83A3A',0,0.82,0.42,{e:'#8F1F1F',shadow:false});
+  cy2(g,0.05,0.05,0.1,'#FFD23F',0,1.02,0.42,{seg:8,noEdge:true});
+  stall(g,-0.6,0.4,'#D83A3A',0.12);stall(g,0.6,0.4,'#E8A33D',-0.12);
+  lanternRow(g,0,0.72,0.14,5,0.9,'#E84F4F');},
+ /* 節06 新化年貨大街：老街街屋列＋攤位＋紅燈籠串（#E84F4F/#FFD23F） */
+ g=>{bx(g,1.7,0.1,1.1,'#CFC4A8',0,0.05,0);
+  [[-0.56,'#E8E2D4','#979798'],[0,'#F3E9D2','#B5523C'],[0.56,'#E5D3B3','#7E8A8E']].forEach(([x,wall,roofC],i)=>{
+   bx(g,0.52,0.95+i%2*0.14,0.6,wall,x,0.58,-0.24);
+   bx(g,0.44,0.4,0.05,'#3A2A20',x,0.32,0.07,{noEdge:true});
+   awning(g,0.5,i%2?'#C93D3D':'#2E5D43',x,0.62,0.12);
+   signBoard(g,0.4,0.15,i%2?'#C93D3D':'#D9B45C',x,0.92+i%2*0.14,0.08);
+   roofMass(g,0.6,0.2,0.68,roofC,x,1.06+i%2*0.14,-0.24,'hard');});
+  lanternString(g,-0.82,1.35,0.3,0.82,1.35,0.3,9);
+  lanternString(g,-0.82,1.18,0.48,0.82,1.18,0.48,9);
+  stall(g,-0.55,0.38,'#C93D3D',0.1);stall(g,0,0.42,'#E8A33D');stall(g,0.55,0.38,'#2E5D43',-0.1);
+  /* 年貨堆：橘子塔＋禮盒 */
+  [[-0.55,0.62],[0,0.66],[0.55,0.62]].forEach(([x,z])=>{
+   sph(g,0.07,'#FF8C42',x,0.48,z,{shadow:false});sph(g,0.06,'#FF8C42',x+0.09,0.48,z,{shadow:false});
+   sph(g,0.055,'#FFD23F',x+0.04,0.58,z,{shadow:false});});},
+ /* 節07 國際蘭展：玻璃溫室拱頂（弧向上）＋蘭花盆列（#B04FD0/#F0C8F8） */
+ g=>{bx(g,1.7,0.1,1.1,'#DCE8EA',0,0.05,0);
+  bx(g,1.45,0.55,0.85,'#E8E0D0',0,0.38,-0.1);
+  /* 溫室拱頂：半圓筒弧面向上拱＋肋條 */
+  const vault=cy2(g,0.48,0.48,1.45,'#BFE3E8',0,0.66,-0.1,{seg:20,o:0.55});
+  vault.rotation.z=Math.PI/2;vault.scale.z=1;vault.position.y=0.66;
+  for(let i=0;i<5;i++){const rib=bx(g,0.04,0.5,0.95,'#2E8B8B',-0.6+i*0.3,0.82,-0.1,{noEdge:true});rib.rotation.x=0;}
+  archWall(g,0.62,0.62,0.16,'#2E8B8B',0.4,0.54,0,0.1,0.38); /* 入口拱門 */
+  signBoard(g,0.9,0.18,'#8E3FA8',0,0.92,0.42);
+  /* 蘭花盆列：盆＋花梗＋紫粉花球 */
+  [-0.62,-0.32,0.32,0.62].forEach((x,i)=>{
+   cy2(g,0.09,0.07,0.14,'#C8A86B',x,0.17,0.42,{seg:10});
+   cy2(g,0.015,0.015,0.34,'#3DA764',x,0.4,0.42,{seg:6,noEdge:true});
+   sph(g,0.09,i%2?'#F0C8F8':'#B04FD0',x,0.62,0.42,{shadow:false});
+   sph(g,0.06,'#D07BE8',x+0.08,0.54,0.44,{shadow:false});});
+  lanternRow(g,0,1.28,0.3,5,1.1,'#E88AC0');},
+ /* 節08 學甲蜀葵花：蜀葵花田高莖花牆＋步道＋涼亭（#E84F4F/#E86AA0/#C22E3A） */
+ g=>{bx(g,1.7,0.1,1.1,'#7A9A4D',0,0.05,0);
+  bx(g,0.34,0.06,1.1,'#E8DCC2',0,0.13,0); /* 花田步道 */
+  /* 蜀葵花牆：高莖＋沿莖花球（紅粉白） */
+  const cols=['#E84F4F','#E86AA0','#FFFFFF','#C22E3A','#F2A0B5'];
+  [-0.68,-0.45,-0.24,0.24,0.45,0.68].forEach((x,i)=>{
+   [-0.38,-0.08,0.22].forEach((z,j)=>{
+    const h=0.95+((i+j)%3)*0.22;
+    cy2(g,0.018,0.022,h,'#3E7A28',x,0.1+h/2,z,{seg:6,noEdge:true});
+    for(let k=0;k<4;k++)sph(g,0.065,cols[(i+j+k)%5],x+(k%2?0.05:-0.05),0.55+k*0.2+((i+j)%3)*0.08,z,{shadow:false});
+    sph(g,0.09,'#5B8C3E',x,0.28,z,{shadow:false});});});
+  /* 涼亭 */
+  [-0.14,0.14].forEach(dx=>[-0.14,0.14].forEach(dz=>
+   cy2(g,0.025,0.025,0.62,'#8A5E36',dx,0.41,-0.38+dz,{seg:8,noEdge:true})));
+  const cap=cone(g,0.34,0.3,'#B5523C',0,0.88,-0.38,{seg:4,ry:Math.PI/4});edgeOf(cap);
+  signBoard(g,0.66,0.16,'#C22E3A',0,0.72,0.5);
+  lanternString(g,-0.7,1.55,0.42,0.7,1.55,0.42,7);},
+ /* 節09 關廟鳳梨好筍：鳳梨田（鳳梨果＋葉冠）＋竹筍＋攤位（#C89B4A/#607270） */
+ g=>{bx(g,1.7,0.1,1.1,'#8A6C4A',0,0.05,0);
+  bx(g,1.7,0.05,0.34,'#A8B1A1',0,0.12,-0.38); /* 田埂 */
+  const pine=(x,z,s=1)=>{const body=cy2(g,0.09*s,0.11*s,0.24*s,'#C89B4A',x,0.24*s,z,{seg:10});
+   for(let k=0;k<5;k++){const leaf=cone(g,0.045*s,0.24*s,'#3E7A28',x,0.46*s,z,{seg:6});
+    leaf.rotation.z=(k-2)*0.32;leaf.position.x=x+(k-2)*0.035*s;}};
+  [-0.66,-0.4,-0.14,0.14,0.4,0.66].forEach((x,i)=>{pine(x,-0.32,1);pine(x+0.08,-0.02,0.85);});
+  pine(-0.62,0.34,1.25);pine(0.62,0.34,1.25); /* 前景大鳳梨 */
+  /* 竹筍：錐體層紋 */
+  [-0.3,0,0.3].forEach(x=>{const shoot=cone(g,0.11,0.42,'#D8C89A',x,0.31,0.36,{seg:10});edgeOf(shoot);
+   cy2(g,0.085,0.1,0.06,'#A8B1A1',x,0.2,0.36,{seg:10,noEdge:true});});
+  stall(g,0,0.02,'#E8A33D');stall(g,-0.58,-0.28,'#5B8C3E',0.2);
+  signBoard(g,0.8,0.18,'#607270',0,1.02,-0.42);
+  lanternRow(g,0,0.86,0.48,5,1.0,'#FFD23F');},
+ /* 節10 白河蓮花：蓮池水面＋荷葉（向上捲邊）＋蓮花＋涼亭（#717E40/#E88AC0） */
+ g=>{bx(g,1.7,0.1,1.1,'#4E7E8E',0,0.05,0); /* 蓮池 */
+  bx(g,1.7,0.14,0.26,'#CFC4A8',0,0.12,0.44); /* 池岸 */
+  /* 荷葉：扁圓盤＋上捲葉緣球 */
+  [[-0.62,-0.3],[-0.28,-0.05],[0.1,-0.34],[0.48,-0.12],[0.7,0.18],[-0.5,0.22],[0.25,0.2]].forEach(([x,z],i)=>{
+   cy2(g,0.02,0.02,0.3,'#3E7A28',x,0.25,z,{seg:6,noEdge:true});
+   const leaf=cy2(g,0.19,0.13,0.05,i%2?'#717E40':'#5B8C3E',x,0.43,z,{seg:14});
+   sph(g,0.05,'#8FAE5C',x+0.16,0.5,z,{shadow:false});}); /* 葉緣上捲 */
+  /* 蓮花：粉瓣球＋黃蕊 */
+  [[-0.42,0.05],[0.32,-0.28],[0.62,0.3]].forEach(([x,z])=>{
+   cy2(g,0.018,0.018,0.42,'#3E7A28',x,0.31,z,{seg:6,noEdge:true});
+   sph(g,0.1,'#F2A0C0',x,0.58,z,{shadow:false});sph(g,0.055,'#FFD23F',x,0.66,z,{shadow:false});});
+  /* 蓮蓬 */
+  cy2(g,0.07,0.03,0.1,'#717E40',-0.08,0.56,0.28,{seg:10});
+  /* 池畔涼亭 */
+  [-0.12,0.12].forEach(dx=>cy2(g,0.025,0.025,0.55,'#8A5E36',-0.62+dx,0.38,0.44,{seg:8,noEdge:true}));
+  roofMass(g,0.44,0.2,0.36,'#4E6E6A',-0.62,0.68,0.44,'hip');
+  stall(g,0.58,0.42,'#E88AC0',-0.1);
+  signBoard(g,0.66,0.16,'#54553B',0.1,0.95,0.5);},
+ /* 節11 芒果節：芒果樹（果實點綴）＋芒果攤＋旗幟（#E8A33D/#D86A2B/#5B8C3E） */
+ g=>{bx(g,1.7,0.1,1.1,'#A8C686',0,0.05,0);
+  [[-0.52,-0.22,1.15],[0.5,-0.26,1.0],[0.02,-0.38,0.85]].forEach(([x,z,s])=>{
+   tree(g,x,z,s,'#3E7A28');
+   [[-0.18,0.95],[0.15,1.05],[0,0.8],[0.22,0.85],[-0.1,1.15]].forEach(([dx,y],i)=>
+    sph(g,0.065,i%2?'#E8A33D':'#D86A2B',x+dx*s,y*s,z+0.22,{shadow:false}));});
+  stall(g,-0.42,0.36,'#E8A33D',0.1);stall(g,0.42,0.36,'#D86A2B',-0.1);
+  /* 芒果堆 */
+  [-0.42,0.42].forEach(x=>{sph(g,0.08,'#E8A33D',x,0.5,0.56,{shadow:false});
+   sph(g,0.07,'#F6C46E',x+0.11,0.5,0.56,{shadow:false});sph(g,0.06,'#D86A2B',x+0.05,0.6,0.56,{shadow:false});});
+  /* 節慶旗幟串 */
+  lanternString(g,-0.8,1.6,0.3,0.8,1.6,0.3,9);
+  [-0.8,0.8].forEach(x=>{cy2(g,0.025,0.03,1.65,'#8A5E36',x,0.92,0.3,{seg:8,noEdge:true});
+   const flag=bx(g,0.3,0.18,0.02,'#E8A33D',x+(x<0?0.17:-0.17),1.68,0.3,{noEdge:true});flag.rotation.z=x<0?-0.08:0.08;});
+  signBoard(g,0.8,0.18,'#D86A2B',0,1.18,0.48);},
+ /* 節12 七股海鮮節：蚵棚（竹架蚵串）＋漁船＋海鮮攤（#33506B/#E88A2B） */
+ g=>{bx(g,1.7,0.1,1.1,'#3E6E8E',0,0.05,0); /*潟湖水面*/
+  /* 蚵棚：竹架格＋垂吊蚵串 */
+  [-0.62,-0.3,0.02].forEach(x=>[-0.4,-0.08].forEach(z=>
+   cy2(g,0.022,0.022,0.85,'#8A6C4A',x,0.5,z,{seg:6,noEdge:true})));
+  [-0.4,-0.08].forEach(z=>{const beam=cy2(g,0.025,0.025,0.85,'#8A6C4A',-0.3,0.92,z,{seg:6,noEdge:true});beam.rotation.z=Math.PI/2;});
+  for(let i=0;i<4;i++)for(let j=0;j<2;j++){
+   cy2(g,0.008,0.008,0.4,'#5C4A3A',-0.58+i*0.19,0.7,-0.4+j*0.32,{seg:4,noEdge:true});
+   sph(g,0.045,'#D9DEE7',-0.58+i*0.19,0.55,-0.4+j*0.32,{shadow:false});
+   sph(g,0.04,'#B9C4CE',-0.58+i*0.19,0.42,-0.4+j*0.32,{shadow:false});}
+  /* 漁船：船身＋船艙＋桅杆旗 */
+  const hull=bx(g,0.78,0.2,0.34,'#33506B',0.42,0.24,0.18);hull.rotation.z=0.04;
+  const bow=add(g,prismGeo(0.3,0.2,0.34),'#33506B',0.92,0.14,0.18);edgeOf(bow);bow.rotation.y=0;
+  bx(g,0.34,0.26,0.28,'#FDFBF4',0.3,0.47,0.18);roofMass(g,0.44,0.14,0.36,'#E88A2B',0.3,0.6,0.18,'hip');
+  cy2(g,0.02,0.025,0.95,'#8A5E36',0.62,0.75,0.18,{seg:8,noEdge:true});
+  const sail=bx(g,0.26,0.2,0.02,'#E4572E',0.72,1.12,0.18,{noEdge:true});sail.rotation.z=-0.1;
+  bx(g,1.7,0.14,0.26,'#E8DCC2',0,0.12,0.46); /* 漁港岸 */
+  stall(g,-0.5,0.42,'#E88A2B',0.1);stall(g,0.05,0.44,'#2E8B8B');
+  lanternRow(g,0.42,0.92,0.42,4,0.6,'#E4572E');},
+ /* 節13 夏日音樂節將軍吼：戶外舞台＋音響塔＋燈光架＋旗幟（#8E1F1F/#1A1513） */
+ g=>{bx(g,1.7,0.1,1.1,'#3A3534',0,0.05,0);
+  bx(g,1.3,0.22,0.7,'#56463F',0,0.21,-0.14); /* 舞台台 */
+  bx(g,1.3,0.95,0.1,'#1A1513',0,0.8,-0.46); /* 背景幕 */
+  signBoard(g,1.0,0.26,'#8E1F1F',0,1.18,-0.38);
+  /* 頂棚桁架＋燈光 */
+  bx(g,1.5,0.07,0.8,'#263238',0,1.42,-0.14);
+  [-0.68,0.68].forEach(x=>cy2(g,0.03,0.03,1.35,'#565E66',x,0.78,-0.42,{seg:8,noEdge:true}));
+  [-0.45,-0.15,0.15,0.45].forEach((x,i)=>{
+   sph(g,0.07,['#FFD23F','#E84FA0','#3FA7E8','#FF8C42'][i],x,1.32,0.18,{e:'#B97A12',shadow:false});});
+  /* 音響塔 */
+  [-0.72,0.72].forEach(x=>{bx(g,0.24,0.85,0.3,'#1A1513',x,0.55,0.12);
+   [0.35,0.62,0.88].forEach(y=>cy2(g,0.08,0.08,0.04,'#3A3534',x,y,0.29,{seg:12,noEdge:true,rx:Math.PI/2}));});
+  /* 表演者剪影＋吉他 */
+  cy2(g,0.09,0.13,0.42,'#E84F4F',0,0.53,-0.05,{seg:10});sph(g,0.1,'#F6D7B0',0,0.86,-0.05);
+  const guitar=sph(g,0.14,'#E8A33D',0.18,0.52,0.06);guitar.scale.set(1,1.25,0.45);guitar.rotation.z=-0.5;
+  /* 觀眾旗幟＋燈串 */
+  lanternString(g,-0.8,1.62,0.42,0.8,1.62,0.42,9);
+  [-0.45,0,0.45].forEach((x,i)=>{const f=bx(g,0.22,0.14,0.02,['#E84FA0','#FFD23F','#3FA7E8'][i],x,0.62,0.48,{noEdge:true});f.rotation.z=0.12;});},
+ /* 節14 做十六歲：廟埕儀式（廟＋七娘媽亭＋鑽桌腳長桌＋紅龜粿）#C22E3A/#2E8B6B */
+ g=>{bx(g,1.7,0.1,1.1,'#CFC4A8',0,0.05,0); /* 廟埕 */
+  hall(g,{w:1.2,d:0.62,h:0.55,z:-0.24,y0:0.1,doors:3,kind:'swallow',roofC:'#7D333B',wall:'#F1DCB4',roofH:0.34});
+  /* 七娘媽亭：小紙亭雙層簷 */
+  bx(g,0.34,0.4,0.3,'#E84FA0',-0.58,0.32,0.3);
+  roofMass(g,0.46,0.18,0.42,'#C22E3A',-0.58,0.52,0.3,'swallow');
+  bx(g,0.24,0.22,0.22,'#F2D8B0',-0.58,0.78,0.3);
+  roofMass(g,0.36,0.16,0.34,'#E8A33D',-0.58,0.9,0.3,'swallow');
+  /* 鑽桌腳長桌：高桌＋桌下通道 */
+  bx(g,0.72,0.07,0.4,'#8A5E36',0.32,0.62,0.32);
+  [-0.3,0.3].forEach(dx=>[-0.15,0.15].forEach(dz=>
+   cy2(g,0.028,0.028,0.52,'#6B4A2F',0.32+dx,0.36,0.32+dz,{seg:8,noEdge:true})));
+  /* 供品：紅龜粿＋雞酒碗＋花 */
+  [[0.12,'#E84F4F'],[0.32,'#E88AC0'],[0.52,'#E84F4F']].forEach(([x,c])=>{
+   const kueh=sph(g,0.09,c,x,0.7,0.32);kueh.scale.y=0.45;});
+  sph(g,0.06,'#FFD23F',0.32,0.74,0.18,{shadow:false});
+  /* 成年禮少年：站姿小人 */
+  cy2(g,0.08,0.11,0.36,'#2E8B6B',0.32,0.3,0.52,{seg:10});sph(g,0.09,'#F6D7B0',0.32,0.6,0.52);
+  lanternString(g,-0.8,1.3,0.42,0.8,1.3,0.42,9);
+  lanternRow(g,0,0.85,0.1,5,1.0,'#C22E3A');},
+ /* 節15 麻豆文旦節：文旦柚子樹（黃綠大果）＋柚子堆攤（#A09432/#D4C850） */
+ g=>{bx(g,1.7,0.1,1.1,'#9AB86A',0,0.05,0);
+  [[-0.52,-0.24,1.1],[0.5,-0.28,0.95],[0,-0.4,0.8]].forEach(([x,z,s])=>{
+   tree(g,x,z,s,'#4E7A2E');
+   [[-0.2,0.9],[0.16,1.0],[0,0.74],[0.24,0.8],[-0.08,1.12]].forEach(([dx,y],i)=>{
+    const fruit=sph(g,0.085,i%2?'#D4C850':'#E4DC7A',x+dx*s,y*s,z+0.24,{shadow:false});
+    fruit.scale.y=1.15;});}); /* 梨形文旦 */
+  stall(g,-0.42,0.38,'#A09432',0.1);stall(g,0.42,0.38,'#5B8C3E',-0.1);
+  /* 文旦金字塔堆 */
+  [-0.42,0.42].forEach(x=>{[-0.09,0.09].forEach(dx=>{
+    const f=sph(g,0.085,'#D4C850',x+dx,0.52,0.58);f.scale.y=1.15;});
+   const top=sph(g,0.08,'#E4DC7A',x,0.68,0.58);top.scale.y=1.15;});
+  lanternString(g,-0.8,1.55,0.34,0.8,1.55,0.34,9);
+  signBoard(g,0.8,0.18,'#67592B',0,1.2,0.5);},
+ /* 節16 臺南藝術節：劇場（弧形屋頂向上拱＋玻璃幕牆＋海報柱）#6B7E8D/#7FB2E0 */
+ g=>{bx(g,1.7,0.1,1.1,'#C8CDD2',0,0.05,0);
+  bx(g,1.35,0.85,0.8,'#878D9D',0,0.53,-0.12);
+  /* 玻璃幕牆格 */
+  for(let i=0;i<5;i++)for(let j=0;j<3;j++)
+   bx(g,0.2,0.2,0.04,j%2?'#7FB2E0':'#A3B5C3',-0.52+i*0.26,0.32+j*0.27,0.3,{noEdge:true});
+  /* 弧形屋頂：半圓筒向上拱 */
+  const vault=cy2(g,0.52,0.52,1.5,'#6B7E8D',0,0.98,-0.12,{seg:20});
+  vault.rotation.z=Math.PI/2;vault.scale.set(1,1,0.82);
+  archWall(g,0.56,0.6,0.16,'#9A6A52',0.36,0.52,0,0.1,0.36); /* 入口拱 */
+  awning(g,1.1,'#AF7F66',0,0.78,0.42);
+  signBoard(g,0.95,0.2,'#263238',0,1.32,0.34);
+  /* 海報柱＋旗幟 */
+  [-0.68,0.68].forEach((x,i)=>{cy2(g,0.09,0.09,0.85,'#E8E2D2',x,0.53,0.36,{seg:12});
+   bx(g,0.16,0.5,0.03,i?'#E84FA0':'#3FA7E8',x,0.6,0.46,{noEdge:true});
+   cy2(g,0.02,0.025,1.5,'#565E66',x,0.85,0.05,{seg:8,noEdge:true});
+   const f=bx(g,0.26,0.16,0.02,i?'#3FA7E8':'#E84FA0',x+(x<0?0.15:-0.15),1.52,0.05,{noEdge:true});f.rotation.z=x<0?-0.08:0.08;});
+  lanternRow(g,0,1.62,0.42,5,1.1,'#FFD23F');},
+ /* 節17 關子嶺溫泉：溫泉旅館＋露天湯池蒸氣＋泥漿溫泉（#E8B98F/#8F4C30） */
+ g=>{bx(g,1.7,0.1,1.1,'#7A9A6A',0,0.05,0);
+  /* 旅館：雙層木造＋歇山頂 */
+  bx(g,1.05,0.85,0.62,'#E8DCC2',-0.28,0.53,-0.22);
+  for(let i=0;i<4;i++)bx(g,0.16,0.22,0.04,'#33566B',-0.66+i*0.26,0.72,0.11,{noEdge:true});
+  bx(g,0.9,0.06,0.2,'#8A5E36',-0.28,0.48,0.16); /* 陽台 */
+  roofMass(g,1.25,0.34,0.8,'#8F4C30',-0.28,0.98,-0.22,'hip');
+  signBoard(g,0.5,0.16,'#8F4C30',-0.28,0.32,0.14);
+  /* 露天湯池：石圍＋乳白泉水＋蒸氣球 */
+  cy2(g,0.34,0.38,0.24,'#9A958A',0.52,0.22,0.22,{seg:14});
+  cy2(g,0.28,0.28,0.06,'#BFE3E8',0.52,0.36,0.22,{seg:14,noEdge:true});
+  [[0.42,0.55],[0.6,0.68],[0.5,0.82]].forEach(([x,y],i)=>
+   sph(g,0.09+i*0.02,'#FFFFFF',x,y,0.22,{o:0.75,shadow:false}));
+  /* 泥漿溫泉小池＋竹籬 */
+  cy2(g,0.2,0.23,0.18,'#8A6C4A',0.62,0.19,-0.34,{seg:12});
+  cy2(g,0.15,0.15,0.05,'#C9A876',0.62,0.3,-0.34,{seg:12,noEdge:true});
+  for(let i=0;i<6;i++)cy2(g,0.02,0.02,0.5,'#C8A86B',-0.72+i*0.14,0.35,0.48,{seg:6,noEdge:true});
+  tree(g,-0.74,-0.36,0.85,'#2E6B4F');tree(g,0.78,0.42,0.7,'#3DA764');
+  lanternRow(g,-0.28,1.42,0.2,4,0.8,'#D83A3A');},
+ /* 節18 東山咖啡節：咖啡樹（紅果）＋咖啡攤＋烘豆機（#E03A24/#C1271B/#3E7A28） */
+ g=>{bx(g,1.7,0.1,1.1,'#8FAE5C',0,0.05,0);
+  [[-0.55,-0.26,1.0],[0.52,-0.3,0.9],[0,-0.42,0.78]].forEach(([x,z,s])=>{
+   tree(g,x,z,s,'#2E6B2E');
+   [[-0.18,0.88],[0.15,0.98],[0,0.72],[0.22,0.8],[-0.08,1.08],[0.08,0.62]].forEach(([dx,y],i)=>
+    sph(g,0.05,i%2?'#E03A24':'#C1271B',x+dx*s,y*s,z+0.24,{shadow:false}));}); /* 咖啡紅果 */
+  stall(g,-0.44,0.36,'#7F2414',0.1);stall(g,0.44,0.36,'#C1271B',-0.1);
+  /* 烘豆機：滾筒＋煙囪＋豆袋 */
+  cy2(g,0.16,0.16,0.3,'#565E66',0,0.42,0.42,{seg:14,rz:Math.PI/2});
+  bx(g,0.3,0.2,0.26,'#3A3534',0,0.2,0.42);
+  cy2(g,0.04,0.04,0.4,'#878D9D',0.14,0.78,0.42,{seg:8,noEdge:true});
+  sph(g,0.07,'#FFFFFF',0.14,1.04,0.42,{o:0.8,shadow:false});
+  [-0.44,0.44].forEach(x=>{const sack=sph(g,0.13,'#C8A86B',x,0.24,0.6);sack.scale.y=0.85;
+   sph(g,0.08,'#5C3A21',x,0.34,0.6,{shadow:false});}); /* 咖啡豆袋 */
+  lanternString(g,-0.8,1.5,0.32,0.8,1.5,0.32,9);
+  signBoard(g,0.8,0.18,'#7F2414',0,1.16,0.5);},
+ /* 節19 鯤鯓王平安鹽祭：鹽山（白錐體）＋王爺廟＋鹽祭旗幟（#EDEEF0/#C9D3DC） */
+ g=>{bx(g,1.7,0.1,1.1,'#D8D2C4',0,0.05,0);
+  hall(g,{w:0.95,d:0.6,h:0.52,x:0.36,z:-0.24,y0:0.1,doors:3,kind:'swallow',roofC:'#7D333B',wall:'#F1DCB4',roofH:0.3});
+  /* 鹽山：大白錐＋小鹽堆＋鹽田格 */
+  const salt=cone(g,0.46,0.95,'#F4F6F8',-0.44,0.58,-0.14,{seg:20});edgeOf(salt);
+  const salt2=cone(g,0.26,0.5,'#EDEEF0',-0.72,0.35,0.28,{seg:16});edgeOf(salt2);
+  sph(g,0.06,'#FFD23F',-0.44,1.12,-0.14,{e:'#B97A12',shadow:false}); /* 鹽山頂祭燈 */
+  for(let i=0;i<3;i++)bx(g,0.4,0.04,0.26,i%2?'#C9D3DC':'#EDEEF0',-0.55+i*0.44,0.12,0.44,{noEdge:true}); /* 鹽田水格 */
+  /* 平安鹽袋堆＋祭桌 */
+  [[0.18,0.42],[0.38,0.46],[0.28,0.34]].forEach(([x,z])=>{
+   const bag=sph(g,0.11,'#FFFFFF',x,0.22,z);bag.scale.y=0.8;});
+  bx(g,0.56,0.07,0.32,'#8A5E36',0.62,0.5,0.36);
+  [-0.22,0.22].forEach(dx=>cy2(g,0.025,0.025,0.42,'#6B4A2F',0.62+dx,0.3,0.36,{seg:8,noEdge:true}));
+  lanternRow(g,0.62,0.66,0.36,3,0.36,'#E4572E');
+  /* 王爺旗幟列 */
+  [-0.05,0.3,0.58].forEach((x,i)=>{
+   cy2(g,0.022,0.028,1.45,'#8A5E36',x,0.82,0.08,{seg:8,noEdge:true});
+   const f=bx(g,0.28,0.34,0.02,['#C22E3A','#FFD23F','#2E5D43'][i],x+0.16,1.32,0.08,{noEdge:true});f.rotation.z=-0.06;});
+  signBoard(g,0.66,0.16,'#5D5855',0.36,0.98,0.12);},
+ /* 節20 德元埤荷蘭村跨年：荷蘭風車（四葉片）＋埤塘＋跨年煙火（#FFD23F/#E84F4F/#3FA7E8） */
+ g=>{bx(g,1.7,0.1,1.1,'#7FB2E0',0,0.05,0.18); /* 德元埤水面 */
+  bx(g,1.7,0.16,0.55,'#8FAE5C',0,0.13,-0.3); /* 埤岸草地 */
+  /* 風車塔身：上窄下寬圓塔＋尖頂 */
+  cy2(g,0.24,0.36,1.15,'#E8DCC2',-0.38,0.72,-0.28,{seg:14});
+  const cap=cone(g,0.34,0.42,'#8F4C30',-0.38,1.5,-0.28,{seg:14});edgeOf(cap);
+  bx(g,0.2,0.34,0.05,'#6B4A2F',-0.38,0.36,0.06,{noEdge:true});
+  bx(g,0.16,0.2,0.05,'#33566B',-0.38,0.95,0.0,{noEdge:true});
+  /* 四葉片：交叉長臂＋帆布面 */
+  for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/7;
+   const arm=bx(g,0.07,0.78,0.04,'#8A5E36',-0.38+Math.sin(a)*0.36,1.42+Math.cos(a)*0.36,0.02,{noEdge:true});
+   arm.rotation.z=-a;
+   const sail=bx(g,0.2,0.6,0.02,'#FFF6E0',-0.38+Math.sin(a)*0.42+Math.cos(a)*0.12,1.42+Math.cos(a)*0.42-Math.sin(a)*0.12,0.02,{noEdge:true});
+   sail.rotation.z=-a;}
+  sph(g,0.09,'#C93D3D',-0.38,1.42,0.06,{shadow:false}); /* 葉片軸心 */
+  /* 荷蘭小屋＋鬱金香花田 */
+  bx(g,0.5,0.42,0.42,'#B5523C',0.48,0.36,-0.3);
+  roofMass(g,0.62,0.3,0.52,'#5C4A3A',0.48,0.58,-0.3,'hard');
+  const tulips=['#E84F4F','#FFD23F','#E88AC0','#FF8C42'];
+  for(let i=0;i<6;i++){const x=0.12+i*0.13;
+   cy2(g,0.012,0.012,0.24,'#3E7A28',x,0.3,0.02,{seg:5,noEdge:true});
+   sph(g,0.05,tulips[i%4],x,0.46,0.02,{shadow:false});}
+  /* 跨年煙火＋倒數燈串 */
+  [[0.55,1.85,-0.2,'#FFD23F'],[0.05,2.05,-0.3,'#E84F4F']].forEach(([x,y,z,c])=>{
+   sph(g,0.07,c,x,y,z,{e:c,shadow:false});
+   for(let k=0;k<6;k++){const ray=bx(g,0.38,0.026,0.026,c,x,y,z,{noEdge:true});ray.rotation.z=k*Math.PI/6;}});
+  lanternString(g,-0.8,1.15,0.44,0.8,1.15,0.44,9);
+  stall(g,0.55,0.4,'#3FA7E8',-0.1);},
+];
+
+function buildFestivalSite(s){
+ const g=new THREE.Group();g.position.set(s.x,GY,s.z);g.rotation.y=(s.col-2)*0.05;
+ const baseC=style==='cute'?'#FDE9A8':style==='block'?'#7DB8E8':style==='toy'?'#F6C46E':'#E7DCC4';
+ bx(g,1.86,0.1,1.55,baseC,0,0.05,0);
+ if(style==='block'){for(let i=-2;i<=2;i++)cy2(g,0.08,0.08,0.09,baseC,i*0.38,0.15,0.68,{seg:10,noEdge:true});}
+ FESTIVAL_BUILD[s.no-1](g);
+ tree(g,-0.98,-0.55,0.62);tree(g,0.98,-0.55,0.55,'#5FA85C');
+ const badge=labelSprite(String(s.no).padStart(2,'0'),null,0.34,'#E4572E','#FFFFFF');
+ badge.position.set(-0.78,0.42,0.82);badge.raycast=()=>{};g.add(badge);
+ return g;}
+
+function buildSite(s){return s.island==='history'?buildHistorySite(s):s.island==='dining'?buildFoodSite(s):s.island==='modern'?buildModernSite(s):s.island==='contemporary'?buildContempSite(s):s.island==='festival'?buildFestivalSite(s):buildSiteBoard(s);}
 const CLOTH=['#E4572E','#18A6F0','#3DA764','#F6C46E','#7B5EA7','#E8A04A','#2E9E6B','#C8553D'];
 const SKIN=['#F2C49B','#E8B088','#D99A6C','#C68642'];
 function personMesh(i,big=false,pose='stand'){const g=new THREE.Group();const c=CLOTH[i%CLOTH.length];
@@ -1875,7 +2241,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
     guideOn?'導覽小人已出現：戴斗笠、穿鹽田白圍裙、手持虱目魚，陪你走五島；點建築會走到作品前站好。':'導覽小人已休息。',
     guideOn?'The guide joins your walk in a bamboo hat and salt-field white apron, holding a milkfish.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v13：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），九艘具名台南船（戎克船/紅頭船/漁船/鹽筏/燈船/帆船/渡輪/蚵棚船/生態船）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10時光古蹟島18棟、v11第1批美食市場島20棟、v12第2批現代島20棟、v13第3批當代島27棟照描圖紙描摹線重做真量體（台基+深度牆體+屋頂剖面+開口節奏+標誌特徵+邊框描邊+滴管色票），節慶島20件依序重做中。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v13: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 History 18, v11 batch 1 Food 20 v12 batch 2 Modern 20 and v13 batch 3 Contemporary 27 rebuilt as true volumes traced from photos (arches and eaves sweep up); the Festival 20 follow. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and nine named Tainan boats (junk, red-head, fishing, salt raft, lantern, sail, ferry, oyster and eco boats) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v14：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），九艘具名台南船（戎克船/紅頭船/漁船/鹽筏/燈船/帆船/渡輪/蚵棚船/生態船）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10時光古蹟島18棟、v11第1批美食市場島20棟、v12第2批現代島20棟、v13第3批當代島27棟、v14第4批節慶島20件照描圖紙描摹線重做真量體（台基+深度牆體+屋頂剖面+開口節奏+標誌特徵+邊框描邊+滴管色票），105件全數真量體完成。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v14: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 History 18, v11 batch 1 Food 20 v12 batch 2 Modern 20 v13 batch 3 Contemporary 27 and v14 batch 4 Festival 20 rebuilt as true volumes traced from photos (arches and eaves sweep up); all 105 sites are now true volumes. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and nine named Tainan boats (junk, red-head, fishing, salt raft, lantern, sail, ferry, oyster and eco boats) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
@@ -2040,7 +2406,7 @@ document.getElementById('loading').style.display='none';
 window.__tc={sites,bridges:BRIDGES,people,shorePeople,stairPeople,flagSprites,stairAngles,terraces:TERRACES,cars,boats,select,THREE,scene,camera,
  get style(){return style},setStyle(k){document.querySelector(`#styles button[data-style="${k}"]`)?.click();}};
 window.__sites=sites;window.__bridges=BRIDGES;
-</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月20日 · 台南建築島 v13 First launched: December 20, 2026 · Tainan Architecture Island v10"><span>最初上架：西元2026年12月20日 · v13</span><span lang="en">First launched: December 20, 2026 · v13</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}
+</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月20日 · 台南建築島 v14 First launched: December 20, 2026 · Tainan Architecture Island v10"><span>最初上架：西元2026年12月20日 · v14</span><span lang="en">First launched: December 20, 2026 · v14</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}
 body.ui-collapsed div.first-launch-badge{display:flex!important}
 @media(max-width:640px){body:not(.ui-collapsed) div.first-launch-badge{display:none!important}div.first-launch-badge{bottom:calc(8px + env(safe-area-inset-bottom))!important}}
 body.card-open div.first-launch-badge,body:has(#info[style*="block"]) div.first-launch-badge,body:has(#sheet[style*="block"]) div.first-launch-badge{display:none!important}</style><script>(function(){var d=document.getElementById('dock');if(!d||!window.ResizeObserver)return;function set(){document.documentElement.style.setProperty('--dockH',(d.offsetParent?d.offsetHeight:0)+'px');}new ResizeObserver(set).observe(d);set();})();</script><script>
