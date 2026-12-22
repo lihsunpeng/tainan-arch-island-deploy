@@ -77,7 +77,7 @@ body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,bod
 <canvas id="cv"></canvas>
 <div id="loading">台南建築島 3D 載入中…<br>Loading Tainan Architecture Island 3D…</div>
 <div class="bar" id="top">
- <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v14</span></span>
+ <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v15</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -287,7 +287,15 @@ const BOAT_DEFS=[
  {name:'台江號',type:'ferry',kind:'渡輪',phrase:'台江國家公園到了',c:'#2E9E6B'},
  {name:'府城號',type:'redhead',kind:'紅頭船',phrase:'府城海口出航囉',c:'#C0392B'},
  {name:'七股號',type:'oyster',kind:'蚵棚船',phrase:'七股蚵仔最新鮮',c:'#3DA764'},
- {name:'黑面琵鷺號',type:'eco',kind:'生態導覽船',phrase:'黑面琵鷺來了！',c:'#1E7A4E'}];
+ {name:'黑面琵鷺號',type:'eco',kind:'生態導覽船',phrase:'黑面琵鷺來了！',c:'#1E7A4E'},
+ /* v15 立勛勾選7艘歷史船（透明描圖紙蓋原圖描摹，trace 對照 tainan-ships-check） */
+ {name:'Batavia 號',type:'voc',kind:'荷蘭VOC大船',phrase:'1624 大員港到了',c:'#E4572E'},
+ {name:'台灣成功號',type:'dagong',kind:'明鄭大熕船',phrase:'1661 鹿耳門進港！',c:'#C0392B'},
+ {name:'快哨號',type:'kuaishao',kind:'明鄭快哨船',phrase:'十六槳快快划！',c:'#8A5E36'},
+ {name:'善字號',type:'tongansuo',kind:'清朝同安梭戰船',phrase:'台灣水師巡哨中',c:'#1565C0'},
+ {name:'趕繒號',type:'ganzeng',kind:'清朝趕繒白底船',phrase:'花屁股船尾好亮',c:'#2E9E6B'},
+ {name:'紅頭號',type:'redhead2',kind:'人民紅頭戎克船',phrase:'紅頭凸眼出海囉',c:'#D84315'},
+ {name:'艋舺號',type:'mengjia',kind:'艋舺獨木舟',phrase:'划進台江內海',c:'#6E4A2A'}];
 const BOAT_NAMES=BOAT_DEFS.map(b=>b.name);
 
 
@@ -1715,6 +1723,72 @@ function boatMesh(i){const def=BOAT_DEFS[i%BOAT_DEFS.length],g=new THREE.Group()
   cyl(g,0.17,0.13,0.24,'#C98F5A',0.62,0.38,0.16,{seg:10});cyl(g,0.15,0.11,0.2,'#C98F5A',0.62,0.36,-0.2,{seg:10});
   const pole=cyl(g,0.022,0.022,1.4,WOOD,-0.7,0.6,0.3,{seg:6});pole.rotation.z=-0.5;
   crew([[-0.55,0,'stand'],[0.35,0,'sit']]);
+ }else if(def.type==='voc'){ /* Batavia VOC：三桅方帆、高尾樓、砲窗列、斜桅（描摹03） */
+  hull(2.05,0.62,'#5C3A21','#A9713F');
+  box(g,0.55,0.62,0.56,'#7A4A26',-0.78,0.62,0);box(g,0.6,0.09,0.6,'#C0392B',-0.78,0.97,0);
+  windows(g,0.42,0.72,0.29,3,'#F6C46E');windows(g,0.42,0.72,-0.29,3,'#F6C46E');
+  for(let k=0;k<5;k++){box(g,0.11,0.11,0.04,'#263238',-0.45+k*0.3,0.2,0.32,{shadow:false});
+   box(g,0.11,0.11,0.04,'#263238',-0.45+k*0.3,0.2,-0.32,{shadow:false});}
+  const bow=cyl(g,0.025,0.035,0.95,WOOD,1.32,0.62,0,{seg:8});bow.rotation.z=-1.05;
+  [[0.62,1.55],[0.02,1.8],[-0.62,1.35]].forEach(([x,h],mi)=>{mast(x,h);
+   [0.52,0.86,1.18].forEach((yy,k)=>{if(yy<h){const w=0.78-k*0.16;
+    box(g,0.035,0.3,w,'#FFF6E0',x,0.34+yy,0,{shadow:false});
+    cyl(g,0.015,0.015,w+0.08,WOOD,x,0.5+yy,0,{rx:Math.PI/2,seg:6,shadow:false});}});});
+  box(g,0.34,0.07,0.02,'#E4572E',0.02,2.22,0,{shadow:false});box(g,0.34,0.07,0.02,'#FFFFFF',0.02,2.15,0,{shadow:false});
+  box(g,0.34,0.07,0.02,'#1565C0',0.02,2.08,0,{shadow:false});
+  crew([[0.85,0.12,'wave'],[-0.78,0,'stand'],[0.25,-0.18,'stand']]);
+ }else if(def.type==='dagong'){ /* 大熕船：三桅硬帆、船眼、砲、翹尾樓（描摹04） */
+  hull(1.95,0.6,'#7A3B22','#C9A86A');
+  const st=box(g,0.5,0.5,0.54,'#8A4B2A',-0.8,0.58,0);st.rotation.z=0.28;
+  roof(g,0.62,0.24,0.64,'#4E6E6A',-0.82,0.86,0);
+  [0.31,-0.31].forEach(z=>{sph(g,0.1,'#FFFFFF',0.92,0.42,z,{shadow:false});
+   sph(g,0.05,'#263238',0.99,0.42,z*1.06,{shadow:false});});
+  for(let k=0;k<3;k++){const cn=cyl(g,0.045,0.06,0.34,'#263238',-0.1+k*0.38,0.44,0.3,{seg:8});cn.rotation.x=Math.PI/2.3;
+   const cn2=cyl(g,0.045,0.06,0.34,'#263238',-0.1+k*0.38,0.44,-0.3,{seg:8});cn2.rotation.x=-Math.PI/2.3;}
+  battenSail(0.55,'#D9B45C',4);battenSail(-0.08,'#E8C97A',5);battenSail(-0.62,'#D9B45C',3);
+  lantern(1.02,0.72,0);crew([[0.8,-0.1,'wave'],[-0.35,0.15,'stand']]);
+ }else if(def.type==='kuaishao'){ /* 快哨船：細長船身、十六槳、小硬帆（描摹06） */
+  hull(2.0,0.42,'#8A5E36','#E8C9A0');
+  for(let k=0;k<8;k++){const x=-0.78+k*0.22;
+   [1,-1].forEach(sd=>{const o=cyl(g,0.014,0.014,0.62,WOOD,x,0.3,sd*0.42,{seg:6,shadow:false});
+    o.rotation.x=sd*1.15;o.rotation.z=0.25;});}
+  battenSail(0.15,'#E8C97A',3);
+  box(g,0.4,0.24,0.36,CREAM,-0.68,0.46,0);lantern(0.95,0.6,0);
+  crew([[0.7,0,'wave'],[-0.25,0.08,'sit'],[-0.25,-0.12,'sit'],[0.25,0,'sit']]);
+ }else if(def.type==='tongansuo'){ /* 同安梭：梭形兩頭尖、雙硬帆（描摹07） */
+  hull(1.9,0.5,'#5C4A32','#E8C9A0');
+  const tail=cone(g,0.26,0.62,'#5C4A32',-1.18,0.16,0,{rz:Math.PI/2,seg:4});
+  box(g,1.7,0.09,0.54,'#1565C0',0,0.3,0,{shadow:false});
+  battenSail(0.42,'#E8C97A',4);battenSail(-0.38,'#D9B45C',4);
+  box(g,0.44,0.3,0.42,CREAM,-0.72,0.5,0);lantern(0.98,0.66,0,'#1565C0');
+  crew([[0.72,0.1,'wave'],[-0.1,-0.14,'stand']]);
+ }else if(def.type==='ganzeng'){ /* 趕繒白底船：白底、花屁股彩繪船尾、雙硬帆（描摹08） */
+  hull(1.85,0.56,'#6E4A2A','#E8C9A0');
+  box(g,1.8,0.14,0.58,'#FFFFFF',0,0.1,0,{shadow:false});
+  const flower=box(g,0.34,0.52,0.56,'#2E9E6B',-0.92,0.5,0);flower.rotation.z=0.35;
+  ['#E4572E','#F6C46E','#18A6F0','#C0392B'].forEach((fc,k)=>
+   sph(g,0.07,fc,-1.02,0.38+k*0.14,(k%2?0.16:-0.16),{shadow:false}));
+  battenSail(0.38,'#E8C97A',5);battenSail(-0.42,'#D9B45C',4);
+  crew([[0.72,-0.1,'wave'],[-0.15,0.14,'sit']]);
+ }else if(def.type==='redhead2'){ /* 紅頭戎克：紅船頭凸眼、硬帆、翹尾（描摹10） */
+  hull(1.8,0.56,'#7A4A26','#C9A86A');
+  box(g,0.4,0.44,0.54,'#C0392B',0.82,0.46,0);
+  [0.28,-0.28].forEach(z=>{sph(g,0.11,'#FFFFFF',0.94,0.52,z,{shadow:false});
+   sph(g,0.055,'#263238',1.02,0.52,z*1.05,{shadow:false});});
+  const st2=box(g,0.44,0.4,0.5,'#8A4B2A',-0.84,0.5,0);st2.rotation.z=0.45;
+  battenSail(0.05,'#D9B45C',5);lantern(-0.95,0.85,0);
+  box(g,0.46,0.3,0.44,CREAM,-0.52,0.52,0);
+  crew([[0.5,0.12,'stand'],[-0.25,-0.14,'sit']]);
+ }else if(def.type==='mengjia'){ /* 艋舺獨木舟：整木鑿成細長舟、划槳人（描摹14） */
+  const dug=cyl(g,0.2,0.14,2.1,'#6E4A2A',0,0.2,0,{rz:Math.PI/2,seg:12});dug.scale.set(1,1,0.75);
+  box(g,1.9,0.07,0.3,'#8A5E36',0,0.34,0,{shadow:false});
+  cone(g,0.15,0.5,'#6E4A2A',1.28,0.24,0,{rz:-Math.PI/2,seg:10});
+  cone(g,0.15,0.5,'#6E4A2A',-1.28,0.24,0,{rz:Math.PI/2,seg:10});
+  [-0.55,0,0.55].forEach((x,k)=>{[1,-1].forEach(sd=>{
+   const o=cyl(g,0.014,0.014,0.55,WOOD,x,0.34,sd*0.34,{seg:6,shadow:false});
+   o.rotation.x=sd*1.2;o.rotation.z=0.3;});});
+  cyl(g,0.15,0.11,0.2,'#C98F5A',-0.85,0.42,0,{seg:10});
+  crew([[0.85,0,'wave'],[0.1,0,'sit'],[-0.45,0,'sit']]);
  }else{ /* 黑面琵鷺生態導覽船：綠棚、乘客、船頭琵鷺 */
   hull(1.6,0.58,'#1E7A4E','#EAF6EC');
   [[-0.55,0.24],[-0.55,-0.24],[0.35,0.24],[0.35,-0.24]].forEach(([x,z])=>cyl(g,0.028,0.028,0.66,'#5C6B73',x,0.7,z,{seg:8}));
@@ -1729,7 +1803,7 @@ function boatMesh(i){const def=BOAT_DEFS[i%BOAT_DEFS.length],g=new THREE.Group()
  }
  g.scale.setScalar(1.25); /* 船身放大總覽可辨，軌跡安全距離另驗 */
  const bf=speechFlag(def.name+'｜'+def.phrase,c,'pennant');
- bf.scale.set(1.95,0.64,1);bf.position.set(0,1.72,0);g.add(bf);
+ bf.scale.set(1.95,0.64,1);bf.position.set(0,def.type==='voc'?2.55:1.72,0);g.add(bf);
  g.userData={flag:bf,boatName:def.name,boatKind:def.kind,boatPhrase:def.phrase};
  return g;}
 /* 四層階梯平台環島（2026-12-22 立勛補令）：每子島至少四層平台環島，
@@ -1965,8 +2039,11 @@ function buildAll(){if(world){scene.remove(world);
     改三條外圈超橢圓(n=3,中心z+0.6)繞群島外側：內圈船心距平台外緣>=3.21、
     距白浪外緣(rf1.60+0.13)>=2.07、距階梯碼頭>=1.94、距橋面線>=9.16；
     船放大1.25倍後半對角約1.35，保守扣除仍距平台>=1.86、距白浪>=0.74，不撞島不穿橋；同圈同速不互撞。 */
- for(let i=0;i<9;i++){const m=boatMesh(i);
-  m.userData={...m.userData,type:'boat',idx:i,ph:i/9*Math.PI*2,sp:0.011+(i%3)*0.003,rx:22.6+(i%3)*1.3,rz:20.0+(i%3)*1.1,cz:0.6}; /* 保留船旗 flag */
+ /* v15 共16艘（原9+勾選歷史7）：三圈同圈同速、相位依圈內艘數均分不互撞，航線同v9外圈不撞島 */
+ const ringCount=[0,0,0],ringIdx=[0,0,0];
+ for(let i=0;i<16;i++)ringCount[i%3]++;
+ for(let i=0;i<16;i++){const m=boatMesh(i),ring=i%3;
+  m.userData={...m.userData,type:'boat',idx:i,ph:(ringIdx[ring]++/ringCount[ring])*Math.PI*2+ring*0.7,sp:0.011+ring*0.003,rx:22.6+ring*1.3,rz:20.0+ring*1.1,cz:0.6};
   boats.push(m);world.add(m);}
  /* 岸邊生活感小人＋對話框旗幟（2026-12-22 立勛補令）：每島8人坐/玩/釣/聊/揮手，4面雲朵對話框 */
  const SHORE_TXT={history:['安平夕照好美！','赤崁樓散步去','海風吹來真舒服','古堡邊看海'],
@@ -2241,7 +2318,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
     guideOn?'導覽小人已出現：戴斗笠、穿鹽田白圍裙、手持虱目魚，陪你走五島；點建築會走到作品前站好。':'導覽小人已休息。',
     guideOn?'The guide joins your walk in a bamboo hat and salt-field white apron, holding a milkfish.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v14：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），九艘具名台南船（戎克船/紅頭船/漁船/鹽筏/燈船/帆船/渡輪/蚵棚船/生態船）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10時光古蹟島18棟、v11第1批美食市場島20棟、v12第2批現代島20棟、v13第3批當代島27棟、v14第4批節慶島20件照描圖紙描摹線重做真量體（台基+深度牆體+屋頂剖面+開口節奏+標誌特徵+邊框描邊+滴管色票），105件全數真量體完成。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v14: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 History 18, v11 batch 1 Food 20 v12 batch 2 Modern 20 v13 batch 3 Contemporary 27 and v14 batch 4 Festival 20 rebuilt as true volumes traced from photos (arches and eaves sweep up); all 105 sites are now true volumes. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and nine named Tainan boats (junk, red-head, fishing, salt raft, lantern, sail, ferry, oyster and eco boats) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v15：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），十六艘具名台南船（原九艘在地船＋立勛勾選七艘歷史船：Batavia VOC大船/台灣成功號大熕船/快哨號/善字號同安梭/趕繒號/紅頭號/艋舺號，照透明描圖紙描摹線建模）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10時光古蹟島18棟、v11第1批美食市場島20棟、v12第2批現代島20棟、v13第3批當代島27棟、v14第4批節慶島20件照描圖紙描摹線重做真量體（台基+深度牆體+屋頂剖面+開口節奏+標誌特徵+邊框描邊+滴管色票），105件全數真量體完成。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v15: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 History 18, v11 batch 1 Food 20 v12 batch 2 Modern 20 v13 batch 3 Contemporary 27 and v14 batch 4 Festival 20 rebuilt as true volumes traced from photos (arches and eaves sweep up); all 105 sites are now true volumes. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and sixteen named Tainan boats (nine local boats plus seven historical boats chosen by Lihsun: Batavia VOC ship, Taiwan Chenggong dagong ship, kuaishao, Shanzih tongansuo warship, ganzeng, red-head junk and mengjia dugout canoe, modelled from transparent tracing-paper outlines) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
@@ -2406,7 +2483,7 @@ document.getElementById('loading').style.display='none';
 window.__tc={sites,bridges:BRIDGES,people,shorePeople,stairPeople,flagSprites,stairAngles,terraces:TERRACES,cars,boats,select,THREE,scene,camera,
  get style(){return style},setStyle(k){document.querySelector(`#styles button[data-style="${k}"]`)?.click();}};
 window.__sites=sites;window.__bridges=BRIDGES;
-</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月20日 · 台南建築島 v14 First launched: December 20, 2026 · Tainan Architecture Island v10"><span>最初上架：西元2026年12月20日 · v14</span><span lang="en">First launched: December 20, 2026 · v14</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}
+</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月20日 · 台南建築島 v15 First launched: December 20, 2026 · Tainan Architecture Island v10"><span>最初上架：西元2026年12月20日 · v15</span><span lang="en">First launched: December 20, 2026 · v15</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}
 body.ui-collapsed div.first-launch-badge{display:flex!important}
 @media(max-width:640px){body:not(.ui-collapsed) div.first-launch-badge{display:none!important}div.first-launch-badge{bottom:calc(8px + env(safe-area-inset-bottom))!important}}
 body.card-open div.first-launch-badge,body:has(#info[style*="block"]) div.first-launch-badge,body:has(#sheet[style*="block"]) div.first-launch-badge{display:none!important}</style><script>(function(){var d=document.getElementById('dock');if(!d||!window.ResizeObserver)return;function set(){document.documentElement.style.setProperty('--dockH',(d.offsetParent?d.offsetHeight:0)+'px');}new ResizeObserver(set).observe(d);set();})();</script><script>
