@@ -77,7 +77,7 @@ body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,bod
 <canvas id="cv"></canvas>
 <div id="loading">台南建築島 3D 載入中…<br>Loading Tainan Architecture Island 3D…</div>
 <div class="bar" id="top">
- <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v8</span></span>
+ <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v9</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -247,13 +247,17 @@ function speechFlag(text,accent='#E4572E',kind='cloud'){const cv=document.create
  function draw(text){g.clearRect(0,0,512,168);
  if(kind==='pennant'){
   g.fillStyle='#8A5E36';g.fillRect(26,8,10,152);
-  g.beginPath();g.moveTo(36,18);g.quadraticCurveTo(180,2,320,22);g.quadraticCurveTo(420,36,492,20);
-  g.quadraticCurveTo(420,62,320,78);g.quadraticCurveTo(180,96,36,84);g.closePath();
+  g.beginPath();g.moveTo(36,14);g.quadraticCurveTo(180,0,320,18);g.quadraticCurveTo(420,30,492,14);
+  g.quadraticCurveTo(420,74,320,92);g.quadraticCurveTo(180,108,36,98);g.closePath();
   g.fillStyle=accent;g.fill();g.lineWidth=5;g.strokeStyle='#26323855';g.stroke();
   g.fillStyle='#FFFFFF';g.textAlign='center';g.textBaseline='middle';
-  let fs=54;g.font=`900 ${fs}px "Noto Sans TC",sans-serif`;
-  while(g.measureText(text).width>400&&fs>28){fs-=3;g.font=`900 ${fs}px "Noto Sans TC",sans-serif`;}
-  g.fillText(text,272,50);
+  const parts=text.split('｜'); /* 船旗雙行：船名＋在地語句 */
+  let fs=52;g.font=`900 ${fs}px "Noto Sans TC",sans-serif`;
+  while(g.measureText(parts[0]).width>400&&fs>28){fs-=3;g.font=`900 ${fs}px "Noto Sans TC",sans-serif`;}
+  g.fillText(parts[0],272,parts[1]?38:50);
+   if(parts[1]){let fs2=34;g.font=`800 ${fs2}px "Noto Sans TC",sans-serif`;
+    while(g.measureText(parts[1]).width>400&&fs2>20){fs2-=2;g.font=`800 ${fs2}px "Noto Sans TC",sans-serif`;}
+    g.fillText(parts[1],272,76);}
  }else{
   g.fillStyle=bg;g.strokeStyle=accent;g.lineWidth=7;
   g.beginPath();g.roundRect(14,14,484,112,52);g.fill();g.stroke();
@@ -272,7 +276,19 @@ function speechFlag(text,accent='#E4572E',kind='cloud'){const cv=document.create
  sp.scale.set(1.5,0.49,1);sp.renderOrder=21;sp.raycast=()=>{};
  sp.userData={type:'flag',text,kind,redraw:(txt)=>{draw(txt);tex.needsUpdate=true;sp.userData.text=txt;}};
  return sp;}
-const BOAT_NAMES=['安平號','虱目魚號','鹽田號','月津號','漁光號','台江號','府城號','七股號','黑面琵鷺號'];
+/* 台南具名在地船隊（2026-12-22 立勛補令，參考台北島戎克船/紅頭船具名＋對話框）：
+   九艘造型各異，照台南歷史與漁港特色：戎克/漁船/鹽筏/燈船/帆船/渡輪/紅頭/蚵棚/生態船 */
+const BOAT_DEFS=[
+ {name:'安平號',type:'junk',kind:'戎克船',phrase:'安平夕照好美！',c:'#8A4B2A'},
+ {name:'虱目魚號',type:'fishing',kind:'漁船',phrase:'虱目魚粥好鮮！',c:'#1565C0'},
+ {name:'鹽田號',type:'saltRaft',kind:'鹽船竹筏',phrase:'井仔腳鹽田白白的',c:'#C98F5A'},
+ {name:'月津號',type:'lantern',kind:'燈節花船',phrase:'月津港燈節亮晶晶',c:'#7B5EA7'},
+ {name:'漁光號',type:'sail',kind:'帆船',phrase:'漁光島看夕陽',c:'#18A6F0'},
+ {name:'台江號',type:'ferry',kind:'渡輪',phrase:'台江國家公園到了',c:'#2E9E6B'},
+ {name:'府城號',type:'redhead',kind:'紅頭船',phrase:'府城海口出航囉',c:'#C0392B'},
+ {name:'七股號',type:'oyster',kind:'蚵棚船',phrase:'七股蚵仔最新鮮',c:'#3DA764'},
+ {name:'黑面琵鷺號',type:'eco',kind:'生態導覽船',phrase:'黑面琵鷺來了！',c:'#1E7A4E'}];
+const BOAT_NAMES=BOAT_DEFS.map(b=>b.name);
 
 
 /* ---------- parametric buildings from photo outlines ---------- */
@@ -350,16 +366,94 @@ function carMesh(i){const g=new THREE.Group();const c=CLOTH[(i*3)%CLOTH.length];
   if(style==='block')cyl(g,0.08,0.08,0.09,c,0,0.68,0,{seg:10});
   [-0.26,0.26].forEach(x=>[-0.21,0.21].forEach(z=>cyl(g,0.11,0.11,0.07,'#263238',x,0.11,z,{rx:Math.PI/2,seg:12})));}
  g.userData.scooter=scooter;return g;}
-function boatMesh(i){const g=new THREE.Group();const c=CLOTH[(i*2+1)%CLOTH.length];
- box(g,1.15,0.28,0.45,c,0,0.16,0);cone(g,0.24,0.5,c,0.72,0.16,0,{rz:-Math.PI/2,seg:4});
- if(i%2){cyl(g,0.035,0.035,1.05,WOOD,-0.05,0.75,0,{seg:8});
-  const sail=add(g,prismGeo(0.05,0.85,0.62),'#FFFFFF',0.12,0.42,0);sail.rotation.y=Math.PI/2;}
- else{box(g,0.5,0.34,0.36,CREAM,-0.1,0.46,0);box(g,0.56,0.07,0.42,TILE,-0.1,0.67,0);}
- sph(g,0.1,SKIN[i%4],0.32,0.48,0);
- const crew=personMesh(i+11,false,'sit');crew.scale.setScalar(0.45);crew.position.set(-0.34,0.30,0);
- crew.rotation.y=Math.PI/2;g.add(crew);
- const bf=speechFlag(BOAT_NAMES[i%BOAT_NAMES.length],c,'pennant');bf.position.set(0.1,1.78,0);g.add(bf);
- g.userData.flag=bf;return g;}
+function boatMesh(i){const def=BOAT_DEFS[i%BOAT_DEFS.length],g=new THREE.Group(),c=def.c;
+ const hull=(len,wid,hc,deckC='#E8C9A0')=>{box(g,len,0.30,wid,hc,0,0.16,0);
+  cone(g,wid*0.52,len*0.34,hc,len/2+len*0.14,0.16,0,{rz:-Math.PI/2,seg:4});
+  box(g,len*0.92,0.07,wid*0.86,deckC,-0.02,0.34,0);
+  box(g,len*0.96,0.08,wid+0.05,'#FFF3D6',0,0.30,0,{shadow:false});};
+ const crew=(list)=>list.forEach(([x,z,pose,ry],k)=>{const m=personMesh(i*3+k+11,false,pose);
+  m.scale.setScalar(0.36);m.position.set(x,0.36,z);m.rotation.y=ry??Math.PI/2;g.add(m);});
+ const mast=(x,h)=>cyl(g,0.032,0.04,h,WOOD,x,0.34+h/2,0,{seg:8});
+ const battenSail=(x,sailC,n=4)=>{mast(x,1.25);
+  const sail=box(g,0.035,0.88,0.72,sailC,x-0.16,0.92,0,{shadow:false});sail.rotation.z=0.10;
+  for(let k=0;k<n;k++)cyl(g,0.016,0.016,0.76,WOOD,x-0.16-(k-(n-1)/2)*0.03,0.58+k*0.23,0,{rx:Math.PI/2,seg:6,shadow:false});};
+ const lantern=(x,y,z,lc='#E4572E')=>sph(g,0.085,lc,x,y,z,{e:'#8F2D12',shadow:false});
+ if(def.type==='junk'){ /* 戎克船：深木船身、翹尾、竹篾硬帆、紅燈籠 */
+  hull(1.55,0.56,'#6E3B1E','#A9713F');
+  const stern=box(g,0.42,0.34,0.5,'#8A4B2A',-0.82,0.42,0);stern.rotation.z=0.5;
+  box(g,0.5,0.3,0.44,CREAM,-0.45,0.5,0);box(g,0.56,0.07,0.5,TILE,-0.45,0.68,0);
+  battenSail(0.18,'#E8C97A',5);lantern(0.72,0.62,0.2);lantern(0.72,0.62,-0.2,'#F6C46E');
+  crew([[0.52,0.1,'wave'],[-0.45,0,'sit'],[0.05,-0.15,'stand']]);
+ }else if(def.type==='fishing'){ /* 安平漁船：藍船身、白船艙、捲網機、魚簍 */
+  hull(1.5,0.54,'#1565C0','#BFE3F2');
+  box(g,0.52,0.42,0.42,CREAM,-0.35,0.57,0);box(g,0.58,0.07,0.48,'#C8553D',-0.35,0.82,0);
+  windows(g,0.44,0.62,0.22,3);windows(g,0.44,0.62,-0.22,3);
+  mast(0.3,1.0);lantern(0.3,1.42,0,'#FFF3D6');
+  const reel=cyl(g,0.17,0.17,0.34,'#2E9E6B',0.08,0.52,0,{rx:Math.PI/2,seg:12});
+  [-0.35,0,0.35].forEach(x=>box(g,0.26,0.16,0.3,'#E8A04A',0.55,0.44,x*0.6));
+  sph(g,0.09,'#B9C9D9',0.55,0.56,0.1);sph(g,0.08,'#B9C9D9',0.48,0.56,-0.12);
+  crew([[0.62,-0.12,'fish',Math.PI/2],[-0.05,0.16,'stand']]);
+ }else if(def.type==='saltRaft'){ /* 鹽船竹筏：竹管筏面、白鹽堆、撐篙人 */
+  for(let k=0;k<5;k++)cyl(g,0.085,0.085,1.7,'#C9A86A',0,0.14,-0.34+k*0.17,{rz:Math.PI/2,seg:10});
+  cone(g,0.30,0.34,'#FFFFFF',-0.42,0.42,0,{seg:16});cone(g,0.22,0.26,'#FFFFFF',0.02,0.38,0.12,{seg:16});
+  cyl(g,0.16,0.12,0.22,'#A9713F',0.38,0.34,-0.18,{seg:10});
+  const pole=cyl(g,0.022,0.022,1.5,WOOD,0.62,0.55,0.28,{seg:6});pole.rotation.z=0.55;pole.rotation.x=-0.3;
+  crew([[0.55,0.05,'stand'],[-0.05,-0.2,'sit']]);
+ }else if(def.type==='lantern'){ /* 月津燈節花船：亭蓋＋彩燈串 */
+  hull(1.55,0.58,'#5E3A8A','#F1DCB4');
+  [[-0.5,0.24],[-0.5,-0.24],[0.45,0.24],[0.45,-0.24]].forEach(([x,z])=>cyl(g,0.03,0.03,0.72,'#8A5E36',x,0.72,z,{seg:8}));
+  roof(g,1.25,0.30,0.72,'#C8553D',-0.02,1.08,0);
+  lanternString(g,-0.55,1.02,0.3,0.5,1.02,0.3,6);lanternString(g,-0.55,1.02,-0.3,0.5,1.02,-0.3,6);
+  lantern(0.78,0.66,0);
+  crew([[-0.28,0.1,'sit'],[0.05,-0.1,'sit'],[0.55,0,'wave']]);
+ }else if(def.type==='sail'){ /* 漁光帆船：白三角帆＋前帆 */
+  hull(1.45,0.46,'#FFFFFF','#BFE3F2');box(g,1.3,0.09,0.5,'#1565C0',0,0.26,0,{shadow:false});
+  mast(0.05,1.45);
+  const main=add(g,prismGeo(0.04,1.05,0.78),'#FFFFFF',-0.18,0.48,0,{shadow:false});main.rotation.y=Math.PI/2;
+  const jib=add(g,prismGeo(0.04,0.8,0.5),'#F6C46E',0.38,0.48,0,{shadow:false});jib.rotation.y=Math.PI/2;
+  crew([[-0.45,0.08,'sit'],[0.45,-0.05,'wave']]);
+ }else if(def.type==='ferry'){ /* 台江渡輪：雙層客艙、窗列、煙囪、救生圈 */
+  hull(1.85,0.62,'#FFFFFF','#DFF3EA');box(g,1.7,0.1,0.66,'#2E9E6B',0,0.28,0,{shadow:false});
+  box(g,1.15,0.4,0.5,CREAM,-0.12,0.58,0);windows(g,1.0,0.62,0.26,5);windows(g,1.0,0.62,-0.26,5);
+  box(g,1.25,0.08,0.58,'#2E9E6B',-0.12,0.82,0);
+  cyl(g,0.09,0.11,0.34,'#263238',-0.55,1.02,0,{seg:12});cyl(g,0.095,0.095,0.08,'#E4572E',-0.55,1.2,0,{seg:12});
+  const ring=tor(g,0.13,0.045,'#E4572E',0.48,0.62,0.3,{shadow:false});
+  crew([[0.15,0.14,'sit'],[-0.15,-0.14,'sit'],[0.62,0,'wave']]);
+  g.children.slice(-3).forEach(m=>{if(m.position.y<0.5)m.position.y=0.86;});
+ }else if(def.type==='redhead'){ /* 紅頭船：紅船頭、船眼、篾帆 */
+  hull(1.55,0.54,'#7A4A26','#C9A86A');
+  box(g,0.34,0.36,0.5,'#C0392B',0.72,0.4,0);
+  [0.26,-0.26].forEach(z=>{sph(g,0.09,'#FFFFFF',0.78,0.46,z,{shadow:false});
+   sph(g,0.045,'#263238',0.84,0.46,z*1.08,{shadow:false});});
+  battenSail(-0.05,'#D9B45C',4);lantern(-0.72,0.72,0);
+  box(g,0.44,0.28,0.42,CREAM,-0.55,0.5,0);
+  crew([[0.45,0.1,'stand'],[-0.2,-0.14,'sit']]);
+ }else if(def.type==='oyster'){ /* 七股蚵棚船：平筏、蚵架竹竿、蚵簍 */
+  box(g,1.6,0.16,0.72,'#8A6D4B',0,0.18,0);
+  for(let k=0;k<4;k++){const x=-0.6+k*0.4;
+   cyl(g,0.025,0.025,0.85,'#6E8B5A',x,0.66,0.28,{seg:6});cyl(g,0.025,0.025,0.85,'#6E8B5A',x,0.66,-0.28,{seg:6});
+   cyl(g,0.02,0.02,0.6,'#6E8B5A',x,1.02,0,{rx:Math.PI/2,seg:6});
+   sph(g,0.07,'#D8D2C4',x,0.82,0.14);sph(g,0.06,'#D8D2C4',x,0.66,-0.14);}
+  cyl(g,0.17,0.13,0.24,'#C98F5A',0.62,0.38,0.16,{seg:10});cyl(g,0.15,0.11,0.2,'#C98F5A',0.62,0.36,-0.2,{seg:10});
+  const pole=cyl(g,0.022,0.022,1.4,WOOD,-0.7,0.6,0.3,{seg:6});pole.rotation.z=-0.5;
+  crew([[-0.55,0,'stand'],[0.35,0,'sit']]);
+ }else{ /* 黑面琵鷺生態導覽船：綠棚、乘客、船頭琵鷺 */
+  hull(1.6,0.58,'#1E7A4E','#EAF6EC');
+  [[-0.55,0.24],[-0.55,-0.24],[0.35,0.24],[0.35,-0.24]].forEach(([x,z])=>cyl(g,0.028,0.028,0.66,'#5C6B73',x,0.7,z,{seg:8}));
+  box(g,1.15,0.07,0.66,'#3DA764',-0.1,1.06,0);
+  const bird=new THREE.Group();bird.position.set(0.72,0.42,0);g.add(bird);
+  const bb=sph(bird,0.13,'#FFFFFF',0,0.22,0);bb.scale.set(1.35,0.85,0.8);
+  cyl(bird,0.03,0.035,0.3,'#FFFFFF',0.14,0.42,0,{seg:8});
+  sph(bird,0.075,'#FFFFFF',0.17,0.58,0);
+  const bill=box(bird,0.3,0.035,0.11,'#263238',0.36,0.55,0,{shadow:false});bill.rotation.z=-0.18;
+  cyl(bird,0.016,0.016,0.24,'#263238',-0.03,0.02,0.05,{seg:6});cyl(bird,0.016,0.016,0.24,'#263238',-0.03,0.02,-0.05,{seg:6});
+  crew([[-0.3,0.12,'sit'],[0.02,-0.12,'wave'],[-0.55,-0.05,'sit']]);
+ }
+ g.scale.setScalar(1.25); /* 船身放大總覽可辨，軌跡安全距離另驗 */
+ const bf=speechFlag(def.name+'｜'+def.phrase,c,'pennant');
+ bf.scale.set(1.95,0.64,1);bf.position.set(0,1.72,0);g.add(bf);
+ g.userData={flag:bf,boatName:def.name,boatKind:def.kind,boatPhrase:def.phrase};
+ return g;}
 /* 四層階梯平台環島（2026-12-22 立勛補令）：每子島至少四層平台環島，
    每層有人漫步/坐休息/兩兩聊天；四座正面階梯連通四層、慢慢走到水邊。
    v7 根因：階梯 rf0.96-1.16 埋進崖壁三層(1.02/1.08/1.14)裡，下半段小人被崖面遮住、
@@ -588,8 +682,13 @@ function buildAll(){if(world){scene.remove(world);
  BRIDGES.forEach((b,bi)=>{for(let i=0;i<2;i++){const m=carMesh(ci);
   m.userData={type:'car',idx:ci,bridge:b,ph:(bi*0.29+i*0.52)%1,sp:0.03+((ci*5)%3)*0.007,lane:i?0.24:-0.24};
   cars.push(m);world.add(m);ci++;}});
+ /* v9 船軌跡查修：舊三圈橢圓(rx17.5/19.7/21.9,rz14/15.8/17.6)全穿島——
+    船心到四層平台外緣(rf1.42)最小距離 -4.94/-3.04/-1.15（負=已在平台內，當代島最嚴重）。
+    改三條外圈超橢圓(n=3,中心z+0.6)繞群島外側：內圈船心距平台外緣>=3.21、
+    距白浪外緣(rf1.60+0.13)>=2.07、距階梯碼頭>=1.94、距橋面線>=9.16；
+    船放大1.25倍後半對角約1.35，保守扣除仍距平台>=1.86、距白浪>=0.74，不撞島不穿橋；同圈同速不互撞。 */
  for(let i=0;i<9;i++){const m=boatMesh(i);
-  m.userData={...m.userData,type:'boat',idx:i,ph:i/9*Math.PI*2,sp:0.014+((i*7)%3)*0.004,rx:17.5+(i%3)*2.2,rz:14+(i%3)*1.8}; /* 保留船旗 flag */
+  m.userData={...m.userData,type:'boat',idx:i,ph:i/9*Math.PI*2,sp:0.011+(i%3)*0.003,rx:22.6+(i%3)*1.9,rz:20.0+(i%3)*1.7,cz:0.6}; /* 保留船旗 flag */
   boats.push(m);world.add(m);}
  /* 岸邊生活感小人＋對話框旗幟（2026-12-22 立勛補令）：每島8人坐/玩/釣/聊/揮手，4面雲朵對話框 */
  const SHORE_TXT={history:['安平夕照好美！','赤崁樓散步去','海風吹來真舒服','古堡邊看海'],
@@ -621,7 +720,7 @@ function buildAll(){if(world){scene.remove(world);
   const walker=people[ii*10];if(walker){const f=speechFlag('散步看海去',isl.c,'cloud');
    f.scale.multiplyScalar(1.2);f.position.y=1.7;walker.add(f);flagSprites.push(f);}});
  /* 四層平台生活場景（2026-12-22 立勛補令）：每子島四層平台每層都有人
-    漫步(2)/坐休息(1)/兩兩聊天(2)，四座階梯各2人慢慢走上走下到水邊碼頭。
+    漫步(4)/坐休息(3)/兩兩聊天(2組4人)=每層11人，四座階梯各3人慢慢走上走下到水邊碼頭。
     活動落在階梯之間的平台段，不與扶手/階梯重疊；對話框 raycast 關閉、收合態可見 */
  const brightHat=(m,i,sit=false)=>{const c=['#FFD23F','#E4572E','#18A6F0','#3DA764'][i%4];
   cyl(m,0.22,0.22,0.035,c,0,sit?0.74:0.88,0,{seg:16,shadow:false,e:c,ei:0.55}); /* 大亮帽簷 */
@@ -652,39 +751,41 @@ function buildAll(){if(world){scene.remove(world);
   const chatTexts=[STAIR_TXT[isl.k][0],STAIR_TXT[isl.k][1],
    [SHORE_TXT[isl.k][2],SHORE_TXT[isl.k][3]],[SHORE_TXT[isl.k][0],STAIR_TXT[isl.k][0][1]]];
   TERRACES.forEach(t=>{const plan=LV_PLAN[t.lv];
-   /* 漫步：平台環道段內慢慢來回走，轉身不穿扶手 */
+   /* v9 熱鬧加人：每層漫步4＋坐休息3＋兩兩聊天2組4人=11人（v8 每層5人） */
    plan.stroll.forEach((segI,wi)=>{const[lo,hi]=seg(flip(segI));
-    const m=personMesh(pi);m.scale.setScalar(0.43);brightHat(m,pi);groundDisc(m);
-    addPerson(m,'terraceStroll',{lv:t.lv,lo,hi,rf:t.path,y:t.y,
-     w:0.32+((pi*7)%3)*0.04,ph0:pi*1.93});});
-   /* 坐休息：坐在平台邊石台面向水面 */
-   {const a=segC(flip(plan.sit)),rf=t.rf-0.05;
+    [0,1].forEach(k=>{const m=personMesh(pi);m.scale.setScalar(0.43);brightHat(m,pi);groundDisc(m);
+     addPerson(m,'terraceStroll',{lv:t.lv,lo,hi,rf:t.path+(k?0.028:-0.028),y:t.y,
+      w:0.32+((pi*7)%3)*0.04,ph0:pi*1.93+k*Math.PI});});}); /* 同段兩人反相位擦身 */
+   const sitAt=(segI,frac)=>{const[lo,hi]=seg(flip(segI)),a=lo+(hi-lo)*frac,rf=t.rf-0.05;
     const m=personMesh(pi,false,'sit');m.scale.setScalar(0.44);brightHat(m,pi,true);
     m.position.set(isl.cx+Math.cos(a)*isl.rx*rf,t.y+0.09,isl.cz+Math.sin(a)*isl.rz*rf);
     const ledge=box(world,0.46,0.09,0.28,'#FFF3D6',m.position.x,t.y+0.045,m.position.z,{shadow:false});
     ledge.rotation.y=Math.atan2(Math.cos(a),Math.sin(a));
     m.rotation.y=Math.atan2(Math.cos(a),Math.sin(a));
-    addPerson(m,'terraceSit',{lv:t.lv,baseY:m.position.y});}
-   /* 兩兩聊天：面對面站平台環道，雲朵對話框輪替在地語句 */
-   {const a=segC(flip(plan.chat)),cx=isl.cx+Math.cos(a)*isl.rx*t.path,
-     cz=isl.cz+Math.sin(a)*isl.rz*t.path,tx=-Math.sin(a),tz=Math.cos(a);
-    const texts=chatTexts[t.lv],pair=[];
+    addPerson(m,'terraceSit',{lv:t.lv,baseY:m.position.y});};
+   sitAt(plan.sit,0.3);sitAt(plan.sit,0.72);sitAt(plan.stroll[0],0.1);
+   const chatPair=(segI,texts,withBubble)=>{const a=segC(flip(segI)),
+     cx=isl.cx+Math.cos(a)*isl.rx*t.path,cz=isl.cz+Math.sin(a)*isl.rz*t.path,
+     tx=-Math.sin(a),tz=Math.cos(a),pair=[];
     [0,1].forEach(role=>{const m=personMesh(pi,false,'chat');m.scale.setScalar(0.43);
      brightHat(m,pi);groundDisc(m);
      const off=role?0.17:-0.17;
      m.position.set(cx+tx*off,t.y+0.02,cz+tz*off);
      m.rotation.y=Math.atan2(-tx*(role?1:-1),-tz*(role?1:-1));
      pair.push(addPerson(m,'terraceChat',{lv:t.lv,role,baseY:t.y+0.02,
-      chatOff:ii*1.7+t.lv*2.3,swap:-1}));});
-    const f=speechFlag(texts[0],isl.c,'cloud');f.scale.multiplyScalar(1.3); /* 小人對話框維持可讀、高度下調 */
-    f.position.set(0,1.78,0.22);pair[0].add(f);flagSprites.push(f);
-    pair.forEach(m=>{m.userData.bubble=f;m.userData.texts=texts;});}});
+      chatOff:ii*1.7+t.lv*2.3+segI,swap:-1}));});
+    if(withBubble){const f=speechFlag(texts[0],isl.c,'cloud');f.scale.multiplyScalar(1.3);
+     f.position.set(0,1.78,0.22);pair[0].add(f);flagSprites.push(f);
+     pair.forEach(m=>{m.userData.bubble=f;m.userData.texts=texts;});}};
+   const freeSeg=[0,1,2,3,4].find(x=>x!==plan.chat&&x!==plan.sit&&!plan.stroll.includes(x));
+   chatPair(plan.chat,chatTexts[t.lv],true); /* 對話框保留一組，不遮建築卡 */
+   chatPair(freeSeg,chatTexts[(t.lv+1)%4],false);});
   /* 階梯上下：每座2人反相位慢慢走，草地邊↔水邊碼頭，端點停留轉身 */
   angs.forEach((a,si)=>{
-   [0,1].forEach(k=>{const m=personMesh(pi);m.scale.setScalar(0.43);brightHat(m,pi);groundDisc(m);
-    const cyc=(si*0.23+k*0.5+ii*0.11)%2;
+   [0,1,2].forEach(k=>{const m=personMesh(pi);m.scale.setScalar(0.43);brightHat(m,pi);groundDisc(m);
+    const cyc=(si*0.23+k*(2/3)+ii*0.11)%2;
     m.rotation.y=Math.atan2(Math.cos(a),Math.sin(a))+(Math.sin(Math.PI*cyc)>=0?0:Math.PI);
-    addPerson(m,'stairWalk',{lv:3,a,si,lane:k?0.19:-0.19,
+    addPerson(m,'stairWalk',{lv:3,a,si,lane:(k-1)*0.21,
      cyc,sp:0.062+((pi*7)%4)*0.006});});});});
  boats.forEach(b=>{if(b.userData.flag)flagSprites.push(b.userData.flag);});
  guide=personMesh(3,true);guide.visible=guideOn;
@@ -862,7 +963,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
     guideOn?'導覽小人已出現：戴斗笠、穿鹽田白圍裙、手持虱目魚，陪你走五島；點建築會走到作品前站好。':'導覽小人已休息。',
     guideOn?'The guide joins your walk in a bamboo hat and salt-field white apron, holding a milkfish.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v8：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層有人漫步、坐休息、兩兩交談（雲朵對話框輪替台南在地語句），四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v8: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (strolling, sitting and chatting in pairs on each level) and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v9：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），九艘具名台南船（戎克船/紅頭船/漁船/鹽筏/燈船/帆船/渡輪/蚵棚船/生態船）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v9: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and nine named Tainan boats (junk, red-head, fishing, salt raft, lantern, sail, ferry, oyster and eco boats) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
@@ -992,9 +1093,12 @@ function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime()
   else{const a=(u.ph+t*u.sp)*Math.PI*2;
    c.position.set(u.isl.cx+Math.cos(a)*u.isl.rx*0.86,GY+0.06,u.isl.cz+Math.sin(a)*u.isl.rz*0.86);
    c.rotation.y=Math.atan2(-Math.sin(a)*u.isl.rx,Math.cos(a)*u.isl.rz)-Math.PI/2;}});
+ const boatPos=(u,a)=>{const c=Math.cos(a),s=Math.sin(a),p=2/3; /* 超橢圓 n=3 貼合群島外形 */
+  return{x:u.rx*Math.sign(c)*Math.abs(c)**p,z:u.cz+u.rz*Math.sign(s)*Math.abs(s)**p};};
  boats.forEach((b,i)=>{const u=b.userData,a=u.ph+t*u.sp;
-  b.position.set(Math.cos(a)*u.rx,-0.28+Math.sin(t*1.6+i)*0.07,Math.sin(a)*u.rz);
-  b.rotation.y=Math.atan2(-Math.sin(a)*u.rx,Math.cos(a)*u.rz)-Math.PI/2;
+  const pos=boatPos(u,a),ahead=boatPos(u,a+0.01);
+  b.position.set(pos.x,-0.28+Math.sin(t*1.6+i)*0.07,pos.z);
+  b.rotation.y=Math.atan2(-(ahead.z-pos.z),ahead.x-pos.x); /* 船頭(+x)對準航向 */
   b.rotation.z=Math.sin(t*1.6+i)*0.05;});
  wheels.forEach(w=>w.rotation.z=t*0.25);
  if(guide&&guideTarget){const dx=guideTarget.x-guide.position.x,dz=guideTarget.z-guide.position.z,d=Math.hypot(dx,dz);
@@ -1024,7 +1128,7 @@ document.getElementById('loading').style.display='none';
 window.__tc={sites,bridges:BRIDGES,people,shorePeople,stairPeople,flagSprites,stairAngles,terraces:TERRACES,cars,boats,select,THREE,scene,camera,
  get style(){return style},setStyle(k){document.querySelector(`#styles button[data-style="${k}"]`)?.click();}};
 window.__sites=sites;window.__bridges=BRIDGES;
-</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月20日 · 台南建築島 v8 First launched: December 20, 2026 · Tainan Architecture Island v7"><span>最初上架：西元2026年12月20日 · v8</span><span lang="en">First launched: December 20, 2026 · v8</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}
+</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月20日 · 台南建築島 v9 First launched: December 20, 2026 · Tainan Architecture Island v9"><span>最初上架：西元2026年12月20日 · v9</span><span lang="en">First launched: December 20, 2026 · v9</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}
 body.ui-collapsed div.first-launch-badge{display:flex!important}
 @media(max-width:640px){body:not(.ui-collapsed) div.first-launch-badge{display:none!important}div.first-launch-badge{bottom:calc(8px + env(safe-area-inset-bottom))!important}}
 body.card-open div.first-launch-badge,body:has(#info[style*="block"]) div.first-launch-badge,body:has(#sheet[style*="block"]) div.first-launch-badge{display:none!important}</style><script>(function(){var d=document.getElementById('dock');if(!d||!window.ResizeObserver)return;function set(){document.documentElement.style.setProperty('--dockH',(d.offsetParent?d.offsetHeight:0)+'px');}new ResizeObserver(set).observe(d);set();})();</script><script>
