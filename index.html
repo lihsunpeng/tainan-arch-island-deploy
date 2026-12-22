@@ -67,17 +67,15 @@ body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,bod
 #introSkip{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));z-index:2;display:none;background:#ffffff22;color:#fff;border:1.5px solid #ffffff66;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:800;cursor:pointer;min-height:46px;backdrop-filter:blur(4px)}
 #introSkip .en{font-size:12px;color:#d6e7ff}
 </style></head><body>
-<div id="intro3d" aria-label="台南建築島開場 Tainan Architecture Island intro">
-<canvas id="introCanvas"></canvas>
-<div id="introLabel">外太空</div><div id="introSub">OUTER SPACE</div>
-<div id="introTitle"><div class="zh">台南建築島</div><div class="en">TAINAN ARCHITECTURE ISLAND</div></div>
-<button id="introStart">▶ 開始旅程<span class="en">START THE JOURNEY · 交響樂開場</span></button>
-<button id="introSkip">跳過 <span class="en">Skip</span></button>
+<div id="intro3d" aria-label="台南建築島海戰開場 Tainan Architecture Island sea-battle opening">
+<iframe id="openingFrame" title="台南建築島海戰開場 Tainan opening" src="opening.html?v=17" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block" allow="autoplay"></iframe>
+<button id="introSkip" style="display:block">直接進島 <span class="en">Enter Island</span></button>
 </div>
+<script>(function(){var o=document.getElementById('intro3d'),q=new URLSearchParams(location.search),seen=false;try{seen=sessionStorage.getItem('tainan-intro-seen')==='1'}catch(e){}function done(){try{sessionStorage.setItem('tainan-intro-seen','1')}catch(e){}o.classList.add('done');setTimeout(function(){o.remove()},900)}if(q.get('nointro')==='1'||(seen&&q.get('intro')!=='1')){o.remove()}else{document.getElementById('introSkip').onclick=done;addEventListener('message',function(e){if(e.data==='tainan-opening-done')done()})}})();</script>
 <canvas id="cv"></canvas>
 <div id="loading">台南建築島 3D 載入中…<br>Loading Tainan Architecture Island 3D…</div>
 <div class="bar" id="top">
- <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v16</span></span>
+ <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v17</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -100,7 +98,7 @@ body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,bod
   <button data-act="about">關於 <span class="en">About</span></button>
  </div>
 </div>
-<script type="module" src="./assets/intro3d.js?v=1"></script>
+
 <script type="module">
 /* 台南建築島 WebGL 3D — 移植台北建築島架構概念（厚量體島/參數建模/人車船/編號點選/四風格參數），
    台北 app.js 為壓縮寫死之自製 WebGL 無法直接複製，故以 Three.js 重寫引擎、保留架構與功能清單。 */
@@ -2319,7 +2317,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
     guideOn?'導覽小人已出現：戴斗笠、穿鹽田白圍裙、手持虱目魚，陪你走五島；點建築會走到作品前站好。':'導覽小人已休息。',
     guideOn?'The guide joins your walk in a bamboo hat and salt-field white apron, holding a milkfish.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v16：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），十六艘具名台南船（原九艘在地船＋立勛勾選七艘歷史船：熱蘭遮號Zeelandia/大熕船臺灣船/快哨船/善字號同安梭/趕繒船/紅頭船/艋舺獨木舟（v16依歷史真相更名並加年代功能說明：Batavia未曾來台、臺灣成功號為現代仿古名、型名與字號明標），照透明描圖紙描摹線建模）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10時光古蹟島18棟、v11第1批美食市場島20棟、v12第2批現代島20棟、v13第3批當代島27棟、v14第4批節慶島20件照描圖紙描摹線重做真量體（台基+深度牆體+屋頂剖面+開口節奏+標誌特徵+邊框描邊+滴管色票），105件全數真量體完成。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v16: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 History 18, v11 batch 1 Food 20 v12 batch 2 Modern 20 v13 batch 3 Contemporary 27 and v14 batch 4 Festival 20 rebuilt as true volumes traced from photos (arches and eaves sweep up); all 105 sites are now true volumes. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and sixteen named Tainan boats (nine local boats plus seven historical boats chosen by Lihsun: Zeelandia, dagong Taiwan ship, kuaishao, Shan-designation tongansuo, ganzeng, red-head junk and Banka dugout canoe, renamed in v16 per verified history with era and function notes, modelled from transparent tracing-paper outlines) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v17：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），十六艘具名台南船（原九艘在地船＋立勛勾選七艘歷史船：熱蘭遮號Zeelandia/大熕船臺灣船/快哨船/善字號同安梭/趕繒船/紅頭船/艋舺獨木舟（v16依歷史真相更名並加年代功能說明：Batavia未曾來台、臺灣成功號為現代仿古名、型名與字號明標），照透明描圖紙描摹線建模）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10時光古蹟島18棟、v11第1批美食市場島20棟、v12第2批現代島20棟、v13第3批當代島27棟、v14第4批節慶島20件照描圖紙描摹線重做真量體（台基+深度牆體+屋頂剖面+開口節奏+標誌特徵+邊框描邊+滴管色票），105件全數真量體完成。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v17: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 History 18, v11 batch 1 Food 20 v12 batch 2 Modern 20 v13 batch 3 Contemporary 27 and v14 batch 4 Festival 20 rebuilt as true volumes traced from photos (arches and eaves sweep up); all 105 sites are now true volumes. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and sixteen named Tainan boats (nine local boats plus seven historical boats chosen by Lihsun: Zeelandia, dagong Taiwan ship, kuaishao, Shan-designation tongansuo, ganzeng, red-head junk and Banka dugout canoe, renamed in v16 per verified history with era and function notes, modelled from transparent tracing-paper outlines) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
@@ -2523,7 +2521,7 @@ body.card-open div.first-launch-badge,body:has(#info[style*="block"]) div.first-
  document.head.appendChild(css);
 
  var bar=document.createElement('div');bar.id='uiBar';
- bar.innerHTML='<a href="https://lihsunpeng.github.io/lihsun-studio/?v=67">← 回主網頁<span class="en">Home</span></a>';
+ bar.innerHTML='<a href="https://lihsunpeng.github.io/lihsun-studio/?v=68">← 回主網頁<span class="en">Home</span></a>';
  var toggle=document.createElement('button');toggle.type='button';toggle.id='uiToggle';
  bar.appendChild(toggle);document.body.appendChild(bar);
 
