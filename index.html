@@ -77,7 +77,7 @@ body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,bod
 <canvas id="cv"></canvas>
 <div id="loading">台南建築島 3D 載入中…<br>Loading Tainan Architecture Island 3D…</div>
 <div class="bar" id="top">
- <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v7</span></span>
+ <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v8</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -157,12 +157,14 @@ sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;sun.shadow.camera.far=90;s
 const fill=new THREE.DirectionalLight(0xbfe3ff,0.5);fill.position.set(-18,14,-20);scene.add(fill);
 
 /* camera orbit state */
-const cam={theta:0.12,phi:1.02,radius:innerWidth<640?50:38,tx:0,ty:1,tz:0};
+const overviewRadius=()=>{const a=innerWidth/innerHeight;return a<0.7?64:a<1.1?58:38;}; /* v8 手機總覽不再裁掉左右島 */
+const focusRadius=()=>{const a=innerWidth/innerHeight;return a<0.7?34:a<1.1?30:18;}; /* v8 單島總覽含四層平台全入鏡 */
+const cam={theta:0.12,phi:0.94,radius:overviewRadius(),tx:0,ty:1,tz:0};
 let fly=null;
 function applyCam(){const sp=Math.sin(cam.phi);
  camera.position.set(cam.tx+cam.radius*sp*Math.sin(cam.theta),cam.ty+cam.radius*Math.cos(cam.phi),cam.tz+cam.radius*sp*Math.cos(cam.theta));
  camera.lookAt(cam.tx,cam.ty,cam.tz);}
-function flyTo(tx,ty,tz,radius,theta){fly={t:0,from:{...cam},to:{tx,ty,tz,radius,theta:theta===undefined?cam.theta:theta,phi:1.0}};}
+function flyTo(tx,ty,tz,radius,theta){fly={t:0,from:{...cam},to:{tx,ty,tz,radius,theta:theta===undefined?cam.theta:theta,phi:0.94}};}
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();applyCam();
 
@@ -189,7 +191,7 @@ function mat(hex,opts={}){const key=style+'|'+hex+'|'+(opts.e||'')+'|'+(opts.o||
  const m=new THREE.MeshStandardMaterial({color:styleColor(hex),
   roughness:style==='toy'?0.22:style==='block'?0.55:0.85,metalness:style==='toy'?0.08:0.02,
   flatShading:style==='block'||!!opts.flat,
-  emissive:opts.e?new THREE.Color(opts.e):0x000000,emissiveIntensity:opts.e?0.85:0,
+  emissive:opts.e?new THREE.Color(opts.e):0x000000,emissiveIntensity:opts.e?(opts.ei??0.85):0,
   transparent:opts.o!==undefined,opacity:opts.o===undefined?1:opts.o});
  matCache.set(key,m);return m;}
 function add(p,geo,hex,x=0,y=0,z=0,o={}){const m=new THREE.Mesh(geo,mat(hex,o));
@@ -354,53 +356,83 @@ function boatMesh(i){const g=new THREE.Group();const c=CLOTH[(i*2+1)%CLOTH.lengt
   const sail=add(g,prismGeo(0.05,0.85,0.62),'#FFFFFF',0.12,0.42,0);sail.rotation.y=Math.PI/2;}
  else{box(g,0.5,0.34,0.36,CREAM,-0.1,0.46,0);box(g,0.56,0.07,0.42,TILE,-0.1,0.67,0);}
  sph(g,0.1,SKIN[i%4],0.32,0.48,0);
- const crew=personMesh(i+11,false,'sit');crew.scale.setScalar(0.8);crew.position.set(-0.34,0.30,0);
+ const crew=personMesh(i+11,false,'sit');crew.scale.setScalar(0.45);crew.position.set(-0.34,0.30,0);
  crew.rotation.y=Math.PI/2;g.add(crew);
  const bf=speechFlag(BOAT_NAMES[i%BOAT_NAMES.length],c,'pennant');bf.position.set(0.1,1.78,0);g.add(bf);
  g.userData.flag=bf;return g;}
-/* 岸邊階梯生活場景（2026-12-22 立勛原話：原本岸邊四個階梯都有人走上走下，
-   有的用走路有的坐在旁邊看風景，有的人在相互交談）：
-   每島四座階梯自草地頂（GY）沿崖壁梯田降到沙灘，7 級石階＋木扶手 */
-const STAIR_ANGLES=[0.55,1.12,2.02,2.58],STAIR_STEPS=7; /* v7: 四座全在正面岸邊(sin>0)，總覽一眼可見 */
+/* 四層階梯平台環島（2026-12-22 立勛補令）：每子島至少四層平台環島，
+   每層有人漫步/坐休息/兩兩聊天；四座正面階梯連通四層、慢慢走到水邊。
+   v7 根因：階梯 rf0.96-1.16 埋進崖壁三層(1.02/1.08/1.14)裡，下半段小人被崖面遮住、
+   階梯不讀形；v8 平台加寬到 rf1.42、階梯全程在平台外緣之上、梯腳伸到水邊碼頭。 */
+const TERRACES=[ /* lv0 水邊第1層 → lv3 草地第4層；path=漫步環道 rf */
+ {lv:0,rf:1.42,y:0.16,path:1.35,top:'#FBEBC0',side:'#8A7A5F',rim:'#FFFFFF'},
+ {lv:1,rf:1.28,y:0.52,path:1.21,top:'#F7E3A1',side:'#A98A68',rim:null},
+ {lv:2,rf:1.14,y:0.88,path:1.07,top:'#F3E6C8',side:'#B99B72',rim:'#FFFFFF'},
+ {lv:3,rf:1.00,y:GY,path:0.90,top:null,side:'#7FA85C',rim:'#FFF3D6'}];
+const STAIR_ANGLES=[0.82,1.24,1.90,2.32],STAIR_STEPS=12; /* 四座全在正面(sin>0) */
+const STAIR_OFFSET=[0.18,-0.18,-0.15,0.22,0]; /* 逐島避開橋樑落點角度 */
 function stairAngles(isl){const ii=ISLANDS.indexOf(isl);
- return STAIR_ANGLES.map((a,i)=>a+((ii*7+i*3)%5-2)*0.06);}
-function stairLocal(isl,a,u){const rf=0.96+0.20*u;
+ return STAIR_ANGLES.map((a,i)=>a+STAIR_OFFSET[ii]+((ii*7+i*3)%3-1)*0.03);}
+function stairLocal(isl,a,u){const rf=0.99+0.53*u; /* 草地邊→水邊碼頭 rf1.52 */
  return{x:Math.cos(a)*isl.rx*rf,z:Math.sin(a)*isl.rz*rf,rf};}
-function stairY(u){const s=Math.min(STAIR_STEPS-1,Math.max(0,Math.floor(u*STAIR_STEPS)));
- return GY-s/(STAIR_STEPS-1)*(GY-0.02);}
+function stairY(u){return GY-(GY-0.10)*u;} /* 與四層平台高度線性銜接，梯腳 y0.10 碼頭面 */
 function buildIsland(isl){const g=new THREE.Group();g.position.set(isl.cx,0,isl.cz);
  const RX=isl.rx,RZ=isl.rz;
- const layer=(r,y,h,c)=>{const m=cyl(g,r,r*1.03,h,c,0,y,0,{seg:44});m.scale.set(1,1,RZ/RX);return m;};
- layer(RX*1.14,-0.62,0.95,'#6B7F7A');layer(RX*1.08,-0.05,0.95,'#A98A68');layer(RX*1.02,0.52,0.95,'#D8C9A8'); /* 崖壁三層 */
- layer(RX,1.02,0.5,isl.land); /* 草地頂 */
- const beach=tor(g,RX*1.1,0.34,'#F7E3A1',0,0.12,0,{rx:Math.PI/2});beach.scale.set(1,RZ/RX,0.55);
- const foam=tor(g,RX*1.22,0.13,'#FFFFFF',0,-0.28,0,{rx:Math.PI/2,o:0.9});foam.scale.set(1,RZ/RX,0.5); /* 白浪 */
+ /* 四層平台：頂面淺色環道＋崖壁側面＋亮色邊緣線，總覽一眼分得出四層 */
+ const layer=(rf,yTop,topC,sideC)=>{const h=yTop+0.75;
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(RX*rf,RX*rf*1.015,h,48),
+   [mat(sideC),mat(topC),mat(sideC)]);
+  m.position.set(0,yTop-h/2,0);m.scale.set(1,1,RZ/RX);
+  m.castShadow=true;m.receiveShadow=true;g.add(m);return m;};
+ TERRACES.forEach(t=>layer(t.rf,t.y,t.top||isl.land,t.side));
+ TERRACES.forEach(t=>{
+  if(t.lv<3){const pth=tor(g,RX*t.path,0.15,'#FFF7E0',0,t.y+0.02,0,{rx:Math.PI/2,shadow:false});
+   pth.scale.set(1,RZ/RX,0.22);} /* 平台漫步環道 */
+  const rim=tor(g,RX*t.rf,0.055,t.rim||isl.c,0,t.y+0.01,0,
+   {rx:Math.PI/2,shadow:false,e:t.rim||isl.c,ei:0.35});
+  rim.scale.set(1,RZ/RX,0.6);}); /* 每層亮邊緣線 */
+ const beach=tor(g,RX*1.48,0.30,'#F7E3A1',0,-0.02,0,{rx:Math.PI/2});beach.scale.set(1,RZ/RX,0.55);
+ const foam=tor(g,RX*1.60,0.13,'#FFFFFF',0,-0.28,0,{rx:Math.PI/2,o:0.9});foam.scale.set(1,RZ/RX,0.5); /* 白浪 */
  const path=tor(g,RX*0.86,0.16,'#F3E6C8',0,GY+0.02,0,{rx:Math.PI/2});path.scale.set(1,RZ/RX,0.28); /* 環島步道 */
  (isl.k==='contemporary'?[-3.36,-1.68,0,1.68,3.36]:DATA[isl.k].length>15?[-2.67,-0.89,0.89,2.67]:[-2.35,0,2.35]).forEach(z=>box(g,RX*1.55,0.04,0.5,'#F3E6C8',0,GY+0.02,z,{shadow:false}));
  for(let i=0;i<16;i++){const a=i/16*Math.PI*2+isl.cx;
   const x=Math.cos(a)*RX*0.93,z=Math.sin(a)*RZ*0.93;
-  if(i%4===3){cyl(g,0.035,0.035,0.62,'#5C6B73',x,GY+0.31,z,{seg:8});sph(g,0.09,'#FFF3D6',x,GY+0.68,z,{e:'#B97A12',shadow:false});}
+  if(Math.sin(a)>0.4){ /* 正面草地邊淨空：不讓樹遮階梯口/平台小人，只留矮燈 */
+   if(i%2===0){cyl(g,0.035,0.035,0.62,'#5C6B73',x,GY+0.31,z,{seg:8});sph(g,0.09,'#FFF3D6',x,GY+0.68,z,{e:'#B97A12',shadow:false});}}
+  else if(i%4===3){cyl(g,0.035,0.035,0.62,'#5C6B73',x,GY+0.31,z,{seg:8});sph(g,0.09,'#FFF3D6',x,GY+0.68,z,{e:'#B97A12',shadow:false});}
   else{const t=new THREE.Group();t.position.set(x,GY,z);g.add(t);tree(t,0,0,0.95+((i*13)%5)*0.09,i%3?'#3DA764':'#5FA85C');}}
+ /* 四座正面階梯：連通四層平台，12 級寬階＋亮橘扶手＋水邊碼頭 */
  stairAngles(isl).forEach(a=>{const ry=Math.atan2(Math.cos(a),Math.sin(a));
   const tx=-Math.sin(a),tz=Math.cos(a); /* tangential unit (approx on ellipse) */
+  const land=stairLocal(isl,a,-0.015);
+  const landing=box(g,1.15,0.10,0.72,'#FFF7E0',land.x,GY+0.03,land.z,{shadow:false});
+  landing.rotation.y=ry; /* 階梯口平台接環島步道 */
   for(let i=0;i<STAIR_STEPS;i++){const u=(i+0.5)/STAIR_STEPS,p=stairLocal(isl,a,u),yt=stairY(u);
-   const st=box(g,1.75,0.24,0.44,i%2?'#FFF7E0':isl.c,p.x,yt-0.12,p.z,{shadow:false}); /* v7 加寬＋島色交替，階梯本身顯眼 */
+   const st=box(g,0.92,0.20,0.36,i%2?'#FFF7E0':isl.c,p.x,yt-0.10,p.z,
+    {shadow:false,e:i%2?'#FFF3D6':isl.c,ei:i%2?0.18:0.38}); /* 島色/奶油交替，階梯讀形 */
    st.rotation.y=ry;}
-  [-0.95,0.95].forEach(off=>{const p0=stairLocal(isl,a,0.02),p1=stairLocal(isl,a,0.98);
-   const rail=beamBetween(g,new THREE.Vector3(p0.x+tx*off,GY+0.44,p0.z+tz*off),
-    new THREE.Vector3(p1.x+tx*off,0.46,p1.z+tz*off),0.055,'#E4572E',{seg:6,shadow:false}); /* v7 亮橘扶手 */
-   [[p0,GY],[p1,0.02]].forEach(([p,yb])=>cyl(g,0.055,0.055,0.44,'#E4572E',
-    p.x+tx*off,yb+0.22,p.z+tz*off,{seg:6,shadow:false}));});
-  /* v7 梯腳顯眼標記：彩色遮陽傘＋野餐墊，手機總覽也找得到階梯生活區 */
-  const pf=stairLocal(isl,a,1.04),umbC=['#FFD23F','#E4572E','#18A6F0','#3DA764'][Math.round(a*10)%4];
-  const ux=pf.x+tx*2.05,uz=pf.z+tz*2.05;
-  cyl(g,0.04,0.04,1.3,'#FFFFFF',ux,0.65,uz,{seg:8,shadow:false});
-  cone(g,0.62,0.3,umbC,ux,1.42,uz,{seg:14,shadow:false});
-  cone(g,0.36,0.22,'#FFFFFF',ux,1.56,uz,{seg:14,shadow:false});
-  const bx=pf.x-tx*2.05,bz=pf.z-tz*2.05;
-  const bl=box(g,1.25,0.05,0.9,umbC,bx,0.06,bz,{shadow:false});bl.rotation.y=ry;
-  const bl2=box(g,1.25,0.055,0.3,'#FFFFFF',bx,0.065,bz,{shadow:false});bl2.rotation.y=ry;});
- const lab=labelSprite(isl.zh,isl.en,0.92,isl.c,'#FFFFFF');lab.position.set(0,3.15,RZ*1.02);g.add(lab);
+  [-0.50,0.50].forEach(off=>{const p0=stairLocal(isl,a,0),p1=stairLocal(isl,a,1);
+   beamBetween(g,new THREE.Vector3(p0.x+tx*off,GY+0.44,p0.z+tz*off),
+    new THREE.Vector3(p1.x+tx*off,0.54,p1.z+tz*off),0.065,'#E4572E',
+    {seg:6,shadow:false,e:'#E4572E',ei:0.45}); /* 亮橘扶手 */
+   [0,0.34,0.67,1].forEach(u=>{const p=stairLocal(isl,a,u);
+    cyl(g,0.055,0.055,0.44,'#E4572E',p.x+tx*off,stairY(u)+0.22,p.z+tz*off,
+     {seg:6,shadow:false,e:'#E4572E',ei:0.4});});});
+  /* 梯腳水邊碼頭：走到水邊停留看海 */
+  const pf=stairLocal(isl,a,1.03);
+  const deck=box(g,1.35,0.14,0.8,'#C98F5A',pf.x,0.03,pf.z,{shadow:false});deck.rotation.y=ry;
+  [-0.55,0.55].forEach(to=>[-0.3,0.3].forEach(ro=>{
+   cyl(g,0.07,0.07,0.55,'#8A5E36',pf.x+tx*to+Math.cos(a)*ro,-0.18,pf.z+tz*to+Math.sin(a)*ro,{seg:8,shadow:false});}));
+  /* 第1層平台梯旁遮陽傘＋野餐墊：總覽找得到階梯生活區，不擋階梯 */
+  const pL=stairLocal(isl,a,0.82),umbC=['#FFD23F','#E4572E','#18A6F0','#3DA764'][Math.round(a*10)%4];
+  const ux=pL.x+tx*1.05,uz=pL.z+tz*1.05;
+  cyl(g,0.02,0.02,0.42,'#FFFFFF',ux,0.37,uz,{seg:8,shadow:false}); /* 傘同步縮小 */
+  cone(g,0.19,0.11,umbC,ux,0.62,uz,{seg:14,shadow:false,e:umbC,ei:0.35});
+  cone(g,0.12,0.09,'#FFFFFF',ux,0.68,uz,{seg:14,shadow:false});
+  const bx=pL.x-tx*1.05,bz=pL.z-tz*1.05;
+  const bl=box(g,0.46,0.04,0.34,umbC,bx,0.19,bz,{shadow:false,e:umbC,ei:0.25});bl.rotation.y=ry; /* 野餐墊同步縮小 */
+  const bl2=box(g,0.46,0.045,0.12,'#FFFFFF',bx,0.195,bz,{shadow:false});bl2.rotation.y=ry;});
+ const lab=labelSprite(isl.zh,isl.en,0.8,isl.c,'#FFFFFF');lab.position.set(0,3.75,-RZ*0.15);g.add(lab);
  return g;}
 const BRIDGE_TYPE=['gaomei','butterfly','hongyang','lovers','butterfly','wood','wood','greenArch'];
 function bridgePoint(b,t){const A=ISLANDS[b.a],B=ISLANDS[b.b];
@@ -543,10 +575,10 @@ function buildAll(){if(world){scene.remove(world);
   if(g.userData.wheel)wheels.push(g.userData.wheel);});
  /* people: island walkers + bridge crossers */
  let pi=0;
- ISLANDS.forEach((isl,ii)=>{for(let i=0;i<10;i++){const m=personMesh(pi);
+ ISLANDS.forEach((isl,ii)=>{for(let i=0;i<10;i++){const m=personMesh(pi);m.scale.setScalar(0.45); /* v8 比例：一般島民與建築協調 */
   m.userData={...m.userData,type:'person',idx:pi,isl,ph:i/10*Math.PI*2+ii,sp:0.05+((pi*7)%5)*0.008,r:0.86+((pi*11)%3)*0.05};
   people.push(m);world.add(m);pi++;}});
- BRIDGES.forEach((b,bi)=>{for(let i=0;i<2;i++){const m=personMesh(pi);
+ BRIDGES.forEach((b,bi)=>{for(let i=0;i<2;i++){const m=personMesh(pi);m.scale.setScalar(0.45);
   m.userData={...m.userData,type:'person',idx:pi,bridge:b,ph:(bi*0.37+i*0.5)%1,sp:0.016+((pi*5)%3)*0.004};
   people.push(m);world.add(m);pi++;}});
  /* cars: ring roads + bridges */
@@ -567,73 +599,93 @@ function buildAll(){if(world){scene.remove(world);
   festival:['鹽水蜂炮好熱鬧！','月津港燈節亮晶晶','媽祖遶境來了','鳳梨好甜！']};
  const SHORE_POSE_TXT={sit:'坐在岸邊看海',play:'在草地上玩耍',fish:'在岸邊釣魚',chat:'和朋友聊天',wave:'向船揮手打招呼'};
  ISLANDS.forEach((isl,ii)=>{
+  /* 岸邊生活小人落在四層平台正確高度（v8：不再埋進崖壁/懸空）[角度,姿態,旗幟,縮放,層] */
   const spots=[
-   [1.05,1.07,'sit',0,1.2],[1.30,1.07,'sit',-1,1.15],[1.95,1.07,'fish',3,1.2],
-   [0.52,0.95,'play',2,0.9],[0.76,0.95,'play',-1,1.1],
-   [2.32,0.95,'chat',1,1.15],[2.50,0.95,'chat',-1,1.15],[0.14,0.95,'wave',-1,1.15]];
-  spots.forEach(([a,rf,pose,flagI,sc],si)=>{
+   [1.02,'sit',0,0.44,1],[2.12,'sit',-1,0.44,0],[0.60,'fish',3,0.44,0],
+   [0.78,'play',2,0.43,3],[2.36,'play',-1,0.43,2],
+   [1.42,'chat',1,0.43,3],[1.72,'chat',-1,0.43,3],[0.30,'wave',-1,0.43,3]];
+  spots.forEach(([a,pose,flagI,sc,lv],si)=>{
+   const t=TERRACES[lv],rf=pose==='sit'?t.rf-0.08:t.path;
    const m=personMesh(pi,false,pose);m.scale.setScalar(sc);
    const x=isl.cx+Math.cos(a)*isl.rx*rf,z=isl.cz+Math.sin(a)*isl.rz*rf;
-   const y=rf>1?0.30:GY+0.02;
+   const y=t.y+0.02;
    m.position.set(x,y,z);
-   m.rotation.y=pose==='chat'?(si===5?2.2:-0.9):Math.atan2(Math.cos(a),Math.sin(a));
-   if(pose==='sit'){const towel=box(world,0.62,0.035,0.5,CLOTH[(pi+2)%CLOTH.length],x,y+0.01,z,{shadow:false});
+   m.rotation.y=pose==='chat'?(si===5?1.57:-1.57):Math.atan2(Math.cos(a),Math.sin(a));
+   if(pose==='sit'){const towel=box(world,0.34,0.03,0.26,CLOTH[(pi+2)%CLOTH.length],x,y+0.01,z,{shadow:false});
     towel.rotation.y=m.rotation.y;}
    if(flagI>=0){const f=speechFlag(SHORE_TXT[isl.k][flagI],isl.c,'cloud');
-    f.position.y=1.32;m.add(f);flagSprites.push(f);}
-   m.userData={...m.userData,type:'person',idx:pi,isl,pose,shore:true,baseY:y,ph:pi*1.37,
+    f.scale.multiplyScalar(1.35);f.position.y=1.65;m.add(f);flagSprites.push(f);} /* 小人對話框高度/大小調整 */
+   m.userData={...m.userData,type:'person',idx:pi,isl,pose,shore:true,lv,baseY:y,ph:pi*1.37,
     shoreTxt:SHORE_POSE_TXT[pose]};
    shorePeople.push(m);people.push(m);world.add(m);pi++;});
   const walker=people[ii*10];if(walker){const f=speechFlag('散步看海去',isl.c,'cloud');
-   f.scale.multiplyScalar(0.85);f.position.y=1.3;walker.add(f);flagSprites.push(f);}});
- /* 岸邊階梯生活場景（2026-12-22 立勛指示）：每島16人＝四階梯各2人走上走下（8）
-    ＋坐在階梯邊看風景（4）＋兩兩面對面交談（4，雲朵對話框輪替在地語句）。
-    沿用 v5 人物繪製與四風格參數；對話框 raycast 關閉、不攔截建築點擊、收合態可見 */
+   f.scale.multiplyScalar(1.2);f.position.y=1.7;walker.add(f);flagSprites.push(f);}});
+ /* 四層平台生活場景（2026-12-22 立勛補令）：每子島四層平台每層都有人
+    漫步(2)/坐休息(1)/兩兩聊天(2)，四座階梯各2人慢慢走上走下到水邊碼頭。
+    活動落在階梯之間的平台段，不與扶手/階梯重疊；對話框 raycast 關閉、收合態可見 */
  const brightHat=(m,i,sit=false)=>{const c=['#FFD23F','#E4572E','#18A6F0','#3DA764'][i%4];
-  cone(m,0.19,0.15,c,0,sit?0.80:0.94,0,{seg:14,shadow:false});
-  sph(m,0.07,'#FFFFFF',0,sit?0.92:1.06,0,{shadow:false});}; /* v7 亮色帽，總覽辨識小人 */
+  cyl(m,0.22,0.22,0.035,c,0,sit?0.74:0.88,0,{seg:16,shadow:false,e:c,ei:0.55}); /* 大亮帽簷 */
+  cone(m,0.18,0.17,c,0,sit?0.82:0.96,0,{seg:14,shadow:false,e:c,ei:0.55});
+  sph(m,0.085,'#FFFFFF',0,sit?0.94:1.08,0,{shadow:false,e:'#FFFFFF',ei:0.4});};
+ const groundDisc=m=>cyl(m,0.24,0.24,0.025,'#FFF7E0',0,0.015,0,
+  {seg:16,shadow:false,e:'#FFF3D6',ei:0.3}); /* 腳下奶油圓墊：總覽辨識小人位置 */
  const STAIR_TXT={history:[['安平夕照好美！','等下吃蝦捲好嗎？'],['古堡邊看海','夕陽下山了']],
   dining:[['牛肉湯來一碗！','虱目魚粥好鮮'],['擔仔麵香噴噴','再來一碗豆花']],
   modern:[['林百貨逛逛去','運河邊吹風'],['孔廟老樹好涼','全美戲院看電影']],
   contemporary:[['奇美博物館好大！','黑面琵鷺來了'],['四草隧道坐船','綠色隧道好美']],
   festival:[['鹽水蜂炮好熱鬧！','月津港燈節亮晶晶'],['蜂炮要開始了','燈節一起去看']]};
- const STAIR_POSE_TXT={stairWalk:'在岸邊階梯走上走下',stairSit:'坐在階梯邊看風景',stairChat:'在岸邊和朋友交談'};
+ const TERRACE_POSE_TXT={terraceStroll:'在階梯平台漫步',terraceSit:'坐在平台邊休息看海',
+  terraceChat:'在平台和朋友聊天',stairWalk:'沿階梯慢慢走到水邊'};
+ /* 每層活動段（階梯間五段 0..4）：chat/sit/stroll 互不重疊，逐層錯開、奇數島鏡射 */
+ const LV_PLAN={3:{chat:2,sit:0,stroll:[1,3]},2:{chat:1,sit:4,stroll:[2,3]},
+  1:{chat:3,sit:0,stroll:[1,2]},0:{chat:2,sit:4,stroll:[0,3]}};
  ISLANDS.forEach((isl,ii)=>{
-  const addStair=(m,pose,extra)=>{m.rotation.order='YXZ';
+  const addPerson=(m,pose,extra)=>{m.rotation.order='YXZ';
    m.traverse(o=>{if(o.isMesh)o.castShadow=false;}); /* 小人不進陰影pass，省效能 */
    m.userData={...m.userData,type:'person',idx:pi,isl,pose,shore:true,stair:true,
-    ph:pi*1.37,shoreTxt:STAIR_POSE_TXT[pose],...extra};
+    ph:pi*1.37,shoreTxt:TERRACE_POSE_TXT[pose]+'（第'+((extra.lv??3)+1)+'層平台）',...extra};
    stairPeople.push(m);people.push(m);world.add(m);pi++;return m;};
-  stairAngles(isl).forEach((a,si)=>{
-   /* 走上走下：每座階梯2人反相位，一上一下、左右靠邊擦身、到端點轉身 */
-   [0,1].forEach(k=>{const m=personMesh(pi);m.scale.setScalar(2.15);brightHat(m,pi); /* v7 放大約1.9倍 */
+  const angs=stairAngles(isl),bounds=[0.28,...angs,2.86];
+  const seg=i=>[bounds[i]+0.17,bounds[i+1]-0.17];
+  const segC=i=>{const[lo,hi]=seg(i);return(lo+hi)/2;};
+  const flip=i=>ii%2?4-i:i;
+  const chatTexts=[STAIR_TXT[isl.k][0],STAIR_TXT[isl.k][1],
+   [SHORE_TXT[isl.k][2],SHORE_TXT[isl.k][3]],[SHORE_TXT[isl.k][0],STAIR_TXT[isl.k][0][1]]];
+  TERRACES.forEach(t=>{const plan=LV_PLAN[t.lv];
+   /* 漫步：平台環道段內慢慢來回走，轉身不穿扶手 */
+   plan.stroll.forEach((segI,wi)=>{const[lo,hi]=seg(flip(segI));
+    const m=personMesh(pi);m.scale.setScalar(0.43);brightHat(m,pi);groundDisc(m);
+    addPerson(m,'terraceStroll',{lv:t.lv,lo,hi,rf:t.path,y:t.y,
+     w:0.32+((pi*7)%3)*0.04,ph0:pi*1.93});});
+   /* 坐休息：坐在平台邊石台面向水面 */
+   {const a=segC(flip(plan.sit)),rf=t.rf-0.05;
+    const m=personMesh(pi,false,'sit');m.scale.setScalar(0.44);brightHat(m,pi,true);
+    m.position.set(isl.cx+Math.cos(a)*isl.rx*rf,t.y+0.09,isl.cz+Math.sin(a)*isl.rz*rf);
+    const ledge=box(world,0.46,0.09,0.28,'#FFF3D6',m.position.x,t.y+0.045,m.position.z,{shadow:false});
+    ledge.rotation.y=Math.atan2(Math.cos(a),Math.sin(a));
+    m.rotation.y=Math.atan2(Math.cos(a),Math.sin(a));
+    addPerson(m,'terraceSit',{lv:t.lv,baseY:m.position.y});}
+   /* 兩兩聊天：面對面站平台環道，雲朵對話框輪替在地語句 */
+   {const a=segC(flip(plan.chat)),cx=isl.cx+Math.cos(a)*isl.rx*t.path,
+     cz=isl.cz+Math.sin(a)*isl.rz*t.path,tx=-Math.sin(a),tz=Math.cos(a);
+    const texts=chatTexts[t.lv],pair=[];
+    [0,1].forEach(role=>{const m=personMesh(pi,false,'chat');m.scale.setScalar(0.43);
+     brightHat(m,pi);groundDisc(m);
+     const off=role?0.17:-0.17;
+     m.position.set(cx+tx*off,t.y+0.02,cz+tz*off);
+     m.rotation.y=Math.atan2(-tx*(role?1:-1),-tz*(role?1:-1));
+     pair.push(addPerson(m,'terraceChat',{lv:t.lv,role,baseY:t.y+0.02,
+      chatOff:ii*1.7+t.lv*2.3,swap:-1}));});
+    const f=speechFlag(texts[0],isl.c,'cloud');f.scale.multiplyScalar(1.3); /* 小人對話框維持可讀、高度下調 */
+    f.position.set(0,1.78,0.22);pair[0].add(f);flagSprites.push(f);
+    pair.forEach(m=>{m.userData.bubble=f;m.userData.texts=texts;});}});
+  /* 階梯上下：每座2人反相位慢慢走，草地邊↔水邊碼頭，端點停留轉身 */
+  angs.forEach((a,si)=>{
+   [0,1].forEach(k=>{const m=personMesh(pi);m.scale.setScalar(0.43);brightHat(m,pi);groundDisc(m);
     const cyc=(si*0.23+k*0.5+ii*0.11)%2;
     m.rotation.y=Math.atan2(Math.cos(a),Math.sin(a))+(Math.sin(Math.PI*cyc)>=0?0:Math.PI);
-    addStair(m,'stairWalk',{a,si,lane:k?0.44:-0.44,
-     cyc,sp:0.105+((pi*7)%4)*0.01});}); /* v7 走速加快、左右靠邊擦身 */
-   /* 坐在階梯邊面向水面看風景 */
-   const side=[-1,1,-1,1][si],stepI=[4,3,5,3][si],u=(stepI+0.5)/STAIR_STEPS;
-   const p=stairLocal(isl,a,u),tx=-Math.sin(a),tz=Math.cos(a);
-   const m=personMesh(pi,false,'sit');m.scale.setScalar(2.2);brightHat(m,pi,true);
-   m.position.set(isl.cx+p.x+tx*side*1.35,stairY(u)+0.02,isl.cz+p.z+tz*side*1.35);
-   const ledge=box(world,1.35,0.62,1.0,'#FFF3D6',m.position.x,stairY(u)-0.29,m.position.z,{shadow:false});
-   ledge.rotation.y=Math.atan2(Math.cos(a),Math.sin(a)); /* 階邊石台，坐者不懸空 */
-   m.rotation.y=Math.atan2(Math.cos(a),Math.sin(a));
-   addStair(m,'stairSit',{a,si,baseY:m.position.y});});
-  /* 兩兩面對面交談：站在梯田邊緣（rf1.06 階面），點頭＋手勢，對話框輪替 */
-  [0.84,2.30].forEach((a0,pairI)=>{const a=a0+((ii*5+pairI*3)%5-2)*0.04; /* v7 聊天組移正面岸邊 */
-   const rf=1.06,cx=isl.cx+Math.cos(a)*isl.rx*rf,cz=isl.cz+Math.sin(a)*isl.rz*rf;
-   const tx=-Math.sin(a),tz=Math.cos(a),texts=STAIR_TXT[isl.k][pairI];
-   const pair=[];
-   [0,1].forEach(role=>{const m=personMesh(pi,false,'chat');m.scale.setScalar(2.2);brightHat(m,pi);
-    const off=role?0.62:-0.62;
-    m.position.set(cx+tx*off,0.45,cz+tz*off);
-    m.rotation.y=Math.atan2(-tx*(role?1:-1),-tz*(role?1:-1));
-    pair.push(addStair(m,'stairChat',{a,pairI,role,baseY:0.45,
-     chatOff:ii*1.7+pairI*2.3,swap:-1}));});
-   const f=speechFlag(texts[0],isl.c,'cloud');f.scale.multiplyScalar(0.62); /* 父層放大後雲朵框維持可讀大小 */
-   f.position.set(0,1.05,0.22);pair[0].add(f);flagSprites.push(f);
-   pair.forEach(m=>{m.userData.bubble=f;m.userData.texts=texts;});});});
+    addPerson(m,'stairWalk',{lv:3,a,si,lane:k?0.19:-0.19,
+     cyc,sp:0.062+((pi*7)%4)*0.006});});});});
  boats.forEach(b=>{if(b.userData.flag)flagSprites.push(b.userData.flag);});
  guide=personMesh(3,true);guide.visible=guideOn;
  const gl=labelSprite('立勛導覽','Guide',0.8,'#18A6F0','#FFFFFF');gl.position.y=1.55;guide.add(gl);
@@ -697,10 +749,10 @@ function islandBtn(label,en,fn,pressed){const b=document.createElement('button')
 function renderIslands(){islBox.innerHTML='';
  islBox.appendChild(islandBtn('總覽','Overview',()=>{focus=null;selected=null;if(window.__stopTour)window.__stopTour();clearTimeout(tourTimer);
   if(highlight)highlight.visible=false;
-  flyTo(0,1,0,innerWidth<640?50:38);renderIslands();renderNums();
+  flyTo(0,1,0,overviewRadius());renderIslands();renderNums();
   document.getElementById('months').style.display='none';},!focus));
  ISLANDS.forEach(isl=>islBox.appendChild(islandBtn(isl.zh,isl.en,()=>{focus=isl;
-  flyTo(isl.cx,GY+0.5,isl.cz,innerWidth/innerHeight<0.7?26:innerWidth/innerHeight<1.1?21:16);renderIslands();renderNums();
+  flyTo(isl.cx,GY+0.5,isl.cz,focusRadius());renderIslands();renderNums();
   document.getElementById('months').style.display=isl.k==='festival'?'flex':'none';},focus===isl)));}
 function renderNums(){const box=document.getElementById('nums');
  if(!focus){box.style.display='none';return;}
@@ -810,7 +862,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
     guideOn?'導覽小人已出現：戴斗笠、穿鹽田白圍裙、手持虱目魚，陪你走五島；點建築會走到作品前站好。':'導覽小人已休息。',
     guideOn?'The guide joins your walk in a bamboo hat and salt-field white apron, holding a milkfish.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v7：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每島岸邊四座階梯有人走上走下、坐在階梯邊看風景、兩兩交談（雲朵對話框輪替台南在地語句）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v7: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with shore-stair life scenes on every island (people walking the steps, sitting by the water, chatting in pairs). Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v8：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層有人漫步、坐休息、兩兩交談（雲朵對話框輪替台南在地語句），四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v8: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (strolling, sitting and chatting in pairs on each level) and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
@@ -889,26 +941,40 @@ function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime()
    if(pt)pt.armL.rotation.x=-0.75+Math.sin(t*3.2+u.ph)*0.25;}});
  stairPeople.forEach(p=>{const u=p.userData,pt=u.parts;
   if(u.pose==='stairWalk'){const phase=(u.cyc+t*u.sp)%2;
-   const uu=0.5-0.5*Math.cos(Math.PI*phase); /* 端點減速轉身 */
+   const uu=0.5-0.5*Math.cos(Math.PI*phase); /* 端點減速停留轉身，慢慢走到水邊 */
    const dir=Math.sin(Math.PI*phase)>=0?1:-1; /* +1 下階、-1 上階 */
    const spd=Math.abs(Math.sin(Math.PI*phase));
    const base=stairLocal(u.isl,u.a,uu),tx=-Math.sin(u.a),tz=Math.cos(u.a);
-   const lat=u.lane*(1-0.55*Math.sin(Math.PI*uu)); /* 靠邊走、中段收攏擦身 */
+   const lat=u.lane*(1-0.4*Math.sin(Math.PI*uu)); /* 靠邊走、中段收攏擦身 */
    p.position.set(u.isl.cx+base.x+tx*lat,
-    stairY(uu)+Math.abs(Math.sin(t*7+u.ph))*0.07*spd,
+    stairY(uu)+Math.abs(Math.sin(t*3.4+u.ph))*0.045*spd,
     u.isl.cz+base.z+tz*lat);
    const ryOut=Math.atan2(Math.cos(u.a),Math.sin(u.a));
    const target=dir>0?ryOut:ryOut+Math.PI;
    let d=((target-p.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
-   p.rotation.y+=d*0.09; /* 平滑轉身 */
-   p.rotation.x=0.07*spd;p.rotation.z=Math.sin(t*7+u.ph)*0.045*spd;
-   const sw=Math.sin(t*7+u.ph)*0.55*spd; /* 左右腳交替換邊 */
+   p.rotation.y+=d*0.07; /* 平滑轉身 */
+   p.rotation.x=0.06*spd;p.rotation.z=Math.sin(t*3.4+u.ph)*0.04*spd;
+   const sw=Math.sin(t*3.4+u.ph)*0.5*spd; /* 左右腳交替換邊，步頻配合慢走 */
    if(pt){pt.legL.rotation.x=sw;pt.legR.rotation.x=-sw;
     pt.armL.rotation.x=-sw*0.8;pt.armR.rotation.x=sw*0.8;}}
-  else if(u.pose==='stairSit'){p.rotation.x=Math.sin(t*1.6+u.ph)*0.05;
+  else if(u.pose==='terraceStroll'){
+   const mid=(u.lo+u.hi)/2,amp=(u.hi-u.lo)/2*0.85;
+   const a=mid+amp*Math.sin(t*u.w+u.ph0),dir=Math.cos(t*u.w+u.ph0)>=0?1:-1;
+   const spd=Math.abs(Math.cos(t*u.w+u.ph0));
+   p.position.set(u.isl.cx+Math.cos(a)*u.isl.rx*u.rf,
+    u.y+0.02+Math.abs(Math.sin(t*4.2+u.ph))*0.04*spd,
+    u.isl.cz+Math.sin(a)*u.isl.rz*u.rf);
+   const target=Math.atan2(-Math.sin(a)*u.isl.rx*dir,Math.cos(a)*u.isl.rz*dir);
+   let d=((target-p.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
+   p.rotation.y+=d*0.08;
+   p.rotation.z=Math.sin(t*4.2+u.ph)*0.04*spd;
+   const sw=Math.sin(t*4.2+u.ph)*0.5*spd;
+   if(pt){pt.legL.rotation.x=sw;pt.legR.rotation.x=-sw;
+    pt.armL.rotation.x=-sw*0.8;pt.armR.rotation.x=sw*0.8;}}
+  else if(u.pose==='terraceSit'){p.rotation.x=Math.sin(t*1.6+u.ph)*0.05;
    p.rotation.z=Math.sin(t*1.1+u.ph)*0.035;
    if(pt&&pt.head)pt.head.rotation.y=Math.sin(t*0.7+u.ph)*0.35;} /* 左右看風景 */
-  else if(u.pose==='stairChat'){
+  else if(u.pose==='terraceChat'){
    const slot=Math.floor((t+u.chatOff)/3.6),speaker=slot%2;
    if(u.role===0&&slot!==u.swap){u.swap=slot;
     if(u.bubble)u.bubble.userData.redraw(u.texts[speaker]);}
@@ -944,7 +1010,7 @@ buildAll();renderIslands();
 if(q.get('guide')==='1'){guideOn=true;guide.visible=true;guide.position.set(1.6,GY,-5.6);}
 const focusKey=q.get('focus');
 if(focusKey){const isl=ISLANDS.find(i=>i.k===focusKey);
- if(isl){focus=isl;cam.tx=isl.cx;cam.tz=isl.cz;cam.ty=GY+0.5;cam.radius=innerWidth/innerHeight<0.7?26:innerWidth/innerHeight<1.1?21:16;
+ if(isl){focus=isl;cam.tx=isl.cx;cam.tz=isl.cz;cam.ty=GY+0.5;cam.radius=focusRadius();
   renderIslands();renderNums();
   if(isl.k==='festival')document.getElementById('months').style.display='flex';}}
 const siteQ=q.get('site');
@@ -955,10 +1021,10 @@ if(bridgeQ){const b=BRIDGES.find(x=>x.zh===bridgeQ);if(b){const A=ISLANDS[b.a],B
  cam.tx=(A.cx+B.cx)/2;cam.tz=(A.cz+B.cz)/2;cam.ty=GY+0.6;cam.radius=13;showBridge(b);}}
 applyCam();animate();
 document.getElementById('loading').style.display='none';
-window.__tc={sites,bridges:BRIDGES,people,shorePeople,stairPeople,flagSprites,stairAngles,cars,boats,select,THREE,scene,camera,
+window.__tc={sites,bridges:BRIDGES,people,shorePeople,stairPeople,flagSprites,stairAngles,terraces:TERRACES,cars,boats,select,THREE,scene,camera,
  get style(){return style},setStyle(k){document.querySelector(`#styles button[data-style="${k}"]`)?.click();}};
 window.__sites=sites;window.__bridges=BRIDGES;
-</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月20日 · 台南建築島 v7 First launched: December 20, 2026 · Tainan Architecture Island v7"><span>最初上架：西元2026年12月20日 · v7</span><span lang="en">First launched: December 20, 2026 · v7</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}
+</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月20日 · 台南建築島 v8 First launched: December 20, 2026 · Tainan Architecture Island v7"><span>最初上架：西元2026年12月20日 · v8</span><span lang="en">First launched: December 20, 2026 · v8</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}
 body.ui-collapsed div.first-launch-badge{display:flex!important}
 @media(max-width:640px){body:not(.ui-collapsed) div.first-launch-badge{display:none!important}div.first-launch-badge{bottom:calc(8px + env(safe-area-inset-bottom))!important}}
 body.card-open div.first-launch-badge,body:has(#info[style*="block"]) div.first-launch-badge,body:has(#sheet[style*="block"]) div.first-launch-badge{display:none!important}</style><script>(function(){var d=document.getElementById('dock');if(!d||!window.ResizeObserver)return;function set(){document.documentElement.style.setProperty('--dockH',(d.offsetParent?d.offsetHeight:0)+'px');}new ResizeObserver(set).observe(d);set();})();</script><script>
@@ -997,7 +1063,7 @@ body.card-open div.first-launch-badge,body:has(#info[style*="block"]) div.first-
  document.head.appendChild(css);
 
  var bar=document.createElement('div');bar.id='uiBar';
- bar.innerHTML='<a href="https://lihsunpeng.github.io/lihsun-studio/?v=63">← 回主網頁<span class="en">Home</span></a>';
+ bar.innerHTML='<a href="https://lihsunpeng.github.io/lihsun-studio/?v=65">← 回主網頁<span class="en">Home</span></a>';
  var toggle=document.createElement('button');toggle.type='button';toggle.id='uiToggle';
  bar.appendChild(toggle);document.body.appendChild(bar);
 
