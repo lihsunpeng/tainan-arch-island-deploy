@@ -77,7 +77,7 @@ body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,bod
 <canvas id="cv"></canvas>
 <div id="loading">台南建築島 3D 載入中…<br>Loading Tainan Architecture Island 3D…</div>
 <div class="bar" id="top">
- <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v15</span></span>
+ <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v16</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -289,13 +289,13 @@ const BOAT_DEFS=[
  {name:'七股號',type:'oyster',kind:'蚵棚船',phrase:'七股蚵仔最新鮮',c:'#3DA764'},
  {name:'黑面琵鷺號',type:'eco',kind:'生態導覽船',phrase:'黑面琵鷺來了！',c:'#1E7A4E'},
  /* v15 立勛勾選7艘歷史船（透明描圖紙蓋原圖描摹，trace 對照 tainan-ships-check） */
- {name:'Batavia 號',type:'voc',kind:'荷蘭VOC大船',phrase:'1624 大員港到了',c:'#E4572E'},
- {name:'台灣成功號',type:'dagong',kind:'明鄭大熕船',phrase:'1661 鹿耳門進港！',c:'#C0392B'},
- {name:'快哨號',type:'kuaishao',kind:'明鄭快哨船',phrase:'十六槳快快划！',c:'#8A5E36'},
- {name:'善字號',type:'tongansuo',kind:'清朝同安梭戰船',phrase:'台灣水師巡哨中',c:'#1565C0'},
- {name:'趕繒號',type:'ganzeng',kind:'清朝趕繒白底船',phrase:'花屁股船尾好亮',c:'#2E9E6B'},
- {name:'紅頭號',type:'redhead2',kind:'人民紅頭戎克船',phrase:'紅頭凸眼出海囉',c:'#D84315'},
- {name:'艋舺號',type:'mengjia',kind:'艋舺獨木舟',phrase:'划進台江內海',c:'#6E4A2A'}];
+ {name:'熱蘭遮號 Zeelandia',type:'voc',kind:'荷蘭VOC東印度船',era:'1624 荷蘭統治',phrase:'1624 宋克抵大員',c:'#E4572E',desc:'真名查證：1624年首任台灣長官宋克搭熱蘭遮號（Zeelandia，澤蘭省之名）抵大員建奧蘭治城，1626年改名熱蘭遮城。原旗Batavia號是同型VOC大船真名，但1628年首航、1629年沉於澳洲外海，從未來台，已更正。功能：遠洋貿易兼武裝，載銀、貨物、士兵往返荷蘭與東印度。',descEn:'Zeelandia carried first governor Sonck to Tayouan in 1624. Batavia was a sister VOC East Indiaman wrecked off Australia in 1629 and never came to Taiwan.'},
+ {name:'大熕船・臺灣船',type:'dagong',kind:'明鄭主力戰船（型名）',era:'1661 明鄭時期',phrase:'1661 鹿耳門進港！',c:'#C0392B',desc:'型名非鄭成功座艦真名：大熕船是鄭氏主力三桅炮船，荷蘭人稱戎克／臺灣船，容兵約三百、樓堞鐵葉、水車助航。1661年鄭成功船隊經鹿耳門入台江圍熱蘭遮城。「臺灣成功號」是2010年依1706年《唐船之圖》臺灣船1:1仿古復原的現代船名，2023年已拆除。',descEn:'Dagong was the Zheng fleet main warship type in 1661; Taiwan Cheng-Kung Hao was a modern 2010 replica name.'},
+ {name:'快哨船（型名）',type:'kuaishao',kind:'明鄭快哨船',era:'1661 明鄭時期',phrase:'十六槳快快划！',c:'#8A5E36',desc:'型名，查無單艘真名：吃水淺、旁設十六槳、轉旋迅疾，功能偵察、通信、載陸師登陸，是鄭氏八種戰船之一。',descEn:'Kuaishao type: shallow draft, sixteen oars, for scouting, messages and landing troops.'},
+ {name:'善字號同安梭',type:'tongansuo',kind:'清朝台灣水師戰船',era:'1805 清朝官船',phrase:'台灣水師巡哨中',c:'#1565C0',desc:'字號編制非單艘名：嘉慶十年（1805）添造台灣水師大同安梭船30艘編為善字號，分台灣協中左右三營。同安梭源自廈門白底商船，三桅梭形快船，嘉慶道光年間水師主力，巡哨緝盜護航。',descEn:'In 1805 thirty Taiwan navy tongansuo warships were grouped under the Shan character designation.'},
+ {name:'趕繒船（白底船）',type:'ganzeng',kind:'清朝趕繒戰船（型名）',era:'1683 清朝官船',phrase:'花屁股船尾好亮',c:'#2E9E6B',desc:'型名：大型福船，船底塗白灰防蟲稱白底船，船尾吉祥彩繪稱花屁股。1683年施琅征澎湖率趕繒船103艘；後因笨重，1795年起改同安梭式。功能戰船兼運輸捕魚。',descEn:'Ganzeng type, white-bottomed warship; 103 sailed with Shi Lang to Penghu in 1683.'},
+ {name:'紅頭船（紅頭仔）',type:'redhead2',kind:'人民紅頭戎克船',era:'清代至近代 人民船隻',phrase:'紅頭凸眼出海囉',c:'#D84315',desc:'俗名非單艘名：船頭雙大眼塗紅漆得名，又稱紅船、紅頭仔，單桅平底小型木造貨運船，吃水淺可溯河入港，載貨往來河海口。',descEn:'Red-head junk named for red-painted bow eyes; shallow-draft cargo boat.'},
+ {name:'艋舺獨木舟 Banka',type:'mengjia',kind:'原住民獨木舟',era:'原住民時期 人民船隻',phrase:'划進台江內海',c:'#6E4A2A',desc:'名稱由來：凱達格蘭語Banka即獨木舟，漢人譯音艋舺，後成台北地名；整木鑿成，載農獵產品沿河交易。台江一帶西拉雅人亦用獨木舟往來潟湖。非單艘船名。',descEn:'Banka means dugout canoe in Ketagalan; the word later became the place name Mengjia.'}];
 const BOAT_NAMES=BOAT_DEFS.map(b=>b.name);
 
 
@@ -2196,8 +2196,9 @@ function showActor(u){if(u.type==='person')showInfo('島民 Islander '+(u.idx+1)
  else if(u.type==='car')showInfo((u.scooter?'機車 Scooter ':'汽車 Car ')+(u.idx+1),'Tainan Traffic',
   u.bridge?('橋上行駛 On '+u.bridge.zh):(u.isl.zh+'環島路 Ring road'),'',
   '車輛在橋面與環島路上行駛，載具比例約 0.425，不互相重疊。','Driving on bridges and ring roads.');
- else if(u.type==='boat')showInfo('船 Boat '+(u.idx+1),'Tainan Coast',
-  '台南海線 Tainan coast','','船在五島外海航行，安平、七股一帶的海線意象。','Sailing around the five islands.');
+ else if(u.type==='boat'){const d=BOAT_DEFS[u.idx%BOAT_DEFS.length];
+  showInfo(d.name,d.kind,(d.era||'台南海線 Tainan coast'),'',
+  (d.desc||'船在五島外海航行，安平、七股一帶的海線意象。'),(d.descEn||'Sailing around the five islands.'));}
  else if(u.type==='guide')showInfo('立勛導覽 Guide','Lihsun Q Guide','導覽小人 Guide','','立勛 Q 版導覽小人戴斗笠、穿鹽田白圍裙、手持虱目魚，陪你走五島，點建築時會走到作品前站好。','Your Q guide wears a bamboo hat and a salt-field white apron, holding a milkfish, and walks up to each site.');}
 const islBox=document.getElementById('islands');
 function islandBtn(label,en,fn,pressed){const b=document.createElement('button');
@@ -2318,7 +2319,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
     guideOn?'導覽小人已出現：戴斗笠、穿鹽田白圍裙、手持虱目魚，陪你走五島；點建築會走到作品前站好。':'導覽小人已休息。',
     guideOn?'The guide joins your walk in a bamboo hat and salt-field white apron, holding a milkfish.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v15：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），十六艘具名台南船（原九艘在地船＋立勛勾選七艘歷史船：Batavia VOC大船/台灣成功號大熕船/快哨號/善字號同安梭/趕繒號/紅頭號/艋舺號，照透明描圖紙描摹線建模）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10時光古蹟島18棟、v11第1批美食市場島20棟、v12第2批現代島20棟、v13第3批當代島27棟、v14第4批節慶島20件照描圖紙描摹線重做真量體（台基+深度牆體+屋頂剖面+開口節奏+標誌特徵+邊框描邊+滴管色票），105件全數真量體完成。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v15: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 History 18, v11 batch 1 Food 20 v12 batch 2 Modern 20 v13 batch 3 Contemporary 27 and v14 batch 4 Festival 20 rebuilt as true volumes traced from photos (arches and eaves sweep up); all 105 sites are now true volumes. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and sixteen named Tainan boats (nine local boats plus seven historical boats chosen by Lihsun: Batavia VOC ship, Taiwan Chenggong dagong ship, kuaishao, Shanzih tongansuo warship, ganzeng, red-head junk and mengjia dugout canoe, modelled from transparent tracing-paper outlines) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v16：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），十六艘具名台南船（原九艘在地船＋立勛勾選七艘歷史船：熱蘭遮號Zeelandia/大熕船臺灣船/快哨船/善字號同安梭/趕繒船/紅頭船/艋舺獨木舟（v16依歷史真相更名並加年代功能說明：Batavia未曾來台、臺灣成功號為現代仿古名、型名與字號明標），照透明描圖紙描摹線建模）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10時光古蹟島18棟、v11第1批美食市場島20棟、v12第2批現代島20棟、v13第3批當代島27棟、v14第4批節慶島20件照描圖紙描摹線重做真量體（台基+深度牆體+屋頂剖面+開口節奏+標誌特徵+邊框描邊+滴管色票），105件全數真量體完成。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v16: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 History 18, v11 batch 1 Food 20 v12 batch 2 Modern 20 v13 batch 3 Contemporary 27 and v14 batch 4 Festival 20 rebuilt as true volumes traced from photos (arches and eaves sweep up); all 105 sites are now true volumes. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and sixteen named Tainan boats (nine local boats plus seven historical boats chosen by Lihsun: Zeelandia, dagong Taiwan ship, kuaishao, Shan-designation tongansuo, ganzeng, red-head junk and Banka dugout canoe, renamed in v16 per verified history with era and function notes, modelled from transparent tracing-paper outlines) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
@@ -2483,7 +2484,7 @@ document.getElementById('loading').style.display='none';
 window.__tc={sites,bridges:BRIDGES,people,shorePeople,stairPeople,flagSprites,stairAngles,terraces:TERRACES,cars,boats,select,THREE,scene,camera,
  get style(){return style},setStyle(k){document.querySelector(`#styles button[data-style="${k}"]`)?.click();}};
 window.__sites=sites;window.__bridges=BRIDGES;
-</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月20日 · 台南建築島 v15 First launched: December 20, 2026 · Tainan Architecture Island v10"><span>最初上架：西元2026年12月20日 · v15</span><span lang="en">First launched: December 20, 2026 · v15</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}
+</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月20日 · 台南建築島 v15 First launched: December 20, 2026 · Tainan Architecture Island v16"><span>最初上架：西元2026年12月20日 · v16</span><span lang="en">First launched: December 20, 2026 · v16</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}
 body.ui-collapsed div.first-launch-badge{display:flex!important}
 @media(max-width:640px){body:not(.ui-collapsed) div.first-launch-badge{display:none!important}div.first-launch-badge{bottom:calc(8px + env(safe-area-inset-bottom))!important}}
 body.card-open div.first-launch-badge,body:has(#info[style*="block"]) div.first-launch-badge,body:has(#sheet[style*="block"]) div.first-launch-badge{display:none!important}</style><script>(function(){var d=document.getElementById('dock');if(!d||!window.ResizeObserver)return;function set(){document.documentElement.style.setProperty('--dockH',(d.offsetParent?d.offsetHeight:0)+'px');}new ResizeObserver(set).observe(d);set();})();</script><script>
@@ -2522,7 +2523,7 @@ body.card-open div.first-launch-badge,body:has(#info[style*="block"]) div.first-
  document.head.appendChild(css);
 
  var bar=document.createElement('div');bar.id='uiBar';
- bar.innerHTML='<a href="https://lihsunpeng.github.io/lihsun-studio/?v=65">← 回主網頁<span class="en">Home</span></a>';
+ bar.innerHTML='<a href="https://lihsunpeng.github.io/lihsun-studio/?v=67">← 回主網頁<span class="en">Home</span></a>';
  var toggle=document.createElement('button');toggle.type='button';toggle.id='uiToggle';
  bar.appendChild(toggle);document.body.appendChild(bar);
 
