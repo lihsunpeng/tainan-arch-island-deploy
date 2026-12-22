@@ -77,7 +77,7 @@ body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,bod
 <canvas id="cv"></canvas>
 <div id="loading">台南建築島 3D 載入中…<br>Loading Tainan Architecture Island 3D…</div>
 <div class="bar" id="top">
- <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v10</span></span>
+ <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v11</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -520,7 +520,160 @@ function buildHistorySite(s){
  badge.position.set(-0.78,0.42,0.82);badge.raycast=()=>{};g.add(badge); /* 編號牌 */
  return g;}
 
-function buildSite(s){return s.island==='history'?buildHistorySite(s):buildSiteBoard(s);}
+/* ===== v11 第1批：美食市場島20棟真量體重做（照描圖紙描摹線建模，trace 對照） =====
+   曲線方向守則：拱門弧向上拱、燕尾/簷角上翹、遮雨棚前緣微上揚——與描摹紅箭頭同向。
+   色票取自勾選頁輪廓 SVG 滴管填色（outlines/dining-*.svg），四風格共用輪廓只換表皮。 */
+function signBoard(p,w,h,c,x,y,z){bx(p,w,h,0.06,c,x,y,z);
+ bx(p,w*0.82,h*0.5,0.065,'#FFF9EE',x,y,z+0.004,{noEdge:true});}
+function awning(p,w,c,x,y,z){const a=bx(p,w,0.045,0.42,c,x,y,z);a.rotation.x=0.32; /* 前緣低、後緣高，棚面向上揚 */
+ const lip=bx(p,w,0.09,0.04,c,x,y-0.085,z+0.2);lip.rotation.x=-0.25;return a;} /* 前緣微上翹 */
+function shopHouse(p,o){const {w=1.1,d=0.9,h=1.05,wall='#F5EFE0',roofC='#8A5E36',signC='#C93D3D',
+  x=0,z=-0.08,y0=0.1,kind='hard',bays=3,awn=true,flat=false}=o;
+ bx(p,w+0.16,0.1,d+0.18,'#CFC4A8',x,y0-0.05,z); /* 台基 */
+ bx(p,w,h,d,wall,x,y0+h/2,z); /* 深度牆體 */
+ const fz=z+d/2;
+ bx(p,w*0.94,h*0.42,0.05,'#3A2A20',x,y0+h*0.24,fz+0.01,{noEdge:true}); /* 店面凹入 */
+ for(let i=0;i<bays;i++){const dx=x-w/2+w*(i+0.5)/bays;
+  bx(p,w/bays*0.6,h*0.36,0.06,'#6B4A2F',dx,y0+h*0.21,fz+0.04,{noEdge:true});} /* 開口節奏 */
+ for(let i=0;i<bays;i++){const dx=x-w/2+w*(i+0.5)/bays;
+  bx(p,w/bays*0.52,h*0.3,0.05,'#33566B',dx,y0+h*0.72,fz+0.02,{noEdge:true});
+  bx(p,w/bays*0.52,0.05,0.06,'#FFF9EE',dx,y0+h*0.72,fz+0.03,{noEdge:true});} /* 二樓窗列 */
+ [-1,1].forEach(s=>{for(let i=0;i<2;i++)
+  bx(p,0.04,0.24,0.26,'#33566B',x+s*(w/2+0.01),y0+h*0.66,z-d/4+i*d/2,{noEdge:true});}); /* 側窗 */
+ signBoard(p,w*0.92,0.2,signC,x,y0+h*0.5,fz+0.07); /* 招牌 */
+ if(awn)awning(p,w*0.96,signC,x,y0+h*0.4,fz+0.14);
+ if(flat){bx(p,w+0.08,0.09,d+0.08,roofC,x,y0+h+0.045,z);} /* 女兒牆平頂 */
+ else roofMass(p,w+0.26,0.3,d+0.3,roofC,x,y0+h+0.02,z,kind);
+ return y0+h;}
+function stallRow(p,colors,z=0.52,s=0.82){colors.forEach((c,i)=>{
+ const st=stall(p,-0.62+i*(1.24/Math.max(1,colors.length-1)),z,c);st.scale.setScalar(s);});}
+function bowlSign(p,x,y,z,c='#FFF9EE'){const b=cy2(p,0.17,0.09,0.11,c,x,y,z,{seg:18});
+ sph(p,0.13,'#E8A04A',x,y+0.06,z,{shadow:false});return b;}
+function fishSign(p,x,y,z,c='#3686BD'){const f=sph(p,0.15,c,x,y,z);f.scale.set(1.7,0.62,0.4);
+ const t=cone(p,0.11,0.2,c,x-0.32,y,z,{seg:4});t.rotation.z=Math.PI/2;t.scale.z=0.35;
+ sph(p,0.035,'#263238',x+0.16,y+0.04,z+0.05,{shadow:false});}
+function streetRow(p,specs){let x=-0.78;const total=specs.reduce((a,s)=>a+s.w,0);x=-total/2;
+ specs.forEach(s=>{shopHouse(p,{...s,x:x+s.w/2,z:-0.14});x+=s.w+0.02;});
+ bx(p,total+0.15,0.05,0.5,'#B9A888',0,0.13,0.48); /* 石板街道 */
+ lanternString(p,-0.8,1.55,0.42,0.8,1.55,0.42,7);}
+const FOOD_BUILD=[
+ /* 食01 西市場：拱廊長棟＋中央八角樓亭尖頂（灰綠洗石子） */
+ g=>{bx(g,1.7,0.72,0.95,'#E5E8E5',0,0.46,-0.14);
+  archWall(g,1.7,0.72,0.18,'#9AA39D',0.34,0.58,-0.52,0.1,0.42);
+  archWall(g,1.7,0.72,0.18,'#9AA39D',0.34,0.58,0.52,0.1,0.42);
+  bx(g,0.72,0.72,0.18,'#8E9084',0,0.46,0.42);
+  for(let i=0;i<5;i++)bx(g,0.16,0.22,0.05,'#63666F',-0.64+i*0.32,0.62,0.52,{noEdge:true});
+  roofMass(g,1.86,0.3,1.1,'#63666F',0,0.84,-0.14,'hip');
+  cy2(g,0.34,0.38,0.42,'#E5E8E5',0,1.28,-0.14,{seg:8}); /* 八角樓亭 */
+  const cap=cone(g,0.46,0.4,'#87826A',0,1.68,-0.14,{seg:8});edgeOf(cap);
+  sph(g,0.055,'#F6C46E',0,1.92,-0.14,{shadow:false});
+  signBoard(g,0.8,0.18,'#2E5D43',0,0.98,0.55);},
+ /* 食02 東菜市：日式市場大屋頂＋入口招牌＋攤列 */
+ g=>{bx(g,1.55,0.68,0.95,'#DCE8EA',0,0.44,-0.18);
+  bx(g,1.4,0.4,0.05,'#26372D',0,0.32,0.31,{noEdge:true});
+  for(let i=0;i<5;i++)cy2(g,0.04,0.045,0.62,'#565E66',-0.64+i*0.32,0.41,0.36,{seg:8,noEdge:true});
+  roofMass(g,1.78,0.42,1.16,'#2E5D43',0,0.8,-0.18,'hip');
+  signBoard(g,1.0,0.24,'#D9B45C',0,1.02,0.42);
+  stallRow(g,['#D9B45C','#2E5D43','#C93D3D'],0.62,0.72);},
+ /* 食03 水仙宮市場：廟前市場，燕尾小廟＋彩色攤棚 */
+ g=>{hall(g,{w:1.05,d:0.7,h:0.58,z:-0.32,y0:0.1,doors:3,kind:'swallow',roofC:'#AF445A',wall:'#F5F2EC',roofH:0.34});
+  lion(g,-0.62,0.08,0.85);lion(g,0.62,0.08,0.85);
+  lanternRow(g,0,0.78,0.06,5,0.8,'#C93D3D');
+  stallRow(g,['#7A9A4D','#F2D06B','#AF445A','#4FA873'],0.58,0.78);},
+ /* 食04 沙卡里巴：康樂市場拱廊街屋＋彩色招牌列 */
+ g=>{streetRow(g,[{w:0.52,h:0.95,wall:'#E8E2D4',roofC:'#6373AB',signC:'#C93D3D',bays:1},
+   {w:0.52,h:1.1,wall:'#F3E9D2',roofC:'#4FA873',signC:'#6373AB',bays:1},
+   {w:0.52,h:0.95,wall:'#DADADC',roofC:'#C96F3D',signC:'#2E5D43',bays:1}]);
+  archWall(g,0.5,0.62,0.14,'#E8E2D4',0.3,0.5,0,0.1,0.66);}, /* 市場入口拱 */
+ /* 食05 神農街：清代街屋列＋紅燈籠＋石板路 */
+ g=>{streetRow(g,[{w:0.5,h:1.0,wall:'#E8D9BE',roofC:'#A94F4D',signC:'#8F2D12',bays:1,kind:'swallow'},
+   {w:0.54,h:1.18,wall:'#F1DCB4',roofC:'#7E8A8E',signC:'#A94F4D',bays:2,kind:'swallow'},
+   {w:0.5,h:1.0,wall:'#E5D3B3',roofC:'#5E564E',signC:'#2E5D43',bays:1,kind:'swallow'}]);},
+ /* 食06 國華友愛商圈：舶來品街現代店面＋大招牌遮棚 */
+ g=>{streetRow(g,[{w:0.54,h:1.05,wall:'#CFD98F',roofC:'#6E7A82',signC:'#C93D3D',bays:1,flat:true},
+   {w:0.54,h:1.22,wall:'#F5EFE0',roofC:'#D8A7A0',signC:'#18A6F0',bays:1,flat:true},
+   {w:0.54,h:1.05,wall:'#E8B48C',roofC:'#6E7A82',signC:'#E8A04A',bays:1,flat:true}]);},
+ /* 食07 安平老街：延平街街屋＋劍獅＋黃紅招牌 */
+ g=>{streetRow(g,[{w:0.52,h:0.98,wall:'#F5EFE0',roofC:'#8AA0A8',signC:'#C0392B',bays:1},
+   {w:0.54,h:1.14,wall:'#F2D06B',roofC:'#A94F4D',signC:'#C0392B',bays:2},
+   {w:0.52,h:0.98,wall:'#E8E2D4',roofC:'#5E564E',signC:'#2E5D43',bays:1}]);
+  bx(g,0.3,0.34,0.06,'#C0392B',0,1.42,0.3); /* 劍獅牌 */
+  sph(g,0.09,'#F6C46E',0,1.42,0.35,{shadow:false});},
+ /* 食08 度小月：老店街屋＋擔仔攤車＋紅招牌 */
+ g=>{shopHouse(g,{w:1.15,h:1.12,wall:'#F5EFE0',roofC:'#3A2A20',signC:'#B80D01',bays:3});
+  bx(g,0.62,0.3,0.4,'#C97B3D',-0.42,0.3,0.62); /* 擔仔攤 */
+  cy2(g,0.16,0.16,0.05,'#263238',-0.62,0.16,0.62,{seg:14}).rotation.x=Math.PI/2;
+  cy2(g,0.16,0.16,0.05,'#263238',-0.22,0.16,0.62,{seg:14}).rotation.x=Math.PI/2;
+  bowlSign(g,-0.42,0.52,0.62);lanternRow(g,0.45,0.72,0.66,3,0.5,'#B80D01');},
+ /* 食09 花園夜市：大招牌門架＋雙排攤位＋燈串 */
+ g=>{[-0.78,0.78].forEach(x=>cy2(g,0.05,0.06,1.35,'#C96F3D',x,0.78,0.55,{seg:10}));
+  signBoard(g,1.7,0.34,'#C96F3D',0,1.52,0.55);
+  lanternString(g,-0.8,1.28,0.55,0.8,1.28,0.55,9);
+  stallRow(g,['#E4572E','#F6C46E','#3DA764','#18A6F0'],0.18,0.85);
+  stallRow(g,['#7B5EA7','#E8A04A','#C93D3D'],0.68,0.8);},
+ /* 食10 武聖夜市：武聖廟前夜市，廟門＋攤列燈串 */
+ g=>{hall(g,{w:1.15,d:0.68,h:0.6,z:-0.36,y0:0.1,doors:3,kind:'swallow',roofC:'#D93A3A',wall:'#F5EFE0',roofH:0.34});
+  lanternRow(g,0,0.8,-0.0,5,0.85,'#D93A3A');
+  lanternString(g,-0.82,1.3,0.5,0.82,1.3,0.5,9);
+  stallRow(g,['#D93A3A','#F6C46E','#3DA764','#18A6F0'],0.58,0.8);},
+ /* 食11 予島：低調現代餐廳，灰米量體＋庭院綠意 */
+ g=>{bx(g,1.35,0.1,1.05,'#C4BFAF',0,0.15,-0.1);
+  bx(g,1.2,0.78,0.88,'#EDE8DC',0,0.59,-0.16);
+  bx(g,0.95,0.5,0.05,'#38363B',-0.08,0.5,0.29,{noEdge:true}); /* 落地玻璃 */
+  bx(g,1.34,0.1,1.0,'#978A76',0,1.03,-0.16); /* 薄屋頂板 */
+  bx(g,0.5,0.34,0.05,'#978A76',0.42,0.72,0.3,{noEdge:true});
+  tree(g,-0.72,0.42,0.8,'#5FA85C');tree(g,0.74,0.38,0.65,'#3DA764');
+  signBoard(g,0.44,0.16,'#978A76',0.42,1.22,0.32);},
+ /* 食12 阿美飯店：餐廳樓＋紅招牌＋遮棚 */
+ g=>{shopHouse(g,{w:1.3,h:1.18,wall:'#E8E6E1',roofC:'#6C717A',signC:'#AA0E30',bays:3,flat:true});
+  bowlSign(g,0.52,1.42,0.42,'#AA0E30');lanternRow(g,-0.45,0.78,0.62,3,0.45,'#AA0E30');},
+ /* 食13 西羅殿牛肉湯：廟旁小吃店＋黃招牌＋湯碗 */
+ g=>{shopHouse(g,{w:1.05,h:0.98,x:-0.24,wall:'#F5EFE0',roofC:'#834D3F',signC:'#E8AC13',bays:2});
+  hall(g,{w:0.55,d:0.6,h:0.66,x:0.62,z:-0.2,y0:0.1,doors:1,kind:'swallow',roofC:'#AF445A',wall:'#E8D9BE',roofH:0.28});
+  bowlSign(g,-0.55,1.28,0.45,'#E8AC13');},
+ /* 食14 阿興虱目魚：店面＋虱目魚招牌（綠藍） */
+ g=>{shopHouse(g,{w:1.25,h:1.05,wall:'#E1E1DE',roofC:'#3686BD',signC:'#2E7D6B',bays:3,flat:true});
+  fishSign(g,0,1.42,0.45,'#94C498');},
+ /* 食15 葉家小卷米粉：白店面＋小卷意象 */
+ g=>{shopHouse(g,{w:1.2,h:1.02,wall:'#ECECEB',roofC:'#798383',signC:'#C93D3D',bays:3,flat:true});
+  const sq=cone(g,0.14,0.42,'#EAC5DF',0.48,1.38,0.42,{seg:12});edgeOf(sq); /* 小卷身 */
+  for(let i=0;i<4;i++){const t=cy2(g,0.02,0.03,0.22,'#EAC5DF',0.4+i*0.055,1.1,0.42,{seg:6,noEdge:true});t.rotation.z=0.25-i*0.16;}
+  bowlSign(g,-0.48,1.3,0.45);},
+ /* 食16 一味品碗粿：紅黃招牌＋大碗粿碗 */
+ g=>{shopHouse(g,{w:1.25,h:1.05,wall:'#F5EFE0',roofC:'#283641',signC:'#DD233F',bays:3,flat:true});
+  bowlSign(g,0,1.45,0.45,'#E7B50D');},
+ /* 食17 落成米糕：深綠招牌店面＋米糕筒 */
+ g=>{shopHouse(g,{w:1.2,h:1.05,wall:'#DADCE5',roofC:'#955C39',signC:'#13523B',bays:3,flat:true});
+  cy2(g,0.15,0.17,0.26,'#DAC199',0.5,1.38,0.42,{seg:14}); /* 米糕筒 */
+  sph(g,0.09,'#BB9455',0.5,1.54,0.42,{shadow:false});},
+ /* 食18 竹記冬菜鴨：黃招牌＋鴨意象 */
+ g=>{shopHouse(g,{w:1.2,h:1.05,wall:'#F5F2EC',roofC:'#4A423E',signC:'#E58E27',bays:3,flat:true});
+  const body=sph(g,0.17,'#EEE586',0.48,1.36,0.42);body.scale.set(1.35,0.85,0.8);
+  sph(g,0.1,'#EEE586',0.72,1.52,0.42);
+  const bill=bx(g,0.16,0.05,0.09,'#E58E27',0.85,1.5,0.42,{noEdge:true});bill.rotation.z=-0.15;},
+ /* 食19 阿霞飯店：老餐廳＋紅蟳意象 */
+ g=>{shopHouse(g,{w:1.35,h:1.2,wall:'#F3E3D3',roofC:'#854F2A',signC:'#FA3138',bays:3});
+  const crab=sph(g,0.16,'#FA3138',0,1.62,0.4);crab.scale.set(1.5,0.62,0.8); /* 紅蟳 */
+  [-1,1].forEach(s=>{sph(g,0.09,'#FA3138',s*0.32,1.66,0.42);
+   for(let i=0;i<3;i++){const leg=cy2(g,0.018,0.018,0.24,'#FA3138',s*(0.26+i*0.05),1.5,0.4,{seg:6,noEdge:true});leg.rotation.z=s*0.9;}});},
+ /* 食20 新化老街：洋樓街屋列，拱窗＋山牆女兒牆 */
+ g=>{streetRow(g,[{w:0.52,h:1.12,wall:'#C0C6D4',roofC:'#2E8780',signC:'#363131',bays:1,flat:true},
+   {w:0.54,h:1.3,wall:'#E8E6E1',roofC:'#999898',signC:'#2E8780',bays:2,flat:true},
+   {w:0.52,h:1.12,wall:'#B0B8B6',roofC:'#2E8780',signC:'#A94F4D',bays:1,flat:true}]);
+  [-0.55,0,0.55].forEach(x=>{const ped=add(g,prismGeo(0.44,0.2,0.16),'#E8E6E1',x,1.32,0.28);edgeOf(ped);});} /* 山牆 */
+];
+function buildFoodSite(s){
+ const g=new THREE.Group();g.position.set(s.x,GY,s.z);g.rotation.y=(s.col-2)*0.05;
+ const baseC=style==='cute'?'#FDE9A8':style==='block'?'#7DB8E8':style==='toy'?'#F6C46E':'#E7DCC4';
+ bx(g,1.86,0.1,1.55,baseC,0,0.05,0);
+ if(style==='block'){for(let i=-2;i<=2;i++)cy2(g,0.08,0.08,0.09,baseC,i*0.38,0.15,0.68,{seg:10,noEdge:true});}
+ FOOD_BUILD[s.no-1](g);
+ tree(g,-0.98,-0.55,0.62);tree(g,0.98,-0.55,0.55,'#5FA85C');
+ const badge=labelSprite(String(s.no).padStart(2,'0'),null,0.34,'#E8A04A','#FFFFFF');
+ badge.position.set(-0.78,0.42,0.82);badge.raycast=()=>{};g.add(badge);
+ return g;}
+
+function buildSite(s){return s.island==='history'?buildHistorySite(s):s.island==='dining'?buildFoodSite(s):buildSiteBoard(s);}
 const CLOTH=['#E4572E','#18A6F0','#3DA764','#F6C46E','#7B5EA7','#E8A04A','#2E9E6B','#C8553D'];
 const SKIN=['#F2C49B','#E8B088','#D99A6C','#C68642'];
 function personMesh(i,big=false,pose='stand'){const g=new THREE.Group();const c=CLOTH[i%CLOTH.length];
@@ -1159,7 +1312,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
     guideOn?'導覽小人已出現：戴斗笠、穿鹽田白圍裙、手持虱目魚，陪你走五島；點建築會走到作品前站好。':'導覽小人已休息。',
     guideOn?'The guide joins your walk in a bamboo hat and salt-field white apron, holding a milkfish.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v10：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），九艘具名台南船（戎克船/紅頭船/漁船/鹽筏/燈船/帆船/渡輪/蚵棚船/生態船）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10原型：時光古蹟島18棟照描圖紙描摹線重做真量體（基座+深度牆體+屋頂剖面+燕尾上翹+拱門洞），其餘四島87棟待立勛確認方向後再做。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v10: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 prototype: the 18 History-island buildings rebuilt as true volumes traced from photos (swallowtail ridges sweep up); the other 87 await approval. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and nine named Tainan boats (junk, red-head, fishing, salt raft, lantern, sail, ferry, oyster and eco boats) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v11：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），九艘具名台南船（戎克船/紅頭船/漁船/鹽筏/燈船/帆船/渡輪/蚵棚船/生態船）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10時光古蹟島18棟、v11第1批美食市場島20棟照描圖紙描摹線重做真量體（台基+深度牆體+屋頂剖面+開口節奏+標誌特徵+邊框描邊+滴管色票），其餘三島67棟依序重做中。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v11: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 History 18 and v11 batch 1 Food 20 rebuilt as true volumes traced from photos (arches and swallowtail ridges sweep up); the remaining 67 follow in batches. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and nine named Tainan boats (junk, red-head, fishing, salt raft, lantern, sail, ferry, oyster and eco boats) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
