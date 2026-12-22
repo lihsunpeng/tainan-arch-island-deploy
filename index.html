@@ -77,7 +77,7 @@ body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,bod
 <canvas id="cv"></canvas>
 <div id="loading">台南建築島 3D 載入中…<br>Loading Tainan Architecture Island 3D…</div>
 <div class="bar" id="top">
- <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v9</span></span>
+ <span class="ttl">台南建築島 <span class="en">TAINAN ARCHITECTURE ISLAND · 五島105件+8橋 WebGL 3D v10</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -298,7 +298,7 @@ function templeRoof(p,w,y,d,c=TILE){roof(p,w,0.34,d,c,0,y,0);
  [-1,1].forEach(s=>{const e=box(p,0.42,0.08,0.16,c,s*(w/2-0.02),y+0.30,0);e.rotation.z=s*0.62; /* 燕尾 upturned eaves */
   sph(p,0.07,'#F6C46E',s*(w/2+0.14),y+0.44,0,{shadow:false});});
  sph(p,0.1,'#3DA764',0,y+0.5,0,{shadow:false});}
-function buildSite(s){const g=new THREE.Group();g.position.set(s.x,GY,s.z);
+function buildSiteBoard(s){const g=new THREE.Group();g.position.set(s.x,GY,s.z);
  g.rotation.y=(s.col-2)*0.05;
  const frameC=style==='cute'?'#F28BB4':style==='block'?'#263238':style==='toy'?'#E4572E':'#2B2B2B';
  const baseC=style==='cute'?'#FDE9A8':style==='block'?'#7DB8E8':style==='toy'?'#F6C46E':'#E7DCC4';
@@ -325,6 +325,202 @@ function buildSite(s){const g=new THREE.Group();g.position.set(s.x,GY,s.z);
  if(style==='cute'){sph(g,0.1,'#F7B8CC',-0.92,1.62,0);sph(g,0.1,'#A9D7F5',0.92,1.62,0);}
  tree(g,-1.05,0.42,0.75);tree(g,1.05,0.42,0.65,'#5FA85C');
  return g;}
+/* ===== v10 原型：時光古蹟島18棟真量體重做（照描圖紙描摹線建模，trace/ 對照） =====
+   曲線方向守則：燕尾脊兩端上翹、簷角上翹、拱門弧向上拱——與描摹紅箭頭同向。
+   其餘四島87棟本輪不動（仍用 buildSiteBoard 輪廓板），待立勛確認原型方向。 */
+function frameCol(){return style==='cute'?'#C2557F':style==='block'?'#263238':style==='toy'?'#8F2D12':'#2B2B2B';}
+function edgeOf(m){const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,24),
+ new THREE.LineBasicMaterial({color:new THREE.Color(frameCol())}));e.raycast=()=>{};m.add(e);return m;}
+function bx(p,w,h,d,c,x,y,z,o={}){const m=box(p,w,h,d,c,x,y,z,o);if(!o.noEdge)edgeOf(m);return m;}
+function cy2(p,rt,rb,h,c,x,y,z,o={}){const m=cyl(p,rt,rb,h,c,x,y,z,o);if(!o.noEdge)edgeOf(m);return m;}
+/* 屋頂量體：kind swallow=燕尾脊(兩端上翹) hip=歇山 hard=硬山；四風格共用輪廓只換表皮 */
+function roofMass(p,w,h,d,c,x,y,z,kind='swallow'){
+ if(style==='block'){bx(p,w,h*0.5,d,c,x,y+h*0.25,z);bx(p,w*0.64,h*0.5,d*0.64,c,x,y+h*0.75,z);
+  for(let i=-1;i<=1;i++)cy2(p,0.08,0.08,0.09,c,x+i*w*0.27,y+h*1.04,z,{seg:10,noEdge:true});return y+h;}
+ if(style==='cute'){const m=cone(p,Math.max(w,d)*0.74,h*1.3,c,x,y+h*0.6,z,{seg:4,ry:Math.PI/4});
+  m.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));edgeOf(m);
+  sph(p,0.07,'#F6C46E',x,y+h*1.28,z,{shadow:false});return y+h*1.25;}
+ const m=add(p,prismGeo(w,h,d),c,x,y,z);edgeOf(m);
+ bx(p,w*1.02,0.055,d*1.04,c,x,y+0.02,z); /* 簷口外挑 slab */
+ if(kind==='hip'){ /* 歇山：下層裙簷 + 兩端山花收分 */
+  bx(p,w*0.99,0.05,d*1.16,c,x,y+h*0.34,z);
+  [-1,1].forEach(s=>{const gable=bx(p,0.05,h*0.52,d*0.52,'#F1DCB4',x+s*(w/2-0.09),y+h*0.62,z);gable.rotation.z=s*0.0;});}
+ /* 脊樑 */
+ cy2(p,0.045,0.045,w*0.94,'#E8A04A',x,y+h+0.03,z,{rz:Math.PI/2,seg:8,noEdge:true});
+ if(kind==='swallow'){ /* 燕尾：脊兩端斜上翹（描摹箭頭方向：向上彎） */
+  [-1,1].forEach(s=>{const tail=bx(p,0.34,0.07,0.13,c,x+s*(w/2+0.05),y+h+0.13,z);
+   tail.rotation.z=s*0.62; /* 外端抬高=上翹，不可反 */
+   sph(p,0.055,'#F6C46E',x+s*(w/2+0.20),y+h+0.24,z,{shadow:false});});
+  sph(p,0.075,'#3DA764',x,y+h+0.13,z,{shadow:false}); /* 脊中剪黏 */
+ }else{ /* 歇山/硬山簷角上翹 */
+  [-1,1].forEach(sx=>[-1,1].forEach(sz=>{
+   const tip=bx(p,0.2,0.05,0.1,c,x+sx*(w/2+0.02),y+0.1,z+sz*(d/2-0.02));
+   tip.rotation.z=sx*0.5;}));}
+ return y+h;}
+/* 殿身量體：台基+深度牆體+正面柱列/門洞+側窗+屋頂。回傳屋頂底 y */
+function hall(p,o){const {w=1.4,d=0.95,h=0.62,wall='#FDF6E3',roofC=TILE,kind='swallow',
+  doors=3,colC='#B03A2E',x=0,z=0,y0=0.12,roofH=0.34,baseC='#CFC4A8'}=o;
+ bx(p,w+0.18,0.12,d+0.2,baseC,x,y0-0.06,z); /* 台基 */
+ bx(p,0.5,0.07,0.2,baseC,x,y0-0.1,z+d/2+0.16); /* 前階 */
+ bx(p,w,h,d,wall,x,y0+h/2,z); /* 牆體深度本體 */
+ const fz=z+d/2;
+ bx(p,doors===1?w*0.46:w*0.92,h*0.82,0.05,'#3A2A20',x,y0+h*0.44,fz+0.01,{noEdge:true}); /* 正面凹入暗面 */
+ for(let i=0;i<doors;i++){const dx=x-w/2+w*(i+0.5)/doors;
+  bx(p,w/doors*0.52,h*0.72,0.06,colC,dx,y0+h*0.4,fz+0.045,{noEdge:true});} /* 門扇節奏 */
+ for(let i=0;i<=doors;i++){const dx=x-w/2+w*i/doors;
+  cy2(p,0.045,0.05,h,colC,dx,y0+h/2,fz+0.07,{seg:10,noEdge:true});} /* 柱列 */
+ [-1,1].forEach(s=>{for(let i=0;i<2;i++)
+  bx(p,0.04,0.2,0.24,'#33566B',x+s*(w/2+0.01),y0+h*0.55,z-d/4+i*d/2,{noEdge:true});}); /* 側窗 */
+ bx(p,w+0.06,0.07,d+0.06,'#8A5E36',x,y0+h+0.03,z); /* 額枋 */
+ roofMass(p,w+0.3,roofH,d+0.34,roofC,x,y0+h+0.06,z,kind);
+ return y0+h+0.06+roofH;}
+/* 真拱門牆：Shape挖拱洞 Extrude，拱弧向上拱，甬道有深度 */
+function archWall(p,w,h,d,c,archW,archH,x,y0,z){
+ const sh=new THREE.Shape();
+ sh.moveTo(-w/2,0);sh.lineTo(w/2,0);sh.lineTo(w/2,h);sh.lineTo(-w/2,h);sh.closePath();
+ const hole=new THREE.Path();const r=archW/2,spring=archH-r;
+ hole.moveTo(-r,0);hole.lineTo(-r,spring);
+ hole.absarc(0,spring,r,Math.PI,0,true); /* 上半圓弧，向上拱 */
+ hole.lineTo(r,0);hole.closePath();sh.holes.push(hole);
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false});
+ const m=add(p,geo,c,x,y0,z-d/2);edgeOf(m);
+ const ring=tor(p,r+0.035,0.04,'#E8E2D2',x,y0+spring,z+d/2+0.01,{arc:Math.PI,shadow:false});
+ return m;}
+function lion(p,x,z,s=1,c='#9A958A'){bx(p,0.2*s,0.1*s,0.2*s,c,x,0.17,z);
+ bx(p,0.17*s,0.2*s,0.24*s,c,x,0.32*s+0.05,z);sph(p,0.11*s,c,x,0.5*s+0.05,z+0.05);
+ sph(p,0.05*s,'#E4572E',x,0.42*s+0.05,z+0.15,{shadow:false});}
+function lanternRow(p,x,y,z,n,span,c='#E4572E'){for(let i=0;i<n;i++)
+ sph(p,0.065,c,x-span/2+span*(n===1?0.5:i/(n-1)),y,z,{e:'#8F2D12',shadow:false});}
+function plaque(p,w,h,c,x,y,z){bx(p,w,h,0.05,c,x,y,z,{noEdge:true});
+ bx(p,w*0.8,h*0.55,0.055,'#263238',x,y,z+0.004,{noEdge:true});}
+function flagpole(p,x,z,h=1.5){cy2(p,0.02,0.025,h,'#8A5E36',x,h/2+0.1,z,{seg:8,noEdge:true});
+ const f=bx(p,0.3,0.17,0.02,'#F6C46E',x+0.16,h-0.02,z,{noEdge:true});f.rotation.z=-0.08;}
+
+const HIST_BUILD=[
+ /* 時01 安平古堡：灰牆稜堡斜牆＋白瞭望塔紅尖頂 */
+ g=>{bx(g,1.55,0.14,1.3,'#A7A495',0,0.07,0);
+  const wall=bx(g,1.05,0.95,0.85,'#88857A',-0.22,0.62,-0.05);wall.rotation.z=0.06;
+  bx(g,1.0,0.16,0.8,'#66675E',-0.22,1.14,-0.05);
+  [[-0.55,0.75],[-0.2,0.55],[0.05,0.85]].forEach(([x,y])=>
+   bx(g,0.14,0.2,0.05,'#30352B',x,y,0.39,{noEdge:true}));
+  bx(g,0.42,1.25,0.42,'#FDFBF4',0.55,0.77,-0.18); /* 瞭望塔 */
+  bx(g,0.5,0.1,0.5,'#E8E2D2',0.55,1.42,-0.18);
+  bx(g,0.34,0.26,0.05,'#33566B',0.55,1.22,0.045,{noEdge:true});
+  const cap=cone(g,0.42,0.42,'#B5523C',0.55,1.68,-0.18,{seg:4,ry:Math.PI/4});edgeOf(cap);
+  sph(g,0.05,'#F6C46E',0.55,1.93,-0.18,{shadow:false});
+  bx(g,0.7,0.3,0.5,'#B5523C',0.42,0.29,0.42);}, /* 紅磚殘基 */
+ /* 時02 赤崁樓：荷蘭基座＋雙閣重簷＋九碑列 */
+ g=>{bx(g,1.66,0.5,1.15,'#B5523C',0,0.37,0);
+  archWall(g,0.62,0.5,0.2,'#A34A34',0.34,0.42,0,0.12,0.52);
+  hall(g,{w:0.72,d:0.8,h:0.42,x:-0.42,z:-0.08,y0:0.62,doors:3,kind:'hip',roofH:0.26,wall:'#F1DCB4'});
+  hall(g,{w:0.6,d:0.74,h:0.38,x:0.46,z:-0.08,y0:0.62,doors:2,kind:'hip',roofH:0.24,wall:'#F1DCB4'});
+  hall(g,{w:0.46,d:0.56,h:0.3,x:-0.42,z:-0.08,y0:1.42,doors:2,kind:'hip',roofH:0.22,wall:'#FDF6E3'});
+  hall(g,{w:0.4,d:0.5,h:0.28,x:0.46,z:-0.08,y0:1.36,doors:2,kind:'hip',roofH:0.2,wall:'#FDF6E3'});
+  for(let i=0;i<7;i++)bx(g,0.09,0.3,0.05,'#E8E2D2',-0.72+i*0.13,0.27,0.66);}, /* 贔屭碑列 */
+ /* 時03 億載金城：方形稜堡城牆＋拱門甬道＋砲位＋橋 */
+ g=>{bx(g,1.7,0.1,1.45,'#7FA8C9',0,0.05,0.05); /* 護城河 */
+  bx(g,1.3,0.78,0.34,'#935B46',0,0.51,-0.42);
+  bx(g,0.34,0.78,1.0,'#935B46',-0.62,0.51,0.02);bx(g,0.34,0.78,1.0,'#935B46',0.62,0.51,0.02);
+  archWall(g,1.3,0.85,0.36,'#BA775E',0.52,0.72,0,0.12,0.48);
+  plaque(g,0.44,0.16,'#E8E2D2',0,1.06,0.67);
+  [-0.62,0.62].forEach(x=>{bx(g,0.42,0.2,0.42,'#818D7E',x,0.98,0.48);
+   const cannon=cy2(g,0.05,0.07,0.42,'#263238',x,1.1,0.55,{seg:10});cannon.rotation.x=Math.PI/2-0.18;});
+  bx(g,0.62,0.08,0.5,'#CFC4A8',0,0.16,0.85); /* 橋 */
+  [-0.3,0.3].forEach(x=>bx(g,0.06,0.16,0.5,'#E8E2D2',x,0.28,0.85));},
+ /* 時04 大南門：甕城弧牆＋石城台拱洞＋兩層重簷城樓 */
+ g=>{const arc=cy2(g,0.86,0.9,0.52,'#9A8878',0,0.38,0.28,{seg:24});arc.scale.z=0.62; /* 甕城弧牆 */
+  bx(g,1.45,0.62,0.8,'#695043',0,0.43,-0.18);
+  archWall(g,0.8,0.62,0.24,'#7A6350',0.4,0.52,0,0.12,0.55);
+  hall(g,{w:1.15,d:0.72,h:0.42,y0:0.74,z:-0.14,doors:5,kind:'hip',roofH:0.26,wall:'#F1DCB4'});
+  hall(g,{w:0.88,d:0.6,h:0.36,y0:1.5,z:-0.14,doors:4,kind:'hip',roofH:0.26,wall:'#FDF6E3'});
+  [-0.55,0.55].forEach(x=>{const c=cy2(g,0.045,0.065,0.36,'#263238',x,0.3,0.72,{seg:10});c.rotation.x=Math.PI/2-0.15;});},
+ /* 時05 兌悅門：咾咕石基座＋紅磚厚牆大拱貫穿 */
+ g=>{bx(g,1.6,0.34,0.95,'#BAA29B',0,0.29,0);
+  archWall(g,1.55,1.05,0.9,'#A36B5F',0.72,0.92,0,0.12,0);
+  plaque(g,0.5,0.18,'#E8E2D2',0,1.3,0.46);
+  bx(g,1.62,0.09,0.98,'#978484',0,1.22,0);
+  [-0.62,0.62].forEach(x=>bx(g,0.16,0.3,0.06,'#503936',x,0.85,0.46,{noEdge:true}));},
+ /* 時06 孔子廟：朱紅大成坊前導＋大成殿燕尾 */
+ g=>{hall(g,{w:1.35,d:0.9,h:0.66,z:-0.22,y0:0.12,doors:3,kind:'swallow',roofC:'#E8873A',wall:'#E57A54',colC:'#8F2D12',roofH:0.36});
+  [-0.55,0.55].forEach(x=>bx(g,0.2,0.85,0.24,'#D35931',x,0.55,0.58)); /* 大成坊柱 */
+  bx(g,1.3,0.14,0.2,'#D35931',0,0.92,0.58);
+  plaque(g,0.56,0.2,'#263238',0,0.92,0.69);
+  roofMass(g,1.5,0.3,0.44,'#E8873A',0,0.99,0.58,'swallow');
+  bx(g,0.9,0.06,0.34,'#B9C9D9',0,0.15,0.3);}, /* 泮池意象 */
+ /* 時07 武廟：朱紅山牆長牆＋五落脊三川＋燈籠 */
+ g=>{bx(g,0.62,0.95,1.05,'#B03A2E',-0.52,0.6,-0.05); /* 朱紅山牆 */
+  const gable=add(g,prismGeo(0.66,0.3,1.1),'#423526',-0.52,1.07,-0.05);edgeOf(gable);
+  hall(g,{w:0.95,d:0.95,h:0.62,x:0.34,z:-0.02,y0:0.12,doors:3,kind:'swallow',roofC:'#6B5A4A',roofH:0.32});
+  roofMass(g,1.05,0.26,0.8,'#6B5A4A',0.34,1.32,-0.14,'swallow'); /* 後落脊 */
+  roofMass(g,0.9,0.22,0.62,'#7B7867',0.34,1.58,-0.24,'swallow'); /* 五落層疊 */
+  lanternRow(g,0.34,0.86,0.55,4,0.66,'#F6C46E');},
+ /* 時08 大天后宮：三川燕尾＋拜亭＋正殿層疊＋石獅旗杆 */
+ g=>{hall(g,{w:1.3,d:0.72,h:0.58,z:0.3,y0:0.12,doors:3,kind:'swallow',roofH:0.34});
+  hall(g,{w:0.82,d:0.6,h:0.44,z:-0.28,y0:0.12,doors:3,kind:'hip',roofH:0.3,wall:'#F1DCB4'});
+  hall(g,{w:1.1,d:0.66,h:0.7,z:-0.62,y0:0.12,doors:3,kind:'swallow',roofH:0.34,wall:'#E8D9BE'});
+  lion(g,-0.68,0.72);lion(g,0.68,0.72);flagpole(g,-0.78,0.2,1.7);flagpole(g,0.78,0.2,1.7);},
+ /* 時09 開臺天后宮：綠琉璃重簷＋鐘鼓樓側翼 */
+ g=>{hall(g,{w:1.15,d:0.85,h:0.6,z:-0.05,y0:0.12,doors:3,kind:'hip',roofC:'#2E7D6B',roofH:0.34,wall:'#E8E2D2'});
+  hall(g,{w:0.84,d:0.64,h:0.36,z:-0.05,y0:1.18,doors:3,kind:'hip',roofC:'#2E7D6B',roofH:0.3,wall:'#FDF6E3'});
+  [-0.72,0.72].forEach(x=>hall(g,{w:0.4,d:0.5,h:0.52,x,z:0.28,y0:0.12,doors:1,kind:'hip',roofC:'#2E7D6B',roofH:0.26,wall:'#877A66'}));
+  lion(g,-0.5,0.68,0.9);lion(g,0.5,0.68,0.9);},
+ /* 時10 開元寺：橘瓦山門燕尾＋法輪＋石獅石象 */
+ g=>{hall(g,{w:1.4,d:0.85,h:0.62,z:-0.05,y0:0.12,doors:3,kind:'swallow',roofC:'#E8873A',wall:'#F6E3D3',roofH:0.36});
+  const wheel=tor(g,0.13,0.035,'#F6C46E',0,1.32,-0.05,{shadow:false});
+  for(let i=0;i<4;i++){const sp=bx(g,0.03,0.24,0.03,'#F6C46E',0,1.32,-0.05,{noEdge:true});sp.rotation.z=i*Math.PI/4;}
+  lion(g,-0.66,0.6); /* 石獅 */
+  bx(g,0.34,0.3,0.24,'#E8E2D2',0.62,0.37,0.6);sph(g,0.13,'#E8E2D2',0.8,0.52,0.6); /* 石象 */
+  const trunk=cy2(g,0.03,0.045,0.3,'#E8E2D2',0.9,0.36,0.6,{seg:8});trunk.rotation.z=0.5;},
+ /* 時11 法華寺：大燕尾單殿＋圓窗＋白牆紅門 */
+ g=>{hall(g,{w:1.35,d:0.9,h:0.6,z:-0.05,y0:0.12,doors:1,kind:'swallow',roofC:'#B18B87',wall:'#F5F0E6',roofH:0.42});
+  [-0.46,0.46].forEach(x=>{const win=cy2(g,0.13,0.13,0.06,'#33566B',x,0.5,0.42,{seg:20});win.rotation.x=Math.PI/2;
+   const rim=tor(g,0.13,0.025,'#FFFFFF',x,0.5,0.46,{shadow:false});});},
+ /* 時12 竹溪寺：灰瓦歇山重簷＋白牆 */
+ g=>{hall(g,{w:1.3,d:0.88,h:0.58,z:0.05,y0:0.12,doors:3,kind:'hip',roofC:'#4D5051',wall:'#EEF1F2',colC:'#5C6B73',roofH:0.32});
+  hall(g,{w:0.86,d:0.62,h:0.4,z:-0.3,y0:0.12,doors:2,kind:'hip',roofC:'#4D5051',wall:'#F5F7F7',colC:'#5C6B73',roofH:0.3});
+  bx(g,1.5,0.05,0.3,'#7FB8D8',0,0.14,0.72);}, /* 竹溪水意象 */
+ /* 時13 五妃廟：紅牆黃瓦單進兩護龍ㄇ形＋門神 */
+ g=>{hall(g,{w:0.85,d:0.8,h:0.62,z:-0.18,y0:0.12,doors:1,kind:'hip',roofC:'#E8A04A',wall:'#D61B21',colC:'#8F0F21',roofH:0.34});
+  [-0.62,0.62].forEach(x=>hall(g,{w:0.44,d:0.85,h:0.48,x,z:0.12,y0:0.12,doors:1,kind:'hip',roofC:'#E8A04A',wall:'#D61B21',colC:'#8F0F21',roofH:0.26}));
+  [-0.13,0.13].forEach(x=>bx(g,0.16,0.42,0.05,'#F6C46E',x,0.42,0.26,{noEdge:true}));}, /* 門神 */
+ /* 時14 鄭成功祖廟：紅磚山門燕尾＋半圓窗＋旗杆 */
+ g=>{hall(g,{w:1.4,d:0.88,h:0.62,z:-0.08,y0:0.12,doors:3,kind:'swallow',roofC:'#BC7558',wall:'#CCA282',roofH:0.36});
+  [-0.5,0.5].forEach(x=>{const win=cy2(g,0.12,0.12,0.06,'#7FB8A8',x,0.52,0.38,{seg:18});win.rotation.x=Math.PI/2;});
+  flagpole(g,-0.72,0.55,1.6);flagpole(g,0.72,0.55,1.6);},
+ /* 時15 陳德聚堂：白牆八角窗＋燕尾弧線 */
+ g=>{hall(g,{w:1.38,d:0.9,h:0.6,z:-0.05,y0:0.12,doors:1,kind:'swallow',roofC:'#B5523C',wall:'#F2F0EA',roofH:0.4});
+  [-0.47,0.47].forEach(x=>{const win=cy2(g,0.14,0.14,0.06,'#33566B',x,0.5,0.42,{seg:8});win.rotation.x=Math.PI/2;
+   const rim=cy2(g,0.165,0.165,0.04,'#FFFFFF',x,0.5,0.4,{seg:8});rim.rotation.x=Math.PI/2;});},
+ /* 時16 城隍廟：三川剪黏燕尾＋拜亭＋石獅算盤 */
+ g=>{hall(g,{w:1.32,d:0.78,h:0.6,z:0.22,y0:0.12,doors:3,kind:'swallow',roofH:0.38,wall:'#E8E2D2'});
+  hall(g,{w:0.8,d:0.6,h:0.46,z:-0.42,y0:0.12,doors:3,kind:'swallow',roofH:0.32,wall:'#F1DCB4'});
+  [-0.3,0,0.3].forEach(x=>sph(g,0.06,'#3DA764',x,1.24,0.22,{shadow:false})); /* 剪黏 */
+  lion(g,-0.7,0.68);lion(g,0.7,0.68);
+  bx(g,0.3,0.2,0.05,'#8A5E36',0,0.62,0.64); /* 大算盤意象 */
+  for(let i=0;i<5;i++)sph(g,0.028,'#F6C46E',-0.1+i*0.05,0.62,0.68,{shadow:false});},
+ /* 時17 北極殿：黑廟貌燕尾＋紅燈籠列 */
+ g=>{hall(g,{w:1.34,d:0.85,h:0.62,z:-0.02,y0:0.12,doors:3,kind:'swallow',roofC:'#6B4A3A',wall:'#4A423E',colC:'#2E2523',roofH:0.38});
+  hall(g,{w:0.84,d:0.6,h:0.42,z:-0.4,y0:0.12,doors:3,kind:'swallow',roofC:'#6B4A3A',wall:'#5A5049',colC:'#2E2523',roofH:0.3});
+  lanternRow(g,0,0.84,0.48,6,0.95,'#E4572E');},
+ /* 時18 風神廟暨接官亭：石坊前導＋燕尾廟身 */
+ g=>{hall(g,{w:1.05,d:0.85,h:0.6,x:0.28,z:-0.12,y0:0.12,doors:3,kind:'swallow',roofC:'#8A6D4B',roofH:0.36});
+  [-0.72,-0.34].forEach(x=>bx(g,0.13,0.95,0.16,'#CAB879',x,0.6,0.5)); /* 石坊柱 */
+  bx(g,0.62,0.15,0.18,'#CAB879',-0.53,1.0,0.5);
+  plaque(g,0.34,0.13,'#F1DCB4',-0.53,1.0,0.6);
+  roofMass(g,0.78,0.24,0.4,'#CAB879',-0.53,1.08,0.5,'hip');}
+];
+function buildHistorySite(s){
+ const g=new THREE.Group();g.position.set(s.x,GY,s.z);g.rotation.y=(s.col-2)*0.05;
+ const baseC=style==='cute'?'#FDE9A8':style==='block'?'#7DB8E8':style==='toy'?'#F6C46E':'#E7DCC4';
+ bx(g,1.86,0.1,1.55,baseC,0,0.05,0); /* 島上基座台基（邊框描邊） */
+ if(style==='block'){for(let i=-2;i<=2;i++)cy2(g,0.08,0.08,0.09,baseC,i*0.38,0.15,0.68,{seg:10,noEdge:true});}
+ HIST_BUILD[s.no-1](g);
+ tree(g,-0.98,-0.55,0.62);tree(g,0.98,-0.55,0.55,'#5FA85C');
+ const badge=labelSprite(String(s.no).padStart(2,'0'),null,0.34,'#B5523C','#FFFFFF');
+ badge.position.set(-0.78,0.42,0.82);badge.raycast=()=>{};g.add(badge); /* 編號牌 */
+ return g;}
+
+function buildSite(s){return s.island==='history'?buildHistorySite(s):buildSiteBoard(s);}
 const CLOTH=['#E4572E','#18A6F0','#3DA764','#F6C46E','#7B5EA7','#E8A04A','#2E9E6B','#C8553D'];
 const SKIN=['#F2C49B','#E8B088','#D99A6C','#C68642'];
 function personMesh(i,big=false,pose='stand'){const g=new THREE.Group();const c=CLOTH[i%CLOTH.length];
@@ -963,7 +1159,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
     guideOn?'導覽小人已出現：戴斗笠、穿鹽田白圍裙、手持虱目魚，陪你走五島；點建築會走到作品前站好。':'導覽小人已休息。',
     guideOn?'The guide joins your walk in a bamboo hat and salt-field white apron, holding a milkfish.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v9：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），九艘具名台南船（戎克船/紅頭船/漁船/鹽筏/燈船/帆船/渡輪/蚵棚船/生態船）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v9: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and nine named Tainan boats (junk, red-head, fishing, salt raft, lantern, sail, ferry, oyster and eco boats) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台南建築島 WebGL 3D v10：五島105件+8橋（時光18、美食20、現代20、當代27、節慶20），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；每子島四層階梯平台環島、每層11人漫步、坐休息、兩兩交談熱鬧相聚（雲朵對話框輪替台南在地語句），九艘具名台南船（戎克船/紅頭船/漁船/鹽筏/燈船/帆船/渡輪/蚵棚船/生態船）船上有人、船旗寫船名與在地語句，航線繞群島外側不撞島，四座正面階梯連通四層、慢慢走到水邊碼頭，小人比例與建築協調（階梯/岸邊人縮至約四分之一）；音樂為台南主題全新創作四編曲（邊框線+滴管著色為台南島標誌）。v10原型：時光古蹟島18棟照描圖紙描摹線重做真量體（基座+深度牆體+屋頂剖面+燕尾上翹+拱門洞），其餘四島87棟待立勛確認方向後再做。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v10: five islands, 105 sites + 8 bridges (History 18, Food 20, Modern 20, Contemporary 27, Festival 20), v10 prototype: the 18 History-island buildings rebuilt as true volumes traced from photos (swallowtail ridges sweep up); the other 87 await approval. Outlined facades coloured by eyedropper from photos, orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Tainan music, with four terraced platform rings on every island (11 people per level strolling, sitting and chatting in pairs) and nine named Tainan boats (junk, red-head, fishing, salt raft, lantern, sail, ferry, oyster and eco boats) with crew and name pennants sailing clear of the islands and four front staircases down to the water. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
@@ -1128,7 +1324,7 @@ document.getElementById('loading').style.display='none';
 window.__tc={sites,bridges:BRIDGES,people,shorePeople,stairPeople,flagSprites,stairAngles,terraces:TERRACES,cars,boats,select,THREE,scene,camera,
  get style(){return style},setStyle(k){document.querySelector(`#styles button[data-style="${k}"]`)?.click();}};
 window.__sites=sites;window.__bridges=BRIDGES;
-</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月20日 · 台南建築島 v9 First launched: December 20, 2026 · Tainan Architecture Island v9"><span>最初上架：西元2026年12月20日 · v9</span><span lang="en">First launched: December 20, 2026 · v9</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}
+</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月20日 · 台南建築島 v10 First launched: December 20, 2026 · Tainan Architecture Island v10"><span>最初上架：西元2026年12月20日 · v10</span><span lang="en">First launched: December 20, 2026 · v10</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}
 body.ui-collapsed div.first-launch-badge{display:flex!important}
 @media(max-width:640px){body:not(.ui-collapsed) div.first-launch-badge{display:none!important}div.first-launch-badge{bottom:calc(8px + env(safe-area-inset-bottom))!important}}
 body.card-open div.first-launch-badge,body:has(#info[style*="block"]) div.first-launch-badge,body:has(#sheet[style*="block"]) div.first-launch-badge{display:none!important}</style><script>(function(){var d=document.getElementById('dock');if(!d||!window.ResizeObserver)return;function set(){document.documentElement.style.setProperty('--dockH',(d.offsetParent?d.offsetHeight:0)+'px');}new ResizeObserver(set).observe(d);set();})();</script><script>
